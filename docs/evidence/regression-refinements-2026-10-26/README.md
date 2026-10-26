@@ -24,6 +24,9 @@ graphics-window test was used. Sibling checkouts were read only.
   fake channels. This final run adds cleanup-budget, atomic-publication and
   PowerShell argument-forwarding controls after the full CTest run.
 - `runner-tests.log`: earlier 29-method pass, retained as intermediate evidence.
+- `checkout-verification.json`: all six receipt artifacts and the receipt itself
+  match their recorded bytes in a fresh index checkout, after pinning repository
+  line endings. Raw Windows JSON/log bytes are preserved; source/docs use LF.
 
 Controls cover malformed/compressed/header-only/black images; independently
 encoded RGB/RGBA row filters; ownership changes between samples; exact simulator

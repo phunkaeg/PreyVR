@@ -106,3 +106,10 @@ docs/REGRESSION-RUNNER.md text eol=lf
 docs/HEADLESS_TESTING.md text eol=lf
 docs/evidence/regression-runner-2026-10-26/** -text whitespace=cr-at-eol
 docs/evidence/regression-runner-2026-10-26/configure.txt -text -whitespace
+# Preserve this comparison's recorded bytes across Windows and Unix checkouts.
+docs/PLAYTEST-FLEET-COMPARISON-2026-10-26.md text eol=lf
+docs/evidence/regression-refinements-2026-10-26/*.md text eol=lf
+docs/evidence/regression-refinements-2026-10-26/*.py text eol=lf
+docs/evidence/regression-refinements-2026-10-26/*.json -text whitespace=cr-at-eol
+docs/evidence/regression-refinements-2026-10-26/*.log -text whitespace=cr-at-eol
+receipts/20261026-playtest-comparison.json -text whitespace=cr-at-eol
