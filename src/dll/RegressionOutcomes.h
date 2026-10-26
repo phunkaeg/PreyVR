@@ -5,7 +5,10 @@
 #include <windows.h>
 namespace preyvr::dll {
 enum class OutcomeMovie:unsigned {none,pause,pda};
-inline bool PdaPageMatches(std::string_view tab,std::string_view opened){
+inline bool PdaPageMatches(std::string_view tab,std::string_view opened,int index=-1,std::string_view clip={}){
+    // AbilitiesTab has no tabNameArray. Its sole selected clip is skills_mc;
+    // Abilities::openPage writes ABILITIES. Do not accept other missing names.
+    if(tab.empty()&&index==0&&clip=="skills_mc"&&opened=="ABILITIES")return true;
     // Native tab IDs omit spaces used by the opened page's display name.
     std::size_t a=0,b=0;bool any=false;
     while(true){
@@ -20,6 +23,8 @@ struct UiOutcome {
     bool valid=false,open=false,enabled=false;
     int index=-1,count=0;
     char content[96]{};
+    char selection[96]{};
+    bool selectionIsClip=false;
     std::uintptr_t root=0;
     std::uint64_t serial=0,stampNs=0,modalEpoch=0,observationGeneration=0;
 };

@@ -313,8 +313,8 @@ class Runner:
         self.call('pulse',lines=['stick r 0 1'],releaseLines=['stick r center'],durationMs=150)
         self.wait('reverse menu navigation restores original content',lambda p:p['menu']['actions']>actions+1 and p['outcomes']['pause']['valid'] and
                   (p['outcomes']['pause']['index'],p['outcomes']['pause']['content'])==(selected['index'],selected['content']));self.shot('menu-after-up')
-        self.sim('btn b press 150');self.wait('gameplay after pause',self.gameplay);self.shot('menu-closed')
-        self.active['limits']='Native highlighted row/ID changes and reverses. Pixel appearance and activating a destructive menu choice are separate checks.'
+        self.sim('btn menu press 150');self.wait('gameplay after pause',self.gameplay);self.shot('menu-closed')
+        self.active['limits']='Native highlighted row/ID changes and reverses; the menu button toggles root pause closed. B/back and destructive menu choices are separate checks.'
     def inventory(self):
         self.setting('inventory','ui.inventory',1);before=self.shot('inventory-before')
         self.sim('btn x press 150');p=self.wait('native PDA visible and redirected frames advancing',lambda p:p['menu']['inventory'] and p['inventoryFrames']>before['inventoryFrames'])
@@ -396,7 +396,7 @@ class Runner:
         self.anchor_base=p['grab']['submitted'];self.anchored();a=self.sample();self.sim('btn menu press 150')
         b=self.wait('menu cancels surface owner',lambda p:p['menu']['mask']==1 and not p['grab']['owns'])
         require(b['grab']['pushes']==a['grab']['pushes'],'Menu cancellation authorized a launch')
-        self.sim('grip l 0');self.shot('zero-g-menu-cancelled');self.sim('btn b press 150');self.wait('gameplay after cancellation',self.gameplay)
+        self.sim('grip l 0');self.shot('zero-g-menu-cancelled');self.sim('btn menu press 150');self.wait('gameplay after cancellation',self.gameplay)
         self.active['limits']='Fixed-contact acquisition, native submission and camera movement with stationary XR head checked. Collision coverage, velocity peak and headset feel remain separate acceptance checks.'
     def save(self):
         dump(self.out/'report.json',self.report)
@@ -442,7 +442,9 @@ class Runner:
                 if safe_release:
                     try:
                         self.sim('input clear');p=self.sample()
-                        if p['menu']['known'] and p['menu']['mask'] in (1,16):self.sim('btn b press 150');self.wait('owned menu closed during cleanup',self.gameplay)
+                        if p['menu']['known'] and p['menu']['mask'] in (1,16):
+                            self.sim('btn menu press 150' if p['menu']['mask']==1 else 'btn b press 150')
+                            self.wait('owned menu closed during cleanup',self.gameplay)
                     except Exception as error:self.report['cleanup'].append('Input/menu cleanup failed: '+str(error))
                 for key,(command,value) in reversed(list(self.changed.items())):
                     try:self.mod(f'{command} {int(value)}')

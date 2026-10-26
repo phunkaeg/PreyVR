@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reviewer": "Codex /root",
+  "verdict": "FAIL",
+  "notes": "Inspected both-eye checkpoint montages and native content readings. UI selection/page changes are visible, but a large red near mesh obstructs much of the lower gameplay view. Final barrel/reticle pixel correspondence cannot be accepted from these images. Fixture calibration versus mod rendering remains unresolved; no headset acceptance.",
+  "environment": "in_game",
+  "recordedUtc": "2026-10-26T11:32:12.428203+00:00",
+  "reportSha256": "3d8a8b7fdfcb8404d30c5f6e7c93ae17b4ac745fb8820c474b8afe62d554ff0f",
+  "captures": [
+    "menu-before",
+    "menu-after-down",
+    "menu-after-up",
+    "menu-closed"
+  ],
+  "artifacts": {
+    "ra5ebe630ad37-01-menu-before_left.png": "3d0977c02fccfb3bd595c22a47f05b9656f6d95354e7ccb0cdb17601b9d082e2",
+    "ra5ebe630ad37-01-menu-before_right.png": "fc222444b460a8f93d4f5d7302e9fd951661424abf0be57186d02e3d0684900e",
+    "ra5ebe630ad37-01-menu-before_sbs.png": "b8ef0f4a1a9968c0f05fc7e35f132ca45777b12df320f03be4e6038115699a88",
+    "ra5ebe630ad37-01-menu-before.json": "1963ce6db4100723e0b65b58ac2fba18d0630056946329391cc8275d89c6cef9",
+    "ra5ebe630ad37-02-menu-after-down_left.png": "59f054a2c0501de518f82b81109620499e507ed8e00dc3bbbfd2df97977e26e9",
+    "ra5ebe630ad37-02-menu-after-down_right.png": "2a0ea7d129783ad2b13686feaede19da1d9dba103cf283927518d09e72f95914",
+    "ra5ebe630ad37-02-menu-after-down_sbs.png": "02615bf0e888637333c1b511dfce84a0a30673b7cbdab0baf29e2aefca98f055",
+    "ra5ebe630ad37-02-menu-after-down.json": "21f71b9964f8328156d1630a8b512f08e7af59b416e7d83bc7bb2b3cc1904188",
+    "ra5ebe630ad37-03-menu-after-up_left.png": "205613a52516f121b8059fcff046c7ff15069d3a37cf7216422ab140749a8b13",
+    "ra5ebe630ad37-03-menu-after-up_right.png": "71cc342728d04b85643767fd52f77401bd440dc013dc9532273b337ba8441ae8",
+    "ra5ebe630ad37-03-menu-after-up_sbs.png": "ee9b12ec882936f1cb3593f72cddc4b85083001353c338601aa9290ee65d93cd",
+    "ra5ebe630ad37-03-menu-after-up.json": "b3a88e5986c6c58feffd947ae2fe56b4478f87aa1e8226edac15d2f632ec251e",
+    "ra5ebe630ad37-04-menu-closed_left.png": "98c189cfcc8253d50e6ec0743acb2a9f3c22f46c1fef309b2e626544940cd591",
+    "ra5ebe630ad37-04-menu-closed_right.png": "580c386427dbe6bf3d86edc33647d0b35f9f2d76c225bf286efc5f6a88bab087",
+    "ra5ebe630ad37-04-menu-closed_sbs.png": "ae7e81d08b64fc7c8d56aa602da1ade0a50b307700508cf8314b95d76d8cd462",
+    "ra5ebe630ad37-04-menu-closed.json": "10647e46dc62ab2abaa046598417973b8cb9f29ddcd0a372467826619b3dc5d4"
+  },
+  "scope": "Candidate both-eye/SBS captures and XR sidecars only; baseline comparison is not certified.",
+  "headset": "NOT_MEASURED"
+}

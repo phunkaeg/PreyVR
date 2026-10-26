@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261026-native-outcomes-retry",
+  "recorded_at": "2026-10-26T11:38:45.358663+00:00",
+  "target": {
+    "name": "Steam PreyDll.dll; rebuilt PreyVR diagnostic DLL in PID 117800",
+    "identity_kind": "sha256",
+    "identity": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7"
+  },
+  "question": "Can native selected menu/tab content and renderer-fed two-hand weapon alignment be verified in a controlled headless run, and do the images support visual acceptance?",
+  "claim": "All three final native automated scenarios passed: QuickSave to QuickLoad and back, INVENTORY to ABILITIES with selected skills_mc/index 0, and foregrip false/true/false with fresh renderer-fed barrel axes reporting 0 degrees at all three checkpoints. Visual review fails because a large red near mesh obstructs much of the lower gameplay view; final visible barrel/reticle correspondence and headset readiness are not established.",
+  "evidence_grade": "LIVE",
+  "environment": "in_game",
+  "method": "Process-scoped x64 xr-sim/xr-tape on supported Steam binary, exact loaded DLL SHA256 c527987411e4e2a82c0f0d06353a2c04d4e6509dd89a60464db5078c1c01380d, native PID 117800. Separate menu/inventory/two_hand runs with tools/regression/runner.py, 65-second per-run budget, one both-eye checkpoint per phase. Full commands/identities/fixture/probes in each report. Temporary Frida 17.12.0 input filter checked receiver gEnv+0x58, concrete input slot12/RVA9D6D30 and original 24-byte prologue; passed gamepad events, filtered keyboard/mouse, restored bytes/unloaded/detached in finally. Native input.force explicitly zero for final runs. Installed patch asset writer/selected-clip contracts verified offline; 87/87 final CTest checks and capture helper strict-mode/completed-before-ack fixtures pass. Used existing local runtimes, no packages/services installed. Supersedes incomplete live receipt 20261026-native-outcomes-live; retains its limits rather than relabeling old runs.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "identity": {
+      "status": "PASS",
+      "reason": "Supported Steam SHA256, loaded DLL SHA256/size, PID/start and raw source hashes are retained in run/identity/report files."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Native primitive getters, selected-clip fallback and owned RenderCHR axes actually returned valid results; PNG/sidecar hashes and fresh capture/pose/modal gates passed. Visual acceptance is independently failed rather than inferred."
+    },
+    "control": {
+      "status": "PASS",
+      "reason": "Real highlighted row changes and reverses, opened page changes with selected clip agreement, grip detaches after release and draw serial advances. Offline negative strings/indices/wrong clips/axes/owners and completed-before-ack helper controls pass. Filter shows forwarded controller events and restored native bytes."
+    },
+    "scene": {
+      "status": "PASS",
+      "reason": "Identified normal Lobby gameplay and current supported long-weapon foregrip with actual both-eye UI/gameplay captures; fixture and coordinates are recorded, not claimed as a headset calibration."
+    },
+    "restore": {
+      "status": "PASS",
+      "reason": "Every final scenario cleanup/readback succeeded; input.force reset to zero, observation and VR disabled, temporary filter verified restored/unloaded/detached. Owned Prey process closed; final process inventory empty. No global XR runtime changed."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "FAIL",
+    "reason": "Automated native outcome baseline passes 3/3 with successful cleanup/readback; 87/87 offline checks pass. Independent hash-bound visual reviews are FAIL due foreground obstruction. Cause may involve mock fixture/calibration or mod rig/rendering; cannot approve headset readiness."
+  },
+  "limits": "Normal Lobby mock pose fixture, one supported long-weapon setup and one sample per checkpoint. No zero-g, ray-pointer/finger-poke, reload/melee, firing impacts, broad weapon/level coverage, continuous flicker/performance or headset acceptance. Temporary filter also suppresses synthetic mouse/keyboard events: controller button/pose path only. Pose/barrel assertion is CPU RenderCHR arguments/current helper and independent angular math, not final GPU skinning/projection/pixel/reticle correspondence. Obstructing mesh identity/cause remains unresolved. Native root pause used menu-button toggle; B/back root behavior not certified. Final process exited with System Shutdown and no new recorded application error; process API exit code unavailable. Raw PNGs remain local/Git-ignored per project graph guidance, with report/review/receipt hashes; source-only checkout lacks them.",
+  "artifacts": [
+    {
+      "path": "docs/HEADLESS-OUTCOMES-RETRY-2026-10-26.md",
+      "sha256": "9a67214dbc273033dfbfd6a72002bf379a428367f1c5d19c8fcd2a108d2ff923",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/build.log",
+      "sha256": "9cad036a18ca25ec88ab0b7651e2993ea8baf5efac4b57b1f36707f9f8baf48b",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/capture-helper-tests.log",
+      "sha256": "68f8b67b0d1e8d372de06eb6b3476a0ad82c4d3912c220ad0a421b3438cdcb45",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/CaptureSummary.Tests.ps1",
+      "sha256": "2a3b9346e7f51708380dfb231d4ab8afc66165a2604fbca154a43244a058bb94",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/commands.jsonl",
+      "sha256": "1d405d414bc08d486cee7b328508e91408ced2162b42ae81ff87b3d93bcd05a5",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/ctest.log",
+      "sha256": "a519424d1468ecf11059994e69968bb54630eb44fd7cbfe939c08b7bd2147088",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/exit-observation.json",
+      "sha256": "f0534023b8b629f080da01db85faecd2306b1f95e241ad914e66ca593b4d6b05",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/filter-sessions.jsonl",
+      "sha256": "c40124d1e6e100b712cbde58c9b4ce5a22198d9dce5a4462976786ed27728b76",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/final-state.json",
+      "sha256": "cdcc32f0750d449de6619195c845565f68e7b4dee05261f21823075cc3b8dca6",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/Game.log",
+      "sha256": "01c33a432dd30236cf9e61fbf18aa1adbdb4a1bb3bf994f47f7972c137f37fe5",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/identity.json",
+      "sha256": "ee506f96be8d5755349384cbf8bd749f732da7c777c31f6acb8a0e3f79ff09fd",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/input-filter.js",
+      "sha256": "fa08d72e71ef07fb666a0138e686ad2c23f13cddc7c27104273cbe8ec86accd7",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-01-inventory-before.json",
+      "sha256": "83367d86fbbd7bfa6adbff88ddc80e305e64ecc8c7470ee990b5163ce05034e3",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-01-inventory-before_left.png",
+      "sha256": "1e3a0411227729c3b389146a579ba6f5b91f6dbf66e44bcc912671e50eb422c8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-01-inventory-before_right.png",
+      "sha256": "742824f4c1bbb4e2750a31e462d78af14c5aa731f86d66aef6da3a4afb22e71f",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-01-inventory-before_sbs.png",
+      "sha256": "5a649a1df7c4776358f407568cb8ea233ad4d1d51e2a346089a41d17448aa829",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-02-inventory-open.json",
+      "sha256": "77bc38f2c65774495cfd7a5d856dcb277361bba3d320935980ddc1e47d326eff",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-02-inventory-open_left.png",
+      "sha256": "fec0cb586fe2c47ead8dfe96513d9bbe1d9d2a1ff5dfd163199882e65036e1f8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-02-inventory-open_right.png",
+      "sha256": "6f6a7d6a7e2ca50c2f263132c50ae3fa8d6fbfb5f50744a42d47f7092da01938",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-02-inventory-open_sbs.png",
+      "sha256": "81d5ae5c4d8b011e698fe5f69e01b9bd799d7b24733191932eaa212ed155f33b",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-03-inventory-after-tab.json",
+      "sha256": "fd880e20fb78e64c1c812093073b56aee417c3af2182679f43f6aeb76954f9a8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-03-inventory-after-tab_left.png",
+      "sha256": "03ca6b55b2d3dcf8a936ad595ecaa79cab957332582f7c9b514803cd5746e818",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-03-inventory-after-tab_right.png",
+      "sha256": "881b0c72005603221a39934be95944e842b42979c3f354f9548995649806e32a",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-03-inventory-after-tab_sbs.png",
+      "sha256": "e4680b3c655b28f0d63f757bf9538c9f143898d2ad520a9f3ba7e78657e1a8fb",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-04-inventory-closed.json",
+      "sha256": "fbf80024343fb7f1a67c8b829f401b55c866c25f9011057e15d60791e3f195ea",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-04-inventory-closed_left.png",
+      "sha256": "e58f787151b7dac4100ce6d90a265950b79f20f8b5f2f725d380fae7a5cfebd8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-04-inventory-closed_right.png",
+      "sha256": "a6f3b8ecda7d3b9182c4ed2ca2af7788b49741ee65ae70fb04702a1ebc6564f3",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/r1e783f89ecf0-04-inventory-closed_sbs.png",
+      "sha256": "73cb6cdb0ae4a550862d426624b19c952ec51ada2a9bc9b86e46709a45b897cc",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/report.html",
+      "sha256": "a13cbba5bd40234c419cb46fdfdb0a51bbf5b650e7ca7db6e1f4adba12067c40",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/report.json",
+      "sha256": "7693e23deeee3d782bc536d883ac51a349857f39873964e9bd218e657df33be3",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory/visual-review.json",
+      "sha256": "42fec2b91d073b0e216f89e38e55e2ba1ba2402b7bbcef10877cc2ac42e09209",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/inventory-review.png",
+      "sha256": "28fe03bf3f217fbef308ae7dd915f8a7d1d3483f445cb60ee012588144245375",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-01-menu-before.json",
+      "sha256": "1963ce6db4100723e0b65b58ac2fba18d0630056946329391cc8275d89c6cef9",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-01-menu-before_left.png",
+      "sha256": "3d0977c02fccfb3bd595c22a47f05b9656f6d95354e7ccb0cdb17601b9d082e2",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-01-menu-before_right.png",
+      "sha256": "fc222444b460a8f93d4f5d7302e9fd951661424abf0be57186d02e3d0684900e",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-01-menu-before_sbs.png",
+      "sha256": "b8ef0f4a1a9968c0f05fc7e35f132ca45777b12df320f03be4e6038115699a88",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-02-menu-after-down.json",
+      "sha256": "21f71b9964f8328156d1630a8b512f08e7af59b416e7d83bc7bb2b3cc1904188",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-02-menu-after-down_left.png",
+      "sha256": "59f054a2c0501de518f82b81109620499e507ed8e00dc3bbbfd2df97977e26e9",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-02-menu-after-down_right.png",
+      "sha256": "2a0ea7d129783ad2b13686feaede19da1d9dba103cf283927518d09e72f95914",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-02-menu-after-down_sbs.png",
+      "sha256": "02615bf0e888637333c1b511dfce84a0a30673b7cbdab0baf29e2aefca98f055",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-03-menu-after-up.json",
+      "sha256": "b3a88e5986c6c58feffd947ae2fe56b4478f87aa1e8226edac15d2f632ec251e",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-03-menu-after-up_left.png",
+      "sha256": "205613a52516f121b8059fcff046c7ff15069d3a37cf7216422ab140749a8b13",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-03-menu-after-up_right.png",
+      "sha256": "71cc342728d04b85643767fd52f77401bd440dc013dc9532273b337ba8441ae8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-03-menu-after-up_sbs.png",
+      "sha256": "ee9b12ec882936f1cb3593f72cddc4b85083001353c338601aa9290ee65d93cd",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-04-menu-closed.json",
+      "sha256": "10647e46dc62ab2abaa046598417973b8cb9f29ddcd0a372467826619b3dc5d4",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-04-menu-closed_left.png",
+      "sha256": "98c189cfcc8253d50e6ec0743acb2a9f3c22f46c1fef309b2e626544940cd591",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-04-menu-closed_right.png",
+      "sha256": "580c386427dbe6bf3d86edc33647d0b35f9f2d76c225bf286efc5f6a88bab087",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/ra5ebe630ad37-04-menu-closed_sbs.png",
+      "sha256": "ae7e81d08b64fc7c8d56aa602da1ade0a50b307700508cf8314b95d76d8cd462",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/report.html",
+      "sha256": "bac94c01fb93d891922a995280b0de3c39cc639b95fbcae0175189ecba6affde",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/report.json",
+      "sha256": "3d8a8b7fdfcb8404d30c5f6e7c93ae17b4ac745fb8820c474b8afe62d554ff0f",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu/visual-review.json",
+      "sha256": "a5ddbd9da50ef70519e8903df374d30c1be2b9b730f71bfcc3672b31b4f8fb7c",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/menu-review.png",
+      "sha256": "6b6b02880b6dfebdf387329eb5db5165a377c6fe260facd4ff27f7b45bf5a510",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/native-channel.py",
+      "sha256": "7370650e871b4f544a1e468372434bbe7e31168831d94bf6443a3a21a96943f9",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/native-driver.py",
+      "sha256": "586c7a955b5fe3f1bcf3bd5bce4d17b8b4c868395710ec8afe045efc85daf619",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/PreyVR.log",
+      "sha256": "f416b881b48ff54767b171bcd131ff1c3cbf83102e823cd34422c72712d3b773",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/run.json",
+      "sha256": "85ed88d6b6cb69ce71bbdd07f659afeca385a82c2a4ff00864b60b153a14594b",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/runner-tests.log",
+      "sha256": "d21d57d658913a17f166e1a56dc554b6353c3359bcab19a9ca02b4ff504edccc",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/shutdown.json",
+      "sha256": "ff6c097a2f74297712f827e7c90fea9ac1aaa31b9b880d68337343b241bc5f4c",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/static-contracts.json",
+      "sha256": "f30e61d23a3c6ef261fcd57f399fe9ac554141f855178642395f0f53dd89fc83",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/summary.json",
+      "sha256": "e59733215223946dc30771886ad517bf43ed480681e31e0d312a9a0e21e7c368",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-01-two-hand-before.json",
+      "sha256": "54c8102076dc416234a0498b49caf93da445b87fd2a6056cde2e8a3e78e41172",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-01-two-hand-before_left.png",
+      "sha256": "225d75e7f26a4607012ad67a2fda0fb958c49a9c3e45b48ef85be0a6be86631f",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-01-two-hand-before_right.png",
+      "sha256": "6a967944438128d4b116929dc933237849c1e0811f8c64053ad02915aee7f766",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-01-two-hand-before_sbs.png",
+      "sha256": "34fd0202c9a129f3c601fd01e2a87b73486e568555fb3674e29f1ccd23cfd6bf",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-02-two-hand-attached.json",
+      "sha256": "3b9db0b2b933d03aee2dc606ae28d8b07990577c3f0536a8583eae699ce48d29",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-02-two-hand-attached_left.png",
+      "sha256": "0e21e4fcdc048baf9353ee910d380756073bc446fac795a68e42ee740d21c61b",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-02-two-hand-attached_right.png",
+      "sha256": "d8db477e6d78ffae859386e6cefb11bc126da9f2bc924fb6c9e515f8f0bc99b8",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-02-two-hand-attached_sbs.png",
+      "sha256": "a93d78c23a4f7521da4e113bc65a9d5ca28a529c87e7e5616d080a35f745a4ce",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-03-two-hand-detached.json",
+      "sha256": "bac67ca8d02b710f8e26951066b30377f3266fce550210996616e63610a0c23f",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-03-two-hand-detached_left.png",
+      "sha256": "fcd2929eaa035967ac984a5d6b7f365da445c1e489a0cfd5025b3e23cd67b5db",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-03-two-hand-detached_right.png",
+      "sha256": "a13403ac04a94c9bf197a0d2decb85d06eb5f743015d43dc122765ca9b3d3ca1",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/r69a5b2348657-03-two-hand-detached_sbs.png",
+      "sha256": "625a310a731fbd65e061d53044f81dabbb6e76a0f7970a138091ff9e89854daa",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/report.html",
+      "sha256": "c62715fc0fa408f6e0d2531ff023eebe2b60618608f17f267b1a7df35c858128",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/report.json",
+      "sha256": "e205ce1fdbf573e146e1df896c7f427d57c4ba88c2694d5b52b9fe0a93e5a684",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand/visual-review.json",
+      "sha256": "8200b3a2733538552c177a47303a92d5fe7d0caa0f94e83368dff3ef9a01e250",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/two_hand-review.png",
+      "sha256": "eabab447545045a047656d836d164a8847c46500f1fc50e9a80f7017ef4bcd04",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/xrsim-shot.ps1",
+      "sha256": "32611a5e585ddc9c71ea80f9bb6ac027d3ffbcf365cae8e5d2e144653d0114cf",
+      "role": "Native outcome retry with independent failed visual review and exact local capture hashes"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-retry-2026-10-26/graph-update.log",
+      "sha256": "a670ff1663e967a2021f7e062f4e891eeb411d1dc80baaf93936388712eea246",
+      "role": "Code-only graph refresh preserving semantic/document nodes"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [
+    {
+      "approach": "Require tabNameArray for every native PDA controller",
+      "reason": "Inspected AbilitiesTab selects skills_mc at index 0 without declaring tabNameArray; native run confirms opened ABILITIES and this clip-based selection. A universal name-array requirement falsely rejects a real transition.",
+      "reopen_when": "A different movie/build supplies a newly proved selected-tab contract."
+    },
+    {
+      "approach": "Wait for relative captureSeq+1 after an acknowledged shot command",
+      "reason": "A completed capture can precede the wait and make it wait for an extra unrequested capture. The helper now waits on the absolute pre-request sequence; the real-script offline control covers fast completion.",
+      "reopen_when": "The protocol explicitly supplies a new pre-wait baseline or capture ticket."
+    },
+    {
+      "approach": "Treat CPU barrel-axis agreement and nonblack images as final visual acceptance",
+      "reason": "All automated checks passed while images visibly contained a large foreground obstruction; separate visual reviews correctly fail.",
+      "reopen_when": "Identify/remove the obstruction and inspect final per-eye weapon/reticle/hand geometry under a controlled fixture."
+    }
+  ],
+  "next_action": "Identify the obstructing mesh and discriminate mock fixture/camera calibration from rig rendering with fixed save, optics and poses, followed by a body-posing on/off control if needed. Keep final image and headset acceptance separate. Queue capture-helper/actual-content regression lessons for fleet review; no bottleneck is cleared."
+}

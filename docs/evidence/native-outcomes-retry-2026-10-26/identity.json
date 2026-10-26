@@ -1,0 +1,46 @@
+{
+  "parentCommit": "629cb940efb4c7ef740050f7256c8b4f1f713969",
+  "gameHash": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7",
+  "dll": {
+    "sha256": "c527987411e4e2a82c0f0d06353a2c04d4e6509dd89a60464db5078c1c01380d",
+    "bytes": 2339328
+  },
+  "sources": [
+    {
+      "path": "src/dll/RegressionOutcomes.h",
+      "sha256": "f0d8da6a13c98ea0f498da38d9a4ab7d1cecc6ffb38383f3cdfcb739aea49b21"
+    },
+    {
+      "path": "src/dll/RegressionOutcomes.cpp",
+      "sha256": "405f5697bce26a04202dfc6e7b40c920f80b359bb34ff7ee59e0c6050fbcccde"
+    },
+    {
+      "path": "src/dll/RegressionProbe.cpp",
+      "sha256": "a41e618d501903f8ffbcdc61796f013ed062d9c2d11d6b615b56c3a51cb7f189"
+    },
+    {
+      "path": "tests/RegressionProbeTests.cpp",
+      "sha256": "3d11dbc853af4b45ebdb0c664ff0a857ec810e9564230a5d858cb61c64407c1c"
+    },
+    {
+      "path": "tools/regression/runner.py",
+      "sha256": "6e9cfa0e799d8686365659d2a64e79ca7ca416297d58a7d6f1de520fad07ee95"
+    },
+    {
+      "path": "tests/RegressionRunnerTests.py",
+      "sha256": "c6589655c47d4bda5cbcf27137f4a58b424920a7f1b16191415e3d43caba6e87"
+    },
+    {
+      "path": "tools/re/verify_regression_outcomes.py",
+      "sha256": "1057422a0e8177e290e5d8c3872ba939bd91f67443aeda6d1145025c85d74c61"
+    }
+  ],
+  "headset": "NOT_MEASURED",
+  "automaticScenarios": 3,
+  "automaticPassed": 3,
+  "visualReview": "FAIL",
+  "globalRuntimeChanged": false,
+  "temporaryFilterRestored": true,
+  "remainingPrey": 0,
+  "xrSimHelperCommit": "1ae0b8da9a46cec6892db2ae20dd9a7c044cf046"
+}

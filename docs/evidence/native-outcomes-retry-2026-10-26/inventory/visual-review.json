@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "reviewer": "Codex /root",
+  "verdict": "FAIL",
+  "notes": "Inspected both-eye checkpoint montages and native content readings. UI selection/page changes are visible, but a large red near mesh obstructs much of the lower gameplay view. Final barrel/reticle pixel correspondence cannot be accepted from these images. Fixture calibration versus mod rendering remains unresolved; no headset acceptance.",
+  "environment": "in_game",
+  "recordedUtc": "2026-10-26T11:32:24.849341+00:00",
+  "reportSha256": "7693e23deeee3d782bc536d883ac51a349857f39873964e9bd218e657df33be3",
+  "captures": [
+    "inventory-before",
+    "inventory-open",
+    "inventory-after-tab",
+    "inventory-closed"
+  ],
+  "artifacts": {
+    "r1e783f89ecf0-01-inventory-before_left.png": "1e3a0411227729c3b389146a579ba6f5b91f6dbf66e44bcc912671e50eb422c8",
+    "r1e783f89ecf0-01-inventory-before_right.png": "742824f4c1bbb4e2750a31e462d78af14c5aa731f86d66aef6da3a4afb22e71f",
+    "r1e783f89ecf0-01-inventory-before_sbs.png": "5a649a1df7c4776358f407568cb8ea233ad4d1d51e2a346089a41d17448aa829",
+    "r1e783f89ecf0-01-inventory-before.json": "83367d86fbbd7bfa6adbff88ddc80e305e64ecc8c7470ee990b5163ce05034e3",
+    "r1e783f89ecf0-02-inventory-open_left.png": "fec0cb586fe2c47ead8dfe96513d9bbe1d9d2a1ff5dfd163199882e65036e1f8",
+    "r1e783f89ecf0-02-inventory-open_right.png": "6f6a7d6a7e2ca50c2f263132c50ae3fa8d6fbfb5f50744a42d47f7092da01938",
+    "r1e783f89ecf0-02-inventory-open_sbs.png": "81d5ae5c4d8b011e698fe5f69e01b9bd799d7b24733191932eaa212ed155f33b",
+    "r1e783f89ecf0-02-inventory-open.json": "77bc38f2c65774495cfd7a5d856dcb277361bba3d320935980ddc1e47d326eff",
+    "r1e783f89ecf0-03-inventory-after-tab_left.png": "03ca6b55b2d3dcf8a936ad595ecaa79cab957332582f7c9b514803cd5746e818",
+    "r1e783f89ecf0-03-inventory-after-tab_right.png": "881b0c72005603221a39934be95944e842b42979c3f354f9548995649806e32a",
+    "r1e783f89ecf0-03-inventory-after-tab_sbs.png": "e4680b3c655b28f0d63f757bf9538c9f143898d2ad520a9f3ba7e78657e1a8fb",
+    "r1e783f89ecf0-03-inventory-after-tab.json": "fd880e20fb78e64c1c812093073b56aee417c3af2182679f43f6aeb76954f9a8",
+    "r1e783f89ecf0-04-inventory-closed_left.png": "e58f787151b7dac4100ce6d90a265950b79f20f8b5f2f725d380fae7a5cfebd8",
+    "r1e783f89ecf0-04-inventory-closed_right.png": "a6f3b8ecda7d3b9182c4ed2ca2af7788b49741ee65ae70fb04702a1ebc6564f3",
+    "r1e783f89ecf0-04-inventory-closed_sbs.png": "73cb6cdb0ae4a550862d426624b19c952ec51ada2a9bc9b86e46709a45b897cc",
+    "r1e783f89ecf0-04-inventory-closed.json": "fbf80024343fb7f1a67c8b829f401b55c866c25f9011057e15d60791e3f195ea"
+  },
+  "scope": "Candidate both-eye/SBS captures and XR sidecars only; baseline comparison is not certified.",
+  "headset": "NOT_MEASURED"
+}

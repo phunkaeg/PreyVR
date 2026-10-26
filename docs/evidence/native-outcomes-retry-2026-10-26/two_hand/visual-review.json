@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "reviewer": "Codex /root",
+  "verdict": "FAIL",
+  "notes": "Inspected both-eye checkpoint montages and native content readings. UI selection/page changes are visible, but a large red near mesh obstructs much of the lower gameplay view. Final barrel/reticle pixel correspondence cannot be accepted from these images. Fixture calibration versus mod rendering remains unresolved; no headset acceptance.",
+  "environment": "in_game",
+  "recordedUtc": "2026-10-26T11:32:34.215447+00:00",
+  "reportSha256": "e205ce1fdbf573e146e1df896c7f427d57c4ba88c2694d5b52b9fe0a93e5a684",
+  "captures": [
+    "two-hand-before",
+    "two-hand-attached",
+    "two-hand-detached"
+  ],
+  "artifacts": {
+    "r69a5b2348657-01-two-hand-before_left.png": "225d75e7f26a4607012ad67a2fda0fb958c49a9c3e45b48ef85be0a6be86631f",
+    "r69a5b2348657-01-two-hand-before_right.png": "6a967944438128d4b116929dc933237849c1e0811f8c64053ad02915aee7f766",
+    "r69a5b2348657-01-two-hand-before_sbs.png": "34fd0202c9a129f3c601fd01e2a87b73486e568555fb3674e29f1ccd23cfd6bf",
+    "r69a5b2348657-01-two-hand-before.json": "54c8102076dc416234a0498b49caf93da445b87fd2a6056cde2e8a3e78e41172",
+    "r69a5b2348657-02-two-hand-attached_left.png": "0e21e4fcdc048baf9353ee910d380756073bc446fac795a68e42ee740d21c61b",
+    "r69a5b2348657-02-two-hand-attached_right.png": "d8db477e6d78ffae859386e6cefb11bc126da9f2bc924fb6c9e515f8f0bc99b8",
+    "r69a5b2348657-02-two-hand-attached_sbs.png": "a93d78c23a4f7521da4e113bc65a9d5ca28a529c87e7e5616d080a35f745a4ce",
+    "r69a5b2348657-02-two-hand-attached.json": "3b9db0b2b933d03aee2dc606ae28d8b07990577c3f0536a8583eae699ce48d29",
+    "r69a5b2348657-03-two-hand-detached_left.png": "fcd2929eaa035967ac984a5d6b7f365da445c1e489a0cfd5025b3e23cd67b5db",
+    "r69a5b2348657-03-two-hand-detached_right.png": "a13403ac04a94c9bf197a0d2decb85d06eb5f743015d43dc122765ca9b3d3ca1",
+    "r69a5b2348657-03-two-hand-detached_sbs.png": "625a310a731fbd65e061d53044f81dabbb6e76a0f7970a138091ff9e89854daa",
+    "r69a5b2348657-03-two-hand-detached.json": "bac67ca8d02b710f8e26951066b30377f3266fce550210996616e63610a0c23f"
+  },
+  "scope": "Candidate both-eye/SBS captures and XR sidecars only; baseline comparison is not certified.",
+  "headset": "NOT_MEASURED"
+}

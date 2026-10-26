@@ -69,6 +69,8 @@ def verify(assets=None):
               'fscommand("requestOpenPage",WhatPage);','this.currentTabPointer.tabMCArray[this.currentTabPointer.currentPageNum]'],
           'pda-as/scripts/__Packages/code/PDA/Tabs/MapTab.as':['new Array(_root.map,_root.station)','new Array("MAP","STATIONMAP")'],
           'pda-as/scripts/__Packages/code/PDA/StationMap.as':['this.btn = btnController;','this.btn.currentPage = "STATION MAP";'],
+          'pda-as/scripts/__Packages/code/PDA/Tabs/AbilitiesTab.as':['this.tabMCArray = new Array("skills_mc");','this.tabPageArray = new Array(_root.abil);'],
+          'pda-as/scripts/__Packages/code/PDA/Abilities.as':['_root.btn.currentPage = "ABILITIES";','fscommand("currentOpenPage",_root.btn.currentPage);'],
           'pda-as/scripts/frame_1/DoAction.as':['var btn = new code.PDA.Common.ButtonController();','var station = new code.PDA.StationMap(btn);'],
           'pda-as/scripts/__Packages/code/PDA/Tabs/DataTab.as':['"AUDIOLOGS"','"FABRICATIONPLANS"']}
         for name,fragments in scripts.items():

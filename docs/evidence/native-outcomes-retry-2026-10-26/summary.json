@@ -1,0 +1,59 @@
+[
+  {
+    "case": "menu",
+    "exit": 0,
+    "verdict": "CHECKS_PASSED_REVIEW_PENDING",
+    "error": null,
+    "cleanup": [],
+    "seconds": 41.25,
+    "twoHandStatus": "aim.twohand result=0 enabled=1 held=0 regionReady=1 frames=0 gates=0 gatesSeen=65 owner=4 supportMm=-103.125,384.635,14.1018 usable=1 near=0 squeeze=0 dt=0.0097565 handLocalMm=-440.253,44.0776,3.76067",
+    "filter": {
+      "pid": 117800,
+      "blocked": [
+        0,
+        1
+      ],
+      "gamepad": 16,
+      "other": 4220,
+      "patched": true
+    }
+  },
+  {
+    "case": "inventory",
+    "exit": 0,
+    "verdict": "CHECKS_PASSED_REVIEW_PENDING",
+    "error": null,
+    "cleanup": [],
+    "seconds": 40.86000000000058,
+    "twoHandStatus": "aim.twohand result=0 enabled=1 held=0 regionReady=1 frames=0 gates=0 gatesSeen=65 owner=5 supportMm=-103.077,384.341,14.0531 usable=1 near=0 squeeze=0 dt=0.0116383 handLocalMm=-440.188,44.0592,3.74526",
+    "filter": {
+      "pid": 117800,
+      "blocked": [
+        0,
+        2
+      ],
+      "gamepad": 26,
+      "other": 8335,
+      "patched": true
+    }
+  },
+  {
+    "case": "two_hand",
+    "exit": 0,
+    "verdict": "CHECKS_PASSED_REVIEW_PENDING",
+    "error": null,
+    "cleanup": [],
+    "seconds": 33.17200000000594,
+    "twoHandStatus": "aim.twohand result=0 enabled=1 held=0 regionReady=1 frames=727 gates=0 gatesSeen=0 owner=5 supportMm=-103.077,384.341,14.0531 usable=1 near=1 squeeze=0 dt=0.0124117 handLocalMm=-103.069,424.344,14.0586",
+    "filter": {
+      "pid": 117800,
+      "blocked": [
+        0,
+        2
+      ],
+      "gamepad": 26,
+      "other": 11776,
+      "patched": true
+    }
+  }
+]

@@ -89,10 +89,20 @@ void ObserveUiOutcome(void* root,OutcomeMovie movie){
         }else{
             out.valid=String(api,"_root.btn.currentPage",out.content,sizeof(out.content))&&
                 Number(api,"_root.btn.currentTabPointer.currentPageNum",out.index);
-            char page[96]{},path[100];std::snprintf(path,sizeof(path),"_root.btn.currentTabPointer.tabNameArray.%d",out.index);
+            char path[100];std::snprintf(path,sizeof(path),"_root.btn.currentTabPointer.tabNameArray.%d",out.index);
             // The requested tab may change before its content opens. Require
             // the tab's page name to agree with openPage's currentPage writer.
-            out.valid=out.valid&&String(api,path,page,sizeof(page))&&PdaPageMatches(page,out.content);
+            if(out.valid){
+                if(String(api,path,out.selection,sizeof(out.selection)))out.valid=PdaPageMatches(out.selection,out.content);
+                else{
+                    // The native AbilitiesTab deliberately omits tabNameArray.
+                    // Verify its actual selected clip, not merely currentPage.
+                    std::memset(out.selection,0,sizeof(out.selection));out.selectionIsClip=true;
+                    std::snprintf(path,sizeof(path),"_root.btn.currentTabPointer.tabMCArray.%d",out.index);
+                    out.valid=String(api,path,out.selection,sizeof(out.selection))&&
+                        PdaPageMatches({},out.content,out.index,out.selection);
+                }
+            }
             out.open=HudInventoryIsOpen();out.enabled=true;out.valid=out.valid&&out.open;
         }
     }

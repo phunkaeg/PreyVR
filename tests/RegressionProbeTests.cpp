@@ -37,6 +37,10 @@ int main(int argc,char** argv){try{
        PdaPageMatches("FABRICATIONPLANS","FABRICATION PLANS"),"asset-proven PDA tab/content aliases accepted");
  Check(!PdaPageMatches("INVENTORY","MAP")&&!PdaPageMatches("STATIONMAP","MAP")&&!PdaPageMatches("","")&&
        !PdaPageMatches(" "," "),"requested but unopened/empty content cannot pass");
+ Check(PdaPageMatches({},"ABILITIES",0,"skills_mc"),"native single-page abilities tab uses selected clip");
+ Check(!PdaPageMatches({},"ABILITIES",1,"skills_mc")&&!PdaPageMatches({},"INVENTORY",0,"skills_mc")&&
+       !PdaPageMatches({},"ABILITIES",0,"inventory_mc")&&!PdaPageMatches("NEUROMODS","ABILITIES"),
+       "missing tab names cannot bypass selected-clip and opened-page agreement");
  char text[16]{};const char* chars="INVENTORY";NativeHudValue value{};value.type=4;value.payload=reinterpret_cast<std::uintptr_t>(chars);
  Check(CopyNativeHudString(value,text,sizeof(text))&&std::strcmp(text,chars)==0,"unmanaged native string copied");
  value.type=0x44;value.payload=reinterpret_cast<std::uintptr_t>(&chars);

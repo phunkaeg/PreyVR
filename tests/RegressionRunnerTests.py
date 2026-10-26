@@ -83,10 +83,12 @@ class FakeBackend:
                 self.grab['owns']=True;self.grab['captures']+=1
             if not self.left_grip:self.grab['owns']=False
         if p[:2]==['btn','menu']:
-            self.mask=1;self.actions+=1
+            self.mask=0 if self.mask==1 else 1;self.actions+=1
             if self.grab['owns']:self.grab['cancelled']+=1
             self.grab['owns']=False
-        if p[:2]==['btn','b']:self.mask=0;self.actions+=1
+        if p[:2]==['btn','b']:
+            if self.mask!=1:self.mask=0
+            self.actions+=1
         if p[:2]==['btn','x']:self.mask=16;self.actions+=1
         if p[:2]==['stick','r'] and p[2]!='center':
             self.actions+=1

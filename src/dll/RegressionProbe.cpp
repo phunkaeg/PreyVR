@@ -71,6 +71,7 @@ std::string RegressionStateJson(std::string_view request){
      <<",\"serial\":"<<pause.serial<<",\"stampNs\":"<<pause.stampNs<<",\"index\":"<<pause.index<<",\"count\":"<<pause.count
      <<",\"content\":"<<Quoted(pause.content)<<"},\"pda\":{\"valid\":"<<pdaValid<<",\"serial\":"<<pda.serial
      <<",\"stampNs\":"<<pda.stampNs<<",\"index\":"<<pda.index<<",\"content\":"<<Quoted(pda.content)
+     <<",\"selection\":"<<Quoted(pda.selection)<<",\"selectionIsClip\":"<<pda.selectionIsClip
      <<"},\"weapon\":{\"valid\":"<<drawValid<<",\"serial\":"<<draw.serial<<",\"stampNs\":"<<draw.stampNs
      <<",\"owner\":"<<draw.owner<<",\"reference\":"<<draw.reference<<",\"epoch\":"<<draw.trackingEpoch
      <<",\"aimSequence\":"<<draw.aimSequence<<",\"character\":"<<draw.character<<",\"binding\":"<<draw.binding<<",\"helper\":"<<draw.helper

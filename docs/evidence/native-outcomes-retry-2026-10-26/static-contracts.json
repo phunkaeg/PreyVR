@@ -1,0 +1,116 @@
+{
+  "environment": "static",
+  "gameLaunched": false,
+  "targetSha256": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7",
+  "pointerWidth": 64,
+  "checks": [
+    {
+      "name": "binding_is_render_param_instance",
+      "rva": "0x334e04",
+      "bytes": "488b6a28488bf948894a48498bf0488b4908",
+      "mutationRejected": true
+    },
+    {
+      "name": "live_helper_getter",
+      "rva": "0x822c80",
+      "bytes": "488d8130010000c3",
+      "mutationRejected": true
+    },
+    {
+      "name": "live_helper_writer",
+      "rva": "0x7a2f9b",
+      "bytes": "f30f119b30010000f30f119334010000f20f118340010000898348010000",
+      "mutationRejected": true
+    },
+    {
+      "name": "native_managed_string_decoder",
+      "rva": "0xe88a2f",
+      "bytes": "41c1e90641f6c1017419488b4210488b10",
+      "mutationRejected": true
+    },
+    {
+      "name": "matrix_copied_into_render_object",
+      "rva": "0x81d194",
+      "bytes": "418b068903418b4604894304418b4608894308418b460c89430c",
+      "mutationRejected": true
+    }
+  ],
+  "nativeWrist": {
+    "target_sha256": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7",
+    "checks": [
+      "SpriteDisplay complete bytes and mutation refusal",
+      "GetVariable complete bytes and mutation refusal",
+      "ReleaseValue complete bytes and mutation refusal",
+      "ConvertValue complete bytes and mutation refusal",
+      "CharacterHandle complete bytes and mutation refusal",
+      "ConstructHandle complete bytes and mutation refusal",
+      "DisplayList complete bytes and mutation refusal",
+      "SpriteSetVisible complete bytes and mutation refusal",
+      "SpriteOwner complete bytes and mutation refusal",
+      "concrete root/sprite vtables and sprite owner accessor"
+    ],
+    "game_launched": false,
+    "limit": "Byte identity and inspected static contracts, not native replay execution or headset acceptance."
+  },
+  "assetChecks": [
+    {
+      "movie": "danielle_pausemenu.gfx",
+      "sha256": "ebd5b4fdf04dde94b213b477f37d9bb117e2073ec2c083b4ac9409a3b56e6e8f"
+    },
+    {
+      "movie": "danielle_pda.gfx",
+      "sha256": "2bc1b12cde3509643eac5d1c101b0937905996c0e789f688febee273d5e429bd"
+    },
+    {
+      "script": "pause-as/scripts/frame_1/DoAction.as",
+      "sha256": "5fe41f2ea992917c02eefa2e47e495e8a215b4cca379d7ab16bda5ad4841a765",
+      "facts": 1
+    },
+    {
+      "script": "pause-as/scripts/__Packages/code/Shell/PauseMenu.as",
+      "sha256": "3d200e4cbed7eb72eab26b2b35c9d7d398b5fe35830f32ebcf7cd85531c70b08",
+      "facts": 3
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Inventory.as",
+      "sha256": "ce8422245dabd48f20a75205c8c6f38e913835661f6a09daab58b5a22c4d2ff0",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Common/ButtonController.as",
+      "sha256": "9c955d70541c00a04c6f45d2469792964cbc7f9b5873112f8f4f2521bef86ba9",
+      "facts": 3
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Tabs/MapTab.as",
+      "sha256": "453c7a35eb8b7870a6d64d6dac5010c2f41bb8cfd1510b530b3310307681c01b",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/StationMap.as",
+      "sha256": "fa6b758f8e4d2702f5569858124299518a481e35867edcdaf7661fdc0a62e97b",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Tabs/AbilitiesTab.as",
+      "sha256": "f9bce56cd9cf363f5eaa6977b16d63b4fe726eb6f43c4472b7823207ee44224d",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Abilities.as",
+      "sha256": "a4068b44c55affd45482e591f430c1bd956575fa8026c9683b22f59ba12350cd",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/frame_1/DoAction.as",
+      "sha256": "0cb068d6e65de26aa3e7573e7ead268af7a7bd7a8e1732e5dead737f3505abcd",
+      "facts": 2
+    },
+    {
+      "script": "pda-as/scripts/__Packages/code/PDA/Tabs/DataTab.as",
+      "sha256": "1414661bb6129c953976e55d259af7be0b229fb1ca4693a5e2a7d2c28eebb6b3",
+      "facts": 2
+    }
+  ],
+  "limits": "Contracts/bytes and asset writers only. No native getter acceptance, render execution, GPU pixels or headset measured."
+}
