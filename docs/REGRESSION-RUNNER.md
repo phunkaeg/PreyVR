@@ -34,6 +34,20 @@ An all-scenario run produces **17 capture sets**, each with left/right PNGs, a
 side-by-side PNG and xr-sim's JSON sidecar. `report.html` displays the phases;
 `report.json` records observations, commands, checks, cleanup and build identity.
 
+Optional `-CaptureFrames 3 -FrameGap 3` takes three samples per checkpoint
+(51 capture sets for all four scenarios). The bounds are 1–6 samples and 1–180
+minimum game frames between samples. Frame indices and XR display timestamps
+must advance, and native modal, player/weapon, tracking/reference and interaction
+ownership must remain compatible across a sequence. The report displays both
+eyes and timestamps for every sample. Baseline and candidate must use the same
+sampling settings.
+
+These are **sampled settled checkpoints**, with IPC/readback gaps. They can reveal
+intermittent faults but cannot rule out a one-frame flicker or show the complete
+attach/release transition. They are not continuous video, headset recordings or
+performance measurements. MP4 export and a concurrent transition recorder are
+not implemented. Keep the default single sample for the shortest smoke test.
+
 Menu/tab dispatch does **not** prove which row/tab was selected: compare the
 images. Grip state does not establish rendered hand alignment. Camera movement
 does not establish exhaustive collision behavior or perceived comfort.
@@ -53,6 +67,8 @@ process start identity, stalled frames or a mismatched supported native/DLL hash
 Native replies must echo a unique request token and the same process ID. A
 push needs an advancing acknowledged **release serial**; held-motion submission
 counts cannot stand in for delivery of that release.
+Simulator batches and physical-stroke steps require the exact expected command
+sequence advance and final command; an extra command from another writer refuses.
 
 Start in gameplay, not a menu. For the complete suite, prepare an ordinary
 zero-g save with a supported long weapon, no active combat and nearby fixed geometry. Ground
@@ -98,6 +114,14 @@ Surface push authority is disabled **before** clearing a moving grip. If that
 cannot be confirmed, cleanup reports a failure and avoids an unsafe release.
 No saved VR preference file is edited.
 
+`-BudgetSeconds 300` is the default execution time allowance; accepted values
+are 30–900 seconds. Native/PowerShell calls are limited to the remaining budget,
+and execution stops when it expires. Cleanup gets its own 45-second allowance
+so expiration does not suppress disarming and release. Disk/decoder/report work
+is synchronous and bounded by image limits, rather than forcibly interrupted;
+this is not an operating-system real-time deadline. Expired/unresponsive cleanup
+is a failure, and a hard-killed driver still needs manual recovery.
+
 Simulated poses remain at their test positions, and real game time and player
 movement are not rolled back. Reload the same save and reproduce the same
 starting view before comparing builds. A terminated driver can leave its
@@ -131,11 +155,51 @@ must remain compatible across that interval. This scopes a capture to a scenario
 phase; it does not prove the game rendered exactly the submitted camera matrices.
 The metadata uses existing publications, not new engine reads or native writes.
 
+PNG validation checks chunk order/CRC, bounded zlib inflation, exact decoded
+size and all five row filters. It supports non-interlaced RGB/RGBA8, matching the
+xr-sim WIC encoder's formats. Unsupported layouts refuse explicitly. Actual
+decoded RGB must be nonblack in both eyes; a sidecar claiming visible pixels
+cannot approve a black or header-only image. Sidecar hashes are saved as well.
+Comparison verifies candidate images too and refuses an incomplete baseline
+even if its top-level status was marked successful.
+
 Automated success is named **`CHECKS_PASSED_REVIEW_PENDING`**, never headset or
 visual acceptance. Missing prerequisites are `BLOCKED`, failed assertions are
 `FAILED`, and failed restoration overrides success with `FAILED_CLEANUP`.
 The CLI exits nonzero on blocking/failure; zero means automated checks finished
 while visual review remains pending. A baseline comparison error is also a failure.
+
+## Record visual review offline
+
+After actually inspecting `report.html` and the original both-eye images, record
+the reviewer, notes, verdict and exactly which captures were inspected:
+
+```powershell
+& 'C:/path/to/python.exe' -E -B tools/regression/runner.py `
+  --review-run './build/regression/candidate-01' --reviewer 'your name' `
+  --review-verdict PASS --review-captures all `
+  --review-notes 'Inspected every candidate eye pair; describe the observed result here.'
+
+& 'C:/path/to/python.exe' -E -B tools/regression/runner.py `
+  --verify-review './build/regression/candidate-01'
+```
+
+These commands never construct the live adapter. `visual-review.json` is
+exclusive-create and does not rewrite the mechanical report. It binds its verdict
+to the report hash, selected capture labels, all three PNG hashes and XR sidecar
+hashes. Verification rejects a changed report or artifact. PASS requires all
+expected checkpoints/samples, every scenario's completed checks, successful
+cleanup and decoded nonblack images. A failed/partial run may receive a FAIL
+review naming a comma-separated subset of captured labels.
+
+The record certifies the named **candidate captures**, not the optional baseline
+comparison, continuous transitions or headset comfort. The environment remains
+`harness` for synthetic test fixtures. Headset acceptance is always
+`NOT_MEASURED`. Old reports without sidecar hashes remain usable for ordinary
+comparison but cannot receive this new review certification.
+
+The cross-project rationale and remaining gaps are in
+[the fleet comparison](PLAYTEST-FLEET-COMPARISON-2026-10-26.md).
 
 ## Offline validation
 

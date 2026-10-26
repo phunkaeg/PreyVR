@@ -1,0 +1,420 @@
+{
+  "schema": 1,
+  "environment": "source_and_saved_files",
+  "createdUtc": "2026-10-26T02:44:07.234162+00:00",
+  "gameRuns": 0,
+  "xrSessions": 0,
+  "siblingsModified": false,
+  "projects": {
+    "PreyVR": {
+      "root": "D:\\Dev Debug\\PreyVR",
+      "head": "a4363a451149b1ef15f27c78a4a99ce3af42031a",
+      "branch": "codex/regression-refinements",
+      "selectedStatus": "M tests/RegressionBridge.Tests.ps1\n M tests/RegressionRunnerTests.py\n M tools/regression/bridge.ps1\n M tools/regression/runner.py",
+      "files": [
+        {
+          "path": "tools/regression/runner.py",
+          "sha256": "e4a4922ece19431aceb7dfab2f1403096871eb85fbb076bfac17aabde7bd1395"
+        },
+        {
+          "path": "tools/regression/bridge.ps1",
+          "sha256": "fe0344066a82d85b2f4009f9fe8d0bb70299619b8dd3277e6d3242b5f77db9a8"
+        },
+        {
+          "path": "tests/RegressionRunnerTests.py",
+          "sha256": "df9ba2c402b6ec6a9744dc549de5528fc78eb989da30238e6ed35457fdaedf66"
+        },
+        {
+          "path": "tests/RegressionBridge.Tests.ps1",
+          "sha256": "949e05883dbfcac6faa793b26a298548e798e31837f29f8d3c8a1addd957614c"
+        }
+      ]
+    },
+    "Swat4VR": {
+      "root": "D:\\Dev Debug\\Swat4-VR",
+      "head": "0c5eae6144f6d93917acb9a50d476c491ec010a5",
+      "branch": "master",
+      "selectedStatus": "?? scenarios/README.md\n?? src/diag/frame_capture.cpp\n?? src/diag/scenario.cpp\n?? tools/scenario_runner.py",
+      "files": [
+        {
+          "path": "tools/scenario_runner.py",
+          "sha256": "b88d03f7fc2fdaf54dbe9968395c361089bdd2b70980e6fbcfa884d3dec50d60"
+        },
+        {
+          "path": "src/diag/scenario.cpp",
+          "sha256": "6f3c08ebb6536b28a7f148b2198ff755324603d6a81fb0db3cfc31cc5ad049e6"
+        },
+        {
+          "path": "src/diag/frame_capture.cpp",
+          "sha256": "d1783cfbdd8647d009740d82c33413f786a4782227b5a913fa4e02719f8d24f3"
+        },
+        {
+          "path": "scenarios/README.md",
+          "sha256": "a2e937002ca6d24ccd3df3a4544e0af17a825d4734f64fc1a2a59aee69121d5a"
+        }
+      ]
+    },
+    "Sims4VR": {
+      "root": "D:\\Dev Debug\\Sims4VR",
+      "head": "fdfdc8cd560d1ed1cabb0c63c0b388f49d01f720",
+      "branch": "master",
+      "selectedStatus": "?? experiments/playtest_workflow_20261026/REPORT.md\n?? harness/PLAYTEST.md\n?? harness/s4vr/playtest.py\n?? tools/freecam/playtest.py",
+      "files": [
+        {
+          "path": "tools/freecam/playtest.py",
+          "sha256": "3428432b7d1178444e163c7c1a74f17c90da932590bbb7deb3f46ed77b363325"
+        },
+        {
+          "path": "harness/s4vr/playtest.py",
+          "sha256": "149402f874e6cf1c4c9354885c9e4293c2835cf409b3aefd90f1c21c8f47c2c1"
+        },
+        {
+          "path": "harness/PLAYTEST.md",
+          "sha256": "574ceb5729295b4467da9a40628332845c6b670f7a4f24f6580a67250ddb2299"
+        },
+        {
+          "path": "experiments/playtest_workflow_20261026/REPORT.md",
+          "sha256": "beafacfe622f56e0ce88866747d915731cba05496d88e219a1ab56a064bd1056"
+        }
+      ]
+    },
+    "SSR-VR": {
+      "root": "D:\\Dev Debug\\SSR-VR",
+      "head": "b9db98555991b2c3b940375ebd553a532449cbaa",
+      "branch": "codex/github-checkpoint",
+      "selectedStatus": "?? SSRVRHarness/Playtests/inventory_pointer.json\n?? SSRVRHarness/Playtests/pistol_reload_fire.json\n?? SSRVRHarness/Playtests/run_playtest.py\n?? SSRVRHarness/Source/SSRVRHarness/SSRRoomPlaytestObserver.cpp\n?? evidence/scripted-playtest-delivery.json",
+      "files": [
+        {
+          "path": "SSRVRHarness/Playtests/run_playtest.py",
+          "sha256": "057923b2a710ad752b213432112f71a8a15d78580078e3a6c99a19446da9227b"
+        },
+        {
+          "path": "SSRVRHarness/Playtests/pistol_reload_fire.json",
+          "sha256": "151b2143787d41921cc5dc813477e41957217a54e3cc607364274c08c89aa7e1"
+        },
+        {
+          "path": "SSRVRHarness/Playtests/inventory_pointer.json",
+          "sha256": "e0966b5ecea1ffd9aadd7cb904577d9cfd574cb743a30902b391c54fdb4beba3"
+        },
+        {
+          "path": "SSRVRHarness/Source/SSRVRHarness/SSRRoomPlaytestObserver.cpp",
+          "sha256": "257a75b8db5a69dc24806c4aa20f9358dc26c88efbb2928b21dc4277c46e70a2"
+        },
+        {
+          "path": "evidence/scripted-playtest-delivery.json",
+          "sha256": "9e41b911a878172c76fe58507f4d6b3a36fbd79cd4a7df9ddf40093c1f0fcc9e"
+        }
+      ]
+    },
+    "FarCry2-in-house": {
+      "root": "D:\\Dev Debug\\FarCry2-vr",
+      "head": "8395b6e988e8960bbe6b8403e7907265b5e0a823",
+      "branch": "master",
+      "selectedStatus": "",
+      "files": [
+        {
+          "path": "scripts/Run-Sequence.ps1",
+          "sha256": "af1156cbcc5184ab6c75723be2f16fca8e1f42ad2b18d0730a99fb3c6a2d5281"
+        },
+        {
+          "path": "scripts/Invoke-WeaponObservation.ps1",
+          "sha256": "f20234b8f86866c53b9e5a7088617d6cbe7d418ed5260f03bcf8549988143b63"
+        }
+      ]
+    },
+    "FarCry2-contribution": {
+      "root": "D:\\Dev Debug\\Other VR Mods\\FarCry2VR",
+      "head": "a51b86042c5230fbcc336958568fb598527c09b4",
+      "branch": "codex/tracking-arms-physical-steering",
+      "selectedStatus": "M mod/src/common/scenario.h\n M mod/src/common/scenario_capture.h\n M mod/src/scenario_runner.cpp",
+      "files": [
+        {
+          "path": "mod/src/common/scenario.h",
+          "sha256": "6c3a0be137b88e1ded9c81821b91407b6912de64e0109d21252843b28d5f6313"
+        },
+        {
+          "path": "mod/src/scenario_runner.cpp",
+          "sha256": "284367ff2771f586ccd7bdeed0f941d4dba2299b9a2c4242642d67a71bd15aa3"
+        },
+        {
+          "path": "mod/src/common/scenario_capture.h",
+          "sha256": "b474b213810c191e21e6dc498dc40ae265d8a8798ac5a97e78b7b09985d41381"
+        },
+        {
+          "path": "mod/tests/verify_scenario_run.py",
+          "sha256": "51f77f0ac28537a0359e6e8fc5e7ffe9cf664d2ccf079a6d2b448954aabfe34b"
+        },
+        {
+          "path": "receipts/20261026-scenario-runner-1.json",
+          "sha256": "cfb62d1cc1f1d2796729777dbefe5ce7c7dbafcb05b160f9d141d0b2d1b144ab"
+        }
+      ]
+    }
+  },
+  "controls": {
+    "formerValidatorAcceptedHeaderOnly": true,
+    "newValidatorRejectsHeaderOnly": true
+  },
+  "retainedImages": [
+    {
+      "path": "docs\\evidence\\inventory-stereo-live-2026-09-13\\inventory_reopened_stable_left.png",
+      "sha256": "1f5e7c79d229289d2db30ee8dfc97c6c24f8fb18048ce0633152fe481c60083e",
+      "size": [
+        1032,
+        1104
+      ],
+      "nonBlack": true,
+      "pixelSha256": "f59d97ca681185667a2edbb8f95997bcb76eefa7242644041592439f2df98caf",
+      "independentPixelHashMatched": true
+    },
+    {
+      "path": "docs\\evidence\\inventory-stereo-live-2026-09-13\\inventory_reopened_stable_right.png",
+      "sha256": "87cde0efe6ff8acf6d533ecbd4ea9e5f3d216f0cb68512b4c75666848a753bc7",
+      "size": [
+        1032,
+        1104
+      ],
+      "nonBlack": true,
+      "pixelSha256": "4eb231bf76c7909da50e93ef3498a9e22daa4abca609d71a36a83d57857204fb",
+      "independentPixelHashMatched": true
+    },
+    {
+      "path": "docs\\evidence\\inventory-stereo-live-2026-09-13\\inventory_reopened_stable_sbs.png",
+      "sha256": "d917b9505cd8083f21c99345961287dcd5144d554147fce201af3e197fbaede5",
+      "size": [
+        2064,
+        1104
+      ],
+      "nonBlack": true,
+      "pixelSha256": "dfc483a06f913828d40080c1567f75bfe6cff5b2557d19bd102bf9786b4036f5",
+      "independentPixelHashMatched": true
+    }
+  ],
+  "independentDecoder": "Pillow",
+  "ssrRetainedReceiptHashReadback": {
+    "environment": "packaged xr-sim D3D11, native OpenXR inputs, physical hands, pre-source mock",
+    "flows": [
+      {
+        "id": "pistol_reload_fire",
+        "checkpointCount": 7,
+        "images": [
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\01_room_left.png",
+            "sha256": "0eadebddf10388214c0cbdd3846ace276dda21261659903fbe0216c17b3c8c28"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\01_room_right.png",
+            "sha256": "2807509dd91cb2de6febaecbdee942a78c044c8d303bb84dcaf47f2e8287c714"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\01_room_sbs.png",
+            "sha256": "4f69ce2051939c960b321f814b8e3289fa6dd66af18853578bd45496664f138e"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\01_room.png",
+            "sha256": "ff27a44b47e950a51270b54e8a3e0f780a4955afc9c8b05f5f80a418c01cf926"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\02_gripped_left.png",
+            "sha256": "51a7c3ca2133d86b8519cf6865c0ee8d814eaee30e55aa1686ee54fcab4f4d7b"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\02_gripped_right.png",
+            "sha256": "b1f81492fc36423114300506f640ff3138ae2f3f027da1d560280ddd9bbad92f"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\02_gripped_sbs.png",
+            "sha256": "8556bf3bca3a99b2b4223955d1c21c87b19797ce0e9de42d0e6786a718dcac81"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\02_gripped.png",
+            "sha256": "aa91510b5db989c0802a6e715bf0de79ab54b923971f85770eb316eb5d59b3e7"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\03_mag_approach_left.png",
+            "sha256": "591d2da801402a9c4b19f9f5e78603f5d00d0c694a233e5416d3e6bdf4e5cca0"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\03_mag_approach_right.png",
+            "sha256": "60e54727b516ebf73fd18c2de9e4b2ad32e8ad199f486ba03a926a7bf4f568c6"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\03_mag_approach_sbs.png",
+            "sha256": "471ae54b7cd032a9cfdd0c6457b5895a07bf2ec5e57bfb5cb6f0436ac222c485"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\03_mag_approach.png",
+            "sha256": "ad8cacb8acb76924ce64d2874e71f59da8a8c4ab3cf68bc058ffa4a0668b0d56"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\04_inserted_left.png",
+            "sha256": "311ced9f97f7c1505b661fa3a0c995b9a017171c019fced15029b935d4ce632b"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\04_inserted_right.png",
+            "sha256": "510f3e19a42bba9cad004ef060966d7ab7083357d86ae49bca262df56a982af6"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\04_inserted_sbs.png",
+            "sha256": "2d9377a1ae1447eac0df101fb2dced191b9f30fb5fe22920e0e149ed7acd783c"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\04_inserted.png",
+            "sha256": "8ddbabf9f4942cff6253c485f2678c099016f8de95e60bc46148cf031d18604a"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\05_racked_left.png",
+            "sha256": "386843c8e63e35cd65b7c1ef43c88eeb7baed64e8538af8270d491d319be39d4"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\05_racked_right.png",
+            "sha256": "f5760acd07d7df4bd68deaee8b37c7e0b3d0fa1729d0b140be2d4cc4f25d5cd4"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\05_racked_sbs.png",
+            "sha256": "f696ab4553fc4e0c8fe9b646dd3e1626fe92507f4524e850e1ec6fb93cbddfe4"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\05_racked.png",
+            "sha256": "190362dcc10cd18d8e28bd7a52317b7dc67963fe0b287f211c59c214ba4a5fb4"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\06_aim_left.png",
+            "sha256": "b9a49ae48bd26fc8ebe0a8dc07bb1b9121219f5de342877790ad024c349a313a"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\06_aim_right.png",
+            "sha256": "6236af01f640cf903de6a65140d6b08ce1d6b90064d7a3385d64f9b982d88ccf"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\06_aim_sbs.png",
+            "sha256": "ed4619990ddc7edadc57ebd93d85d3ae456d6062aa641b116ae6d1c4beeca5cd"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\06_aim.png",
+            "sha256": "5fce4b55a1e51c20b0a6686a5e1ac2ee04ac57dc22541927f3c94df44f8053b7"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\07_fired_left.png",
+            "sha256": "61bdecfc1ddc9d80ee601b0f11e6c17a585e0a145e1ced7b084ec804fa5c6cbe"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\07_fired_right.png",
+            "sha256": "93adf80f6c18cea0deaf03c70eb42a1389fb733b50337916018ed0a1b9804b75"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\sim\\capture\\07_fired_sbs.png",
+            "sha256": "07a87209799b19b9ce2a38d533590dc1b41339b395c65f6e3b1c32b32ccd14d1"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\pistol_reload_fire\\external\\07_fired.png",
+            "sha256": "7c2b90a19a1e2ade696d2a16e750945140d3d1493f046b9203a9c95541478d3c"
+          }
+        ]
+      },
+      {
+        "id": "inventory_pointer",
+        "checkpointCount": 6,
+        "images": [
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\01_open_left.png",
+            "sha256": "ab9f5ec06a8c59c5c468987d4c7073166cce6cbde06642a84630f2502fb295af"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\01_open_right.png",
+            "sha256": "79a816e48be520a65b040209895ebd2a0ce3bf2830d255ec0d57a58802fc61de"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\01_open_sbs.png",
+            "sha256": "8ccde9f6e8da0b329f2bcea9b85fc4d32c718dac2a4ccd2ef08a78feeeaab395"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\01_open.png",
+            "sha256": "38a138f4074c992e9295df70e698d3cd99fa2bbc0335e1ccb1920b35091eccf3"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\02_carry_left.png",
+            "sha256": "cdf42cec24767a235e98e358bf722e63b78f47d10e4af0828805cff2252c99f9"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\02_carry_right.png",
+            "sha256": "28b0502374a479e662d2f1ba6d4218ac5bb5a3ea111fca4d92497378c2561ddd"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\02_carry_sbs.png",
+            "sha256": "8afb9a50a63c173df8328fbeca01c502304ce3981ab8cdde2db504be581fdc1b"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\02_carry.png",
+            "sha256": "d47e95b79ecf8af07c34fecc2c2e82e44d09731093d36e12bf92e534219a3402"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\03_placed_left.png",
+            "sha256": "abc69f3d41d9522735be81ddf371e5b53f5174b424eccd9687bd4a921b79d42b"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\03_placed_right.png",
+            "sha256": "4823a0839cb18fe0e2684bedf0d1b7b741225c42a184c4a74d6cfc99e752ff90"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\03_placed_sbs.png",
+            "sha256": "dca3c196ef2e902e4570f5c4bcf02c5435c115ee3742fda59289f1d347df348e"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\03_placed.png",
+            "sha256": "a6a5b70c9e7e5b0d83af50baa407e0dff48892b88d860a3bd62749ba7dd431dd"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\04_take_all_left.png",
+            "sha256": "e7066d0f663b1fcd2f5681e40d9065424ecc4fc65561bc5c7833a723f5e867ba"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\04_take_all_right.png",
+            "sha256": "406925f554418d2e377f93ce4988b55c28bf095c4ec40345216f8d6a9833a670"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\04_take_all_sbs.png",
+            "sha256": "1b8236dca19800911c0fa0dbe79d0e8b55a1ee44890b9841558db7d04d45a59f"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\04_take_all.png",
+            "sha256": "a3caf1e30072678b7be85aa41a006b10c8a22655d25a7caf04b267bb34e1a5d3"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\05_closed_left.png",
+            "sha256": "271a90516174f1cf2004572518ca2cab86f8c5154a598fc3c2a50898e87cc8e5"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\05_closed_right.png",
+            "sha256": "eb6fd1280d9c05e4e498eed731d7870bff4a5094b27b1df4c072143ce36e6007"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\05_closed_sbs.png",
+            "sha256": "98f2678635beb1e4ac990a66a501a2531f99cbce1e575e0108dc1b2189af61d3"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\05_closed.png",
+            "sha256": "8e61571d0b61001def8638993e5609b7196d7f88d0682aa38a40688a19603e93"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\06_reopened_left.png",
+            "sha256": "5a8c374ea8b1695527efb728d6881f80bbd67cd24f659ad14def34259f34e5ce"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\06_reopened_right.png",
+            "sha256": "f06b4f9f6667ebfaa6a389a5d6434380cd91b2b73628abbeb6945eb51ed5f44d"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\sim\\capture\\06_reopened_sbs.png",
+            "sha256": "533d81aefbf44b177a8cd1c6d8f0283d95e9e8d3d981b0b50ceaf504c75baecc"
+          },
+          {
+            "file": "evidence\\scripted-playtest-packaged-final\\inventory_pointer\\external\\06_reopened.png",
+            "sha256": "a5b4496fbfd753bd679199d669d16f86cedf18d7f4043e8ad79c8f6e1e3cf846"
+          }
+        ]
+      }
+    ],
+    "note": "Saved-file hash verification only; no new runtime/headset acceptance."
+  }
+}

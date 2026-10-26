@@ -6,6 +6,7 @@ supports offline tests; that harness is not a native game acceptance result.
 from __future__ import annotations
 import argparse
 from contextlib import contextmanager
+from datetime import datetime, timezone
 import hashlib
 import html
 import json
@@ -22,17 +23,29 @@ import zlib
 
 HERE=Path(__file__).resolve().parent
 SCENARIOS=('menu','inventory','two_hand','zero_g')
+CHECKPOINTS={
+    'menu':('menu-before','menu-after-down','menu-after-up','menu-closed'),
+    'inventory':('inventory-before','inventory-open','inventory-after-tab','inventory-closed'),
+    'two_hand':('two-hand-before','two-hand-attached','two-hand-detached'),
+    'zero_g':('zero-g-before','zero-g-anchored','zero-g-after-pull','zero-g-before-push','zero-g-after-push','zero-g-menu-cancelled')}
 TARGET='7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7'
 
 class Failure(RuntimeError): pass
 class Blocked(Failure): pass
 class Timeout(Failure): pass
+class BudgetExceeded(Failure): pass
 
 def require(ok,message):
     if not ok: raise Failure(message)
 
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
-def dump(path,value): Path(path).write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+def dump(path,value):
+    # Reports are also read by offline reviewers while a run is in progress.
+    path=Path(path);temporary=path.with_name(path.name+'.'+uuid.uuid4().hex+'.tmp')
+    try:
+        temporary.write_text(json.dumps(value,indent=2,allow_nan=False)+'\n',encoding='utf-8');temporary.replace(path)
+    finally:
+        if temporary.exists():temporary.unlink()
 def vector(v,maximum=4):
     require(isinstance(v,list) and len(v)==3 and all(type(x) in (int,float) and math.isfinite(x) and abs(x)<=maximum for x in v),'Expected a finite bounded 3-vector')
     return v
@@ -50,8 +63,9 @@ def fixture(path):
     require(.001<=z['minCameraMotion']<=.1,'Camera motion threshold must be 1..100 mm')
     return f
 
-def plan(f,selected):
-    return dict(mode='PLAN_ONLY',launches_game=False,writes_commands=False,fixture=f['name'],scenarios=[dict(name=n,
+def plan(f,selected,capture_frames=1,frame_gap=3,budget=300):
+    return dict(mode='PLAN_ONLY',launches_game=False,writes_commands=False,fixture=f['name'],
+        limits=dict(runSeconds=budget,cleanupSeconds=45,captureFrames=capture_frames,minimumFrameGap=frame_gap),scenarios=[dict(name=n,
         prerequisite='fresh gameplay; zero_g also requires ordinary state9 and fixed geometry within reach' if n=='zero_g' else
         'fresh gameplay; two_hand also requires supported long-weapon geometry' if n=='two_hand' else 'fresh gameplay',
         captures={'menu':['before navigation','after down','after up','closed'],
@@ -69,11 +83,11 @@ class WindowsBackend:
                      Path(self.base['stateDir'])/'state.json',Path(self.base['runDir'])/'PreyVR.log'):
             require(path.is_file(),f'Missing dependency: {path}')
         self.index=0;self.module_checked=False
-    def call(self,action,**fields):
+    def call(self,action,_timeout=30,**fields):
         self.index+=1;request=self.out/'transport'/f'{self.index:04d}.json';request.parent.mkdir(exist_ok=True)
-        dump(request,dict(self.base,action=action,**fields))
+        dump(request,dict(self.base,timeout=min(10,_timeout),action=action,**fields))
         result=subprocess.run([self.powershell,'-NoProfile','-NonInteractive','-File',str(HERE/'bridge.ps1'),'-RequestFile',str(request)],
-                              text=True,encoding='utf-8',errors='replace',capture_output=True,timeout=30)
+                              text=True,encoding='utf-8',errors='replace',capture_output=True,timeout=_timeout)
         (request.with_suffix('.stdout.txt')).write_text(result.stdout,encoding='utf-8')
         (request.with_suffix('.stderr.txt')).write_text(result.stderr,encoding='utf-8')
         try: reply=json.loads(result.stdout.strip().splitlines()[-1])
@@ -87,19 +101,62 @@ class WindowsBackend:
         if action=='preflight':self.expected_hash=data['loadedDllHash']
         return data
 
-def png_size(path):
-    data=Path(path).read_bytes();require(data[:8]==b'\x89PNG\r\n\x1a\n','Missing PNG signature')
-    at=8;size=None;ended=False
+def png_info(path):
+    """Decode the non-interlaced RGB/RGBA8 output used by xr-sim's WIC writer.
+
+    CRCs alone accept an IHDR/IEND shell without any image. Bound inflation and
+    reverse all five row filters before trusting the pixels, independently of
+    the sidecar's nonBlackPct. Unsupported formats fail explicitly.
+    """
+    path=Path(path);require(path.stat().st_size<=128*1024*1024,'PNG file exceeds capture budget')
+    data=path.read_bytes();require(data[:8]==b'\x89PNG\r\n\x1a\n','Missing PNG signature')
+    at=8;size=None;ended=False;compressed=bytearray();idat=False;idat_ended=False;channels=0
     while at+12<=len(data):
         length=struct.unpack_from('>I',data,at)[0];kind=data[at+4:at+8];end=at+12+length
         require(end<=len(data),'Truncated PNG chunk')
         require(zlib.crc32(data[at+4:at+8+length])&0xffffffff==struct.unpack_from('>I',data,at+8+length)[0],'PNG CRC mismatch')
+        payload=data[at+8:at+8+length]
         if kind==b'IHDR':
-            require(size is None and length==13,'Malformed PNG header');size=struct.unpack_from('>II',data,at+8)
+            require(at==8 and size is None and length==13,'Malformed PNG header')
+            w,h,depth,color,compression,filtering,interlace=struct.unpack('>IIBBBBB',payload)
+            require(depth==8 and color in (2,6) and compression==filtering==interlace==0,'Unsupported PNG layout')
+            channels=3 if color==2 else 4;size=(w,h)
+            require(min(size)>1 and (w*channels+1)*h<=256*1024*1024,'PNG dimensions exceed capture budget')
+        elif kind==b'IDAT':
+            require(size and not idat_ended,'Missing PNG header or non-consecutive IDAT');idat=True;compressed.extend(payload)
+        elif kind==b'IEND':
+            require(length==0 and idat,'Missing PNG image data');ended=True
+        else:
+            require(size and (kind==b'PLTE' or kind[0]&32),'Unsupported PNG critical chunk')
+            if idat:idat_ended=True
         at=end
-        if kind==b'IEND': ended=True;break
-    require(size and ended and at==len(data) and min(size)>1,'Incomplete PNG')
-    return size
+        if ended:break
+    require(size and ended and at==len(data),'Incomplete PNG')
+    w,h=size;stride=w*channels;expected=(stride+1)*h
+    try:
+        decoder=zlib.decompressobj();pixels=decoder.decompress(compressed,expected+1)
+        require(len(pixels)==expected and decoder.eof and not decoder.unconsumed_tail and not decoder.unused_data,'Invalid/inflated PNG image data')
+    except zlib.error as error:raise Failure('Invalid PNG compressed image data') from error
+    previous=bytearray(stride);nonblack=False;pixel_hash=hashlib.sha256()
+    for y in range(h):
+        offset=y*(stride+1);kind=pixels[offset];require(kind<=4,'Invalid PNG row filter')
+        row=bytearray(pixels[offset+1:offset+1+stride])
+        if kind:
+            for x in range(stride):
+                left=row[x-channels] if x>=channels else 0;up=previous[x];corner=previous[x-channels] if x>=channels else 0
+                if kind==1:predictor=left
+                elif kind==2:predictor=up
+                elif kind==3:predictor=(left+up)//2
+                else:
+                    p=left+up-corner;a=abs(p-left);b=abs(p-up);c=abs(p-corner)
+                    predictor=left if a<=b and a<=c else up if b<=c else corner
+                row[x]=(row[x]+predictor)&255
+        if not nonblack:nonblack=any(row[0::channels]) or any(row[1::channels]) or any(row[2::channels])
+        pixel_hash.update(row)
+        previous=row
+    return dict(size=size,nonBlack=nonblack,pixelSha256=pixel_hash.hexdigest())
+
+def png_size(path): return png_info(path)['size']
 
 def validate_capture(base,before,after):
     meta=json.loads(base.with_suffix('.json').read_text(encoding='utf-8'))
@@ -113,10 +170,16 @@ def validate_capture(base,before,after):
     files={}
     for suffix,factor in (('left',1),('right',1),('sbs',2)):
         path=base.parent/(base.name+'_'+suffix+'.png')
-        require(png_size(path)==(meta['width']*factor,meta['height']),'Eye PNG/sidecar dimensions disagree')
+        pixels=png_info(path)
+        require(pixels['size']==(meta['width']*factor,meta['height']),'Eye PNG/sidecar dimensions disagree')
+        require(pixels['nonBlack'],'Decoded eye PNG is black despite capture metadata')
         files[suffix]=dict(path=path.name,sha256=digest(path))
     return dict(frame=meta['frameIndex'],displayTimeNs=meta['displayTimeNs'],width=meta['width'],height=meta['height'],layers=meta['layerCount'],files=files,
-                json=base.with_suffix('.json').name,visualReview='PENDING')
+                json=base.with_suffix('.json').name,jsonSha256=digest(base.with_suffix('.json')),visualReview='PENDING')
+
+def capture_context(p):
+    return (p['reference'],p['tracking']['epoch'],p['menu']['epoch'],p['menu']['mask'],
+            p['pose']['valid'],p['pose']['player'],p['pose']['weapon'],p['twoHand']['held'],p['grab']['owns'])
 
 @contextmanager
 def lease(directory):
@@ -129,16 +192,28 @@ def lease(directory):
         if path.exists() and json.loads(path.read_text(encoding='ascii')).get('token')==token: path.unlink()
 
 class Runner:
-    def __init__(self,backend,f,out,selected,label='candidate',expected_dll='',clock=time.monotonic,sleep=time.sleep):
+    def __init__(self,backend,f,out,selected,label='candidate',expected_dll='',clock=time.monotonic,sleep=time.sleep,
+                 capture_frames=1,frame_gap=3,budget=300):
+        require(type(capture_frames) is int and 1<=capture_frames<=6,'Capture frames must be 1..6')
+        require(type(frame_gap) is int and 1<=frame_gap<=180,'Frame gap must be 1..180')
+        require(type(budget) in (int,float) and math.isfinite(budget) and 30<=budget<=900,'Run budget must be 30..900 seconds')
         self.b=backend;self.f=f;self.out=Path(out);self.selected=selected;self.clock=clock;self.sleep=sleep
+        self.capture_frames=capture_frames;self.frame_gap=frame_gap;self.budget=budget;self.deadline=None
         self.expected_dll=expected_dll;self.pid=0;self.sequence=0;self.saved=None;self.initial=None;self.changed={};self.capture_index=0
         self.report=dict(schema=1,environment=backend.environment,label=label,fixture=f,fixtureHash=hashlib.sha256(json.dumps(f,sort_keys=True).encode()).hexdigest(),
                          driver=dict(runnerSha256=digest(__file__),bridgeSha256=digest(HERE/'bridge.ps1')),
+                         limits=dict(runSeconds=budget,cleanupSeconds=45,captureFrames=capture_frames,minimumFrameGap=frame_gap),
                          verdict='RUNNING',visualReview='PENDING',scenarios=[],cleanup=[],events=[])
         self.active=None;self.drove_inputs=False
     def event(self,kind,**data): self.report['events'].append(dict(kind=kind,**data))
+    def call(self,action,**fields):
+        remaining=self.deadline-self.clock() if self.deadline is not None else 30
+        if remaining<=0:raise BudgetExceeded('Total run/cleanup time budget exhausted')
+        result=self.b.call(action,_timeout=min(30,remaining),**fields)
+        if self.deadline is not None and self.clock()>=self.deadline:raise BudgetExceeded('Total run/cleanup time budget exhausted')
+        return result
     def sample(self):
-        data=self.b.call('sample');p=data['probe']
+        data=self.call('sample');p=data['probe']
         require(p['schema']==1 and p['result']==0 and p['request']==data['request'] and p['pid']==self.pid,'Native response correlation/PID mismatch')
         require(p['sample']>self.sequence,'Native probe sequence did not advance');self.sequence=p['sample']
         self.event('state',probe=p)
@@ -156,10 +231,10 @@ class Runner:
         except Timeout as error:raise Blocked(str(error)) from error
     @staticmethod
     def gameplay(p): return p['menu']['known'] and p['menu']['gameplay'] and p['menu']['mask']==0 and not p['menu']['options'] and p['tracking']['valid'] and p['pose']['valid']
-    def sim(self,*lines): self.drove_inputs=True;self.event('sim',lines=lines);return self.b.call('sim',lines=list(lines))
+    def sim(self,*lines): self.drove_inputs=True;self.event('sim',lines=lines);return self.call('sim',lines=list(lines))
     def mod(self,command):
         require(re.fullmatch(r'(?:aim.twohand|flight.controls|flight.grab|flight.grab.reach|flight.push.strength|flight.push.limit|ui.inventory|body.yaw|body.room) \d+',command),'Unsupported regression setting command')
-        reply=self.b.call('mod',command=command)
+        reply=self.call('mod',command=command)
         result_lines='\n'.join(line for line in reply['reply'].splitlines() if not line.lstrip().startswith('{'))
         require(re.search(r'\bresult=0\b',result_lines) and not re.search(r'\bresult=(?!0\b)\S+',result_lines),'Native setter refused or omitted result: '+reply['reply'])
         require(reply['probe']['pid']==self.pid and reply['probe']['request']==reply['request'],'Setter reply correlation mismatch')
@@ -168,19 +243,35 @@ class Runner:
         if key not in self.changed: self.changed[key]=(command,self.saved[key])
         self.mod(f'{command} {int(value)}')
     def shot(self,name):
+        first=None;previous=None
+        for index in range(self.capture_frames):
+            if previous is not None:
+                end=self.clock()+15
+                while self.call('status')['state']['frame']<previous['frame']+self.frame_gap:
+                    if self.clock()>=end:raise Timeout('Frame sequence stalled')
+                    self.sleep(.05)
+            p=self.shot_frame(name if index==0 else f'{name}--{index+1:02d}',name,index)
+            if first is None:first=p
+            current=self.active['captures'][-1]
+            if previous is not None:
+                require(current['frame']>previous['frame'] and current['displayTimeNs']>previous['displayTimeNs'],'Non-monotonic frame sequence')
+                require(capture_context(previous['probeAfter'])==capture_context(current['probeBefore']),'Checkpoint sequence crossed native ownership/reference context')
+            previous=current
+        return first
+    def shot_frame(self,name,checkpoint,index):
         p=self.wait('fresh state before capture',lambda p:p['menu']['known'] and p['tracking']['valid'])
-        before=self.b.call('status')['state'];self.capture_index+=1
+        before=self.call('status')['state'];self.capture_index+=1
         tag=f'r{self.report["runId"]}-{self.capture_index:02d}-{name}'
         base=self.out/tag
-        self.b.call('capture',outBase=str(base))
-        after=self.b.call('status')['state'];cap=validate_capture(base,before,after);q=self.sample()
+        self.call('capture',outBase=str(base))
+        after=self.call('status')['state'];cap=validate_capture(base,before,after);q=self.sample()
         require(q['tracking']['valid'] and p['tracking']['epoch']==q['tracking']['epoch'] and p['reference']==q['reference'],'Capture crossed tracking/reference context')
         require(p['tracking']['displayTimeNs']<=cap['displayTimeNs']<=q['tracking']['displayTimeNs'],'Capture is outside observed XR publication interval')
         require(q['menu']['known'] and p['menu']['epoch']==q['menu']['epoch'] and p['menu']['mask']==q['menu']['mask'],'Native modal owner changed during capture')
         require(p['twoHand']['held']==q['twoHand']['held'] and p['grab']['owns']==q['grab']['owns'],'Interaction ownership changed during capture')
         if p['pose']['valid'] and q['pose']['valid']:
             require(p['pose']['player']==q['pose']['player'] and p['pose']['weapon']==q['pose']['weapon'],'Player/weapon changed during capture')
-        cap.update(name=name,probeBefore=p,probeAfter=q)
+        cap.update(name=name,checkpoint=checkpoint,sequenceIndex=index,probeBefore=p,probeAfter=q)
         self.active['captures'].append(cap);self.event('capture',name=name,frame=cap['frame']);self.save()
         return p
     def rig(self,left=None):
@@ -197,10 +288,10 @@ class Runner:
         require(self.sample()['menu']['navigationEnabled'],'Menu navigation is disabled; enable VR with normal startup first')
         self.sim('btn menu press 150');self.wait('native pause menu',lambda p:p['menu']['known'] and p['menu']['mask']==1)
         p=self.shot('menu-before');actions=p['menu']['actions']
-        self.b.call('pulse',lines=['stick r 0 -1'],releaseLines=['stick r center'],durationMs=150)
+        self.call('pulse',lines=['stick r 0 -1'],releaseLines=['stick r center'],durationMs=150)
         self.wait('menu navigation dispatch',lambda p:p['menu']['actions']>actions)
         self.wait('pause menu remains owner',lambda p:p['menu']['mask']==1);self.shot('menu-after-down')
-        self.b.call('pulse',lines=['stick r 0 1'],releaseLines=['stick r center'],durationMs=150)
+        self.call('pulse',lines=['stick r 0 1'],releaseLines=['stick r center'],durationMs=150)
         self.wait('reverse menu navigation dispatch',lambda p:p['menu']['actions']>actions+1);self.shot('menu-after-up')
         self.sim('btn b press 150');self.wait('gameplay after pause',self.gameplay);self.shot('menu-closed')
         self.active['limits']='Dispatch and native modal ownership checked; selected row requires image review.'
@@ -251,7 +342,7 @@ class Runner:
         z=self.f['zeroG'];self.rig(z['leftAtWall'])
         p=self.need('ordinary native zero-g state9',lambda p:self.gameplay(p) and p['flight']['active'] and p['flight']['ownerError']==0 and p['flight']['state']==9)
         self.shot('zero-g-before');self.anchor_base=p['grab']['submitted'];self.anchored();self.stable_anchor();a=self.shot('zero-g-anchored')
-        self.b.call('motion',start=z['leftAtWall'],delta=z['stroke'],durationMs=z['durationMs'],release=False)
+        self.call('motion',start=z['leftAtWall'],delta=z['stroke'],durationMs=z['durationMs'],release=False)
         b=self.wait('pull submission and current pose',lambda p:self.gameplay(p) and p['grab']['owns'] and p['grab']['submitted']>a['grab']['submitted'])
         self.check_motion(a,b,z['stroke']);self.shot('zero-g-after-pull')
         # Still release control: holding before the command/capture roundtrip
@@ -259,7 +350,7 @@ class Runner:
         p=self.sample();self.sim('grip l 0');p=self.wait('still release without launch',lambda s:not s['grab']['owns'])
         require(p['grab']['pushes']==a['grab']['pushes'],'Stationary release unexpectedly authorized a push')
         hand=add(z['leftAtWall'],z['stroke']);self.anchor_base=p['grab']['submitted'];self.anchored();self.stable_anchor();a=self.shot('zero-g-before-push')
-        self.b.call('motion',start=hand,delta=z['stroke'],durationMs=z['durationMs'],release=True)
+        self.call('motion',start=hand,delta=z['stroke'],durationMs=z['durationMs'],release=True)
         b=self.wait('one physical push and acknowledged native release delivery',lambda p:self.gameplay(p) and p['grab']['pushes']==a['grab']['pushes']+1 and
                     p['grab']['releaseSerial']>a['grab']['releaseSerial'] and p['grab']['submitted']>a['grab']['submitted'] and not p['grab']['owns'])
         self.check_motion(a,b,z['stroke']);self.shot('zero-g-after-push');p=self.sample()
@@ -279,19 +370,20 @@ class Runner:
         dump(self.out/'report.json',self.report)
         rows=[]
         for case in self.report['scenarios']:
-            images=''.join('<figure><figcaption>'+html.escape(cap['name'])+'</figcaption>'+''.join(
+            images=''.join('<figure><figcaption>'+html.escape(cap['name'])+f' · frame {cap["frame"]} · XR ns {cap["displayTimeNs"]}</figcaption>'+''.join(
                 f'<a href="{html.escape(cap["files"][eye]["path"],quote=True)}"><img src="{html.escape(cap["files"][eye]["path"],quote=True)}" alt="{eye} eye"></a>' for eye in ('left','right'))+'</figure>' for cap in case['captures'])
             rows.append('<section><h2>'+html.escape(case['name'])+' — '+html.escape(case['verdict'])+'</h2><p>'+html.escape(case.get('error',case.get('limits','')))+ '</p>'+images+'</section>')
-        page='<!doctype html><meta charset="utf-8"><title>PreyVR regression</title><style>body{background:#0c1218;color:#e8e6d5;font:16px system-ui;margin:32px}h1,h2{color:#f1a83f}figure{display:inline-block;width:46%;vertical-align:top}img{width:49%}figcaption{margin:12px 0}a{color:#f1a83f}</style><h1>PreyVR regression — '+html.escape(self.report['verdict'])+'</h1><p>Environment: '+html.escape(self.report['environment'])+'. Visual review: PENDING. Each pair shows left and right eyes.</p>'+''.join(rows)
+        page='<!doctype html><meta charset="utf-8"><title>PreyVR regression</title><style>body{background:#0c1218;color:#e8e6d5;font:16px system-ui;margin:32px}h1,h2{color:#f1a83f}figure{display:inline-block;width:46%;vertical-align:top}img{width:49%}figcaption{margin:12px 0}a{color:#f1a83f}</style><h1>PreyVR regression — '+html.escape(self.report['verdict'])+'</h1><p>Environment: '+html.escape(self.report['environment'])+'. Visual review: PENDING. Each pair shows left and right eyes. Sequences are sampled checkpoints, not continuous video or performance measurements. A separate visual-review.json may record subsequent review; this mechanical report stays immutable.</p>'+''.join(rows)
         (self.out/'report.html').write_text(page,encoding='utf-8')
     def run(self):
         require(not self.out.exists(),'Output directory already exists; use a unique run directory');self.out.mkdir(parents=True)
         self.report['runId']=uuid.uuid4().hex[:12]
+        began=self.clock();self.deadline=began+self.budget
         try:
-            info=self.b.call('preflight');self.pid=info['ownerPid'];self.initial=info['state'];self.report['identity']=info
+            info=self.call('preflight');self.pid=info['ownerPid'];self.initial=info['state'];self.report['identity']=info
             require(info['gameHash']==TARGET,'Unsupported game identity')
             require(not self.expected_dll or info['loadedDllHash']==self.expected_dll,'Injected DLL differs from expected build')
-            before=self.b.call('status')['state'];self.sleep(.1);after=self.b.call('status')['state']
+            before=self.call('status')['state'];self.sleep(.1);after=self.call('status')['state']
             require(after['pid']==self.pid and after['frame']>before['frame'],'xr-sim session is stale or frames stalled')
             self.saved=self.sample()['settings'].copy()
             self.need('fresh gameplay at prepared fixture',self.gameplay)
@@ -305,6 +397,8 @@ class Runner:
             self.report['verdict']='BLOCKED' if isinstance(error,Blocked) else 'FAILED';self.report['error']=str(error)
             if self.active:self.active.update(verdict=self.report['verdict'],error=str(error))
         finally:
+            # A failed execution watchdog must not prevent revocation/release.
+            self.report['executionSeconds']=self.clock()-began;cleanup_began=self.clock();self.deadline=cleanup_began+45
             if self.saved is not None and (self.drove_inputs or self.changed):
                 safe_release=True
                 if 'grab' in self.changed:
@@ -324,17 +418,23 @@ class Runner:
                     require(all(current[k]==v for k,(_,v) in self.changed.items()),'Runtime preference readback mismatch')
                 except Exception as error:self.report['cleanup'].append(str(error))
             if self.report['cleanup']:self.report['verdict']='FAILED_CLEANUP'
+            self.report['cleanupSeconds']=self.clock()-cleanup_began
             self.save()
         return self.report
 
 def compare(report,baseline_file,out):
     base_path=Path(baseline_file);base=json.loads(base_path.read_text(encoding='utf-8'))
     require(base['schema']==1 and base['verdict']=='CHECKS_PASSED_REVIEW_PENDING','Baseline did not finish its automated checks')
+    complete_coverage(base)
+    if report['verdict']=='CHECKS_PASSED_REVIEW_PENDING':complete_coverage(report)
     require(base['environment']==report['environment'] and base['fixtureHash']==report['fixtureHash'],'Baseline fixture/environment mismatch')
+    for field in ('captureFrames','minimumFrameGap'):
+        require(base.get('limits',{}).get(field,1 if field=='captureFrames' else 3)==report.get('limits',{}).get(field,1 if field=='captureFrames' else 3),'Baseline capture sampling mismatch: '+field)
     require(base['identity']['gameHash']==report['identity']['gameHash'],'Baseline target mismatch')
     for field in ('ipdMm','fovDeg','recommendedViews'):
         require(base['identity']['state'].get(field)==report['identity']['state'].get(field),'Baseline optics/profile mismatch: '+field)
     a={c['name']:c for case in base['scenarios'] for c in case['captures']};b={c['name']:c for case in report['scenarios'] for c in case['captures']}
+    require(len(b)==sum(len(case['captures']) for case in report['scenarios']),'Duplicate candidate capture labels')
     require(b.keys()<=a.keys(),'Candidate has captures absent from baseline')
     missing=sorted(a.keys()-b.keys())
     if report['verdict']=='CHECKS_PASSED_REVIEW_PENDING':require(not missing,'Baseline scenario/capture coverage mismatch')
@@ -346,6 +446,10 @@ def compare(report,baseline_file,out):
         for eye in ('left','right'):
             path=(base_path.parent/old['files'][eye]['path']).resolve()
             require(path.parent==base_path.parent.resolve() and digest(path)==old['files'][eye]['sha256'],'Baseline artifact missing, changed or outside report directory')
+            require(png_size(path)==(old['width'],old['height']),'Baseline PNG dimensions disagree')
+            candidate=(Path(out)/cap['files'][eye]['path']).resolve()
+            require(candidate.parent==Path(out).resolve() and digest(candidate)==cap['files'][eye]['sha256'],'Candidate artifact missing, changed or outside report directory')
+            require(png_size(candidate)==(cap['width'],cap['height']),'Candidate PNG dimensions disagree')
             target=Path(out)/'baseline'/f'{name}_{eye}.png';target.parent.mkdir(exist_ok=True)
             shutil.copyfile(path,target)
             entry['eyes'][eye]=dict(baseline=target.relative_to(out).as_posix(),candidate=cap['files'][eye]['path'],unchanged=old['files'][eye]['sha256']==cap['files'][eye]['sha256'])
@@ -357,21 +461,95 @@ def compare(report,baseline_file,out):
         blocks.append('<section><h2>'+html.escape(row['name'])+'</h2>'+images+'</section>')
     (Path(out)/'comparison.html').write_text('<!doctype html><meta charset="utf-8"><title>PreyVR before / after</title><style>body{background:#0c1218;color:#e8e6d5;font:16px system-ui;margin:30px}img{width:46%}</style><h1>Baseline / candidate — review pending</h1><p>Candidate: '+html.escape(report['verdict'])+'. Missing captures: '+html.escape(', '.join(missing) or 'none')+'. Pixel/hash differences describe change, not correctness.</p>'+''.join(blocks),encoding='utf-8')
 
+def complete_coverage(report):
+    cases=report['scenarios'];names=[case['name'] for case in cases]
+    require(names and len(set(names))==len(names) and all(n in SCENARIOS for n in names),'Unknown/duplicate scenario coverage')
+    require(report['verdict']=='CHECKS_PASSED_REVIEW_PENDING' and not report.get('cleanup') and
+            all(case['verdict']=='CHECKS_PASSED' for case in cases),'Failed/incomplete mechanics cannot receive visual PASS or serve as baseline')
+    count=report.get('limits',{}).get('captureFrames',1);require(type(count) is int and 1<=count<=6,'Invalid sample coverage')
+    for case in cases:
+        expected={name if index==0 else f'{name}--{index+1:02d}' for name in CHECKPOINTS[case['name']] for index in range(count)}
+        actual=[cap['name'] for cap in case['captures']]
+        require(len(actual)==len(set(actual)) and set(actual)==expected,'Incomplete expected checkpoint/eye sample coverage')
+
+def review_artifacts(report,directory,names,passing):
+    """Bind a review to exact candidate eye/SBS PNGs and XR sidecars, offline."""
+    require(report.get('schema')==1 and report.get('environment') in ('in_game','harness'),'Unknown report schema/environment')
+    cases=report['scenarios'];case_names=[case['name'] for case in cases]
+    require(case_names and len(set(case_names))==len(case_names) and all(n in SCENARIOS for n in case_names),'Unknown/duplicate scenario coverage')
+    caps=[cap for case in cases for cap in case['captures']];by_name={cap['name']:cap for cap in caps}
+    require(len(by_name)==len(caps) and names and len(set(names))==len(names) and set(names)<=by_name.keys(),'Missing, unknown or duplicate review captures')
+    if passing:
+        complete_coverage(report)
+        require(set(names)==by_name.keys(),'Visual PASS requires every expected checkpoint/eye sample')
+    artifacts={};directory=Path(directory).resolve()
+    for name in names:
+        require(re.fullmatch(r'[a-z0-9_-]{1,80}',name),'Invalid capture label')
+        cap=by_name[name]
+        for eye,factor in (('left',1),('right',1),('sbs',2)):
+            asset=cap['files'][eye];path=(directory/asset['path']).resolve()
+            require(path.parent==directory and digest(path)==asset['sha256'],'Changed, missing or external review image')
+            image=png_info(path);require(image['size']==(cap['width']*factor,cap['height']),'Review image dimension mismatch')
+            if passing:require(image['nonBlack'],'Black review image')
+            artifacts[path.name]=asset['sha256']
+        path=(directory/cap['json']).resolve()
+        require(path.parent==directory and digest(path)==cap.get('jsonSha256'),'Changed/missing or unhashed XR sidecar; cannot certify old reports')
+        meta=json.loads(path.read_text(encoding='utf-8'))
+        require(meta['frameIndex']==cap['frame'] and meta['displayTimeNs']==cap['displayTimeNs'] and
+                (meta['width'],meta['height'])==(cap['width'],cap['height']),'Review sidecar context mismatch')
+        artifacts[path.name]=cap['jsonSha256']
+    return artifacts
+
+def record_review(directory,reviewer,verdict,notes,names):
+    require(reviewer.strip() and len(notes.strip())>=10 and verdict in ('PASS','FAIL'),'Reviewer, PASS/FAIL and substantive notes required')
+    directory=Path(directory).resolve();path=directory/'report.json';report=json.loads(path.read_text(encoding='utf-8'))
+    artifacts=review_artifacts(report,directory,names,verdict=='PASS')
+    receipt=dict(schema=1,reviewer=reviewer.strip(),verdict=verdict,notes=notes.strip(),environment=report['environment'],
+                 recordedUtc=datetime.now(timezone.utc).isoformat(),reportSha256=digest(path),captures=names,artifacts=artifacts,
+                 scope='Candidate both-eye/SBS captures and XR sidecars only; baseline comparison is not certified.',headset='NOT_MEASURED')
+    with (directory/'visual-review.json').open('x',encoding='utf-8') as out:json.dump(receipt,out,indent=2,allow_nan=False);out.write('\n')
+    return receipt
+
+def verify_review(directory):
+    directory=Path(directory);path=directory/'report.json'
+    receipt=json.loads((directory/'visual-review.json').read_text(encoding='utf-8'))
+    require(receipt.get('schema')==1 and receipt.get('verdict') in ('PASS','FAIL') and receipt.get('headset')=='NOT_MEASURED','Unknown review schema/verdict')
+    require(digest(path)==receipt['reportSha256'],'Review is stale: mechanical report changed')
+    report=json.loads(path.read_text(encoding='utf-8'))
+    require(receipt.get('environment')==report['environment'],'Review environment mismatch')
+    require(review_artifacts(report,directory,receipt['captures'],receipt['verdict']=='PASS')==receipt['artifacts'],'Review is stale: evidence changed')
+    return receipt
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--execute',action='store_true');p.add_argument('--fixture',type=Path,default=HERE/'default-fixture.json')
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument('--execute',action='store_true');mode.add_argument('--review-run',type=Path);mode.add_argument('--verify-review',type=Path)
+    p.add_argument('--fixture',type=Path,default=HERE/'default-fixture.json')
     p.add_argument('--scenarios',default=','.join(SCENARIOS));p.add_argument('--label',default='candidate');p.add_argument('--baseline',type=Path)
+    p.add_argument('--capture-frames',type=int,default=1);p.add_argument('--frame-gap',type=int,default=3);p.add_argument('--budget-seconds',type=float,default=300)
+    p.add_argument('--reviewer',default='');p.add_argument('--review-verdict',choices=('PASS','FAIL'));p.add_argument('--review-notes',default='')
+    p.add_argument('--review-captures',default='',help='Comma-separated capture labels inspected, or all; PASS needs complete coverage')
     for name in ('run-dir','state-dir','dll','out','sim-root'):p.add_argument('--'+name,default='')
     p.add_argument('--powershell',default='pwsh');args=p.parse_args(argv)
     try:
+        if args.verify_review:print(json.dumps(verify_review(args.verify_review),indent=2));return 0
+        if args.review_run:
+            names=args.review_captures.split(',')
+            if args.review_captures=='all':
+                report=json.loads((args.review_run/'report.json').read_text(encoding='utf-8'))
+                names=[cap['name'] for case in report['scenarios'] for cap in case['captures']]
+            print(json.dumps(record_review(args.review_run,args.reviewer,args.review_verdict,args.review_notes,names),indent=2));return 0
+        require(1<=args.capture_frames<=6 and 1<=args.frame_gap<=180,'Capture frames must be 1..6; frame gap must be 1..180')
+        require(math.isfinite(args.budget_seconds) and 30<=args.budget_seconds<=900,'Run budget must be 30..900 seconds')
         f=fixture(args.fixture);selected=args.scenarios.split(',')
         require(selected and len(set(selected))==len(selected) and all(s in SCENARIOS for s in selected),'Unknown or duplicate scenario')
-        if not args.execute:print(json.dumps(plan(f,selected),indent=2));return 0
+        if not args.execute:print(json.dumps(plan(f,selected,args.capture_frames,args.frame_gap,args.budget_seconds),indent=2));return 0
         require(all((args.run_dir,args.state_dir,args.dll,args.out,args.sim_root)),'Execution needs explicit run/state directories, DLL, output and xr-sim root')
         dll=Path(args.dll).resolve();require(dll.is_file(),'Expected DLL does not exist')
         out=Path(args.out).resolve();require(not out.exists(),'Use a new output directory')
         with lease(args.state_dir):
-            backend=WindowsBackend(args,out);runner=Runner(backend,f,out,selected,args.label,digest(dll));r=runner.run()
+            backend=WindowsBackend(args,out);runner=Runner(backend,f,out,selected,args.label,digest(dll),
+                        capture_frames=args.capture_frames,frame_gap=args.frame_gap,budget=args.budget_seconds);r=runner.run()
         if args.baseline and 'identity' in r:
             try:compare(r,args.baseline,out)
             except (Failure,OSError,ValueError,KeyError) as error:
@@ -380,6 +558,6 @@ def main(argv=None):
                 runner.save()
         print(r['verdict']+' — '+str(out/'report.html'))
         return 0 if r['verdict']=='CHECKS_PASSED_REVIEW_PENDING' else 1
-    except (Failure,ValueError,OSError,KeyError) as error:print('BLOCKED: '+str(error));return 2
+    except (Failure,ValueError,OSError,KeyError,TypeError) as error:print('BLOCKED: '+str(error));return 2
 
 if __name__=='__main__':raise SystemExit(main())

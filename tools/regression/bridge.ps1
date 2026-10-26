@@ -63,7 +63,7 @@ function Fast-Sim([string[]]$lines){
         $s=Read-State
         if($s.pid -ne $q.ownerPid -or !$s.sessionRunning -or $s.sessionState -ne 'FOCUSED'){throw 'Session lost during physical trajectory'}
         if([long]$s.cmdSeq -ge $expected){
-            if($s.lastCmdError -or $s.lastCmd -ne $lines[-1]){throw 'Trajectory command rejected or another writer owns the channel'}
+            if([long]$s.cmdSeq -ne $expected -or $s.lastCmdError -or $s.lastCmd -ne $lines[-1]){throw 'Trajectory command rejected or another writer owns the channel'}
             return
         }
         Start-Sleep -Milliseconds 1
@@ -90,7 +90,11 @@ try{
         'mod' {$result=Send-Mod $q.command}
         'sim' {
             & (Join-Path $q.simRoot 'tools/xrsim-cmd.ps1') -Dir $q.stateDir -TimeoutSec $q.timeout -Quiet -Lines $q.lines | Out-Null
-            $result=@{state=(Read-State)}
+            $applied=Read-State
+            if([long]$applied.cmdSeq -ne ([long]$state.cmdSeq+$q.lines.Count) -or $applied.lastCmdError -or $applied.lastCmd -ne $q.lines[-1]){
+                throw 'Simulator acknowledgement crossed another command writer or was rejected'
+            }
+            $result=@{state=$applied}
         }
         'capture' {
             $shot=& (Join-Path $q.simRoot 'tools/xrsim-shot.ps1') -Dir $q.stateDir -Out $q.outBase -Quiet -TimeoutSec $q.timeout

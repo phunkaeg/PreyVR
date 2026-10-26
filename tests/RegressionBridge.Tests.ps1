@@ -13,24 +13,29 @@ foreach($function in $functions){. ([scriptblock]::Create($function.Extent.Text)
 $switch=$ast.Find({param($n)$n -is [Management.Automation.Language.SwitchStatementAst]},$true)
 $body=@($switch.Clauses | Where-Object {$_.Item1.Value -eq 'motion'})[0].Item2.Extent.Text
 $motion=[scriptblock]::Create($body.Substring(1,$body.Length-2))
+$simBody=@($switch.Clauses | Where-Object {$_.Item1.Value -eq 'sim'})[0].Item2.Extent.Text
+$sim=[scriptblock]::Create($simBody.Substring(1,$simBody.Length-2))
 $temp=Join-Path ([IO.Path]::GetTempPath()) ('preyvr-bridge-offline-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $temp | Out-Null
 $originalCulture=[cultureinfo]::CurrentCulture
 try{
-    $q=[pscustomobject]@{stateDir=$temp;runDir=$temp;timeout=.1;ownerPid=123;start=@(-.2,1.35,-.35);delta=@(0,0,-.08);durationMs=100;release=$true}
-    $script:state=[pscustomobject]@{pid=123;cmdSeq=0;frame=1;sessionRunning=$true;sessionState='FOCUSED';lastCmd='';lastCmdError=''}
+    $q=[pscustomobject]@{stateDir=$temp;runDir=$temp;simRoot=$temp;lines=@();timeout=.1;ownerPid=123;start=@(-.2,1.35,-.35);delta=@(0,0,-.08);durationMs=100;release=$true}
+    $script:fakeState=[pscustomobject]@{pid=123;cmdSeq=0;frame=1;sessionRunning=$true;sessionState='FOCUSED';lastCmd='';lastCmdError=''}
     $script:lastText=''
+    $script:extraAck=$false
     function Read-State {
         $file=Join-Path $q.stateDir 'command.txt'
         if(Test-Path -LiteralPath $file){
             $current=[IO.File]::ReadAllText($file)
             if($current -ne $script:lastText){
                 $rows=@($current -split "`n" | Where-Object {$_})
-                $script:state.cmdSeq+=$rows.Count;$script:state.lastCmd=$rows[-1];$script:lastText=$current
+                $script:fakeState.cmdSeq+=$rows.Count
+                if($script:extraAck){$script:fakeState.cmdSeq++}
+                $script:fakeState.lastCmd=$rows[-1];$script:lastText=$current
             }
         }
-        $script:state.frame++
-        return $script:state
+        $script:fakeState.frame++
+        return $script:fakeState
     }
     [cultureinfo]::CurrentCulture=[cultureinfo]'de-DE'
     . $motion
@@ -41,9 +46,23 @@ try{
     $q.durationMs=99;$refused=$false
     try{. $motion}catch{$refused=$true}
     if(!$refused -or [IO.File]::ReadAllText((Join-Path $temp 'command.txt')) -ne $written){throw 'Invalid duration was not refused before IO'}
-    $script:state.lastCmdError='fixture rejection';$refused=$false
+    $script:fakeState.lastCmdError='fixture rejection';$refused=$false
     try{Fast-Sim @('head valid off')}catch{$refused=$true}
     if(!$refused){throw 'A rejected acknowledgement passed'}
+    $script:fakeState.lastCmdError='';$script:extraAck=$true;$refused=$false
+    try{Fast-Sim @('head valid on')}catch{$refused=$true}
+    if(!$refused){throw 'An extra command acknowledgement from a foreign writer passed'}
+    $script:extraAck=$false
+    # Extract the actual regular sim branch, with a temporary helper writer in
+    # place of xr-sim. Test its added exact-ack check independently of Fast-Sim.
+    $helperDir=Join-Path $temp 'tools';New-Item -ItemType Directory -Path $helperDir | Out-Null
+    $helper=Join-Path $helperDir 'xrsim-cmd.ps1'
+    [IO.File]::WriteAllText($helper,'param($Dir,$TimeoutSec,[switch]$Quiet,[string[]]$Lines) [IO.File]::WriteAllText((Join-Path $Dir "command.txt"),(($Lines -join "`n")+"`n"))')
+    $state=[pscustomobject]@{cmdSeq=$script:fakeState.cmdSeq};$q.lines=@('head rot 1 0 0');. $sim
+    $state=[pscustomobject]@{cmdSeq=$script:fakeState.cmdSeq};$q.lines=@('head rot 2 0 0');$script:extraAck=$true;$refused=$false
+    try{. $sim}catch{$refused=$true}
+    if(!$refused){throw 'Regular simulator batch accepted a foreign command acknowledgement'}
+    $script:extraAck=$false
     # Actual native-channel writer/correlation reader, with a local response
     # function in place of the game poller. First query must create the file.
     $nativeCmd=Join-Path $temp 'commands.txt';$nativeRes=Join-Path $temp 'results.txt'
@@ -72,5 +91,7 @@ try{
     foreach($name in @('command.txt','commands.txt','results.txt')){
         $file=Join-Path $temp $name;if(Test-Path -LiteralPath $file){Remove-Item -LiteralPath $file}
     }
+    $helper=Join-Path $temp 'tools/xrsim-cmd.ps1';if(Test-Path -LiteralPath $helper){Remove-Item -LiteralPath $helper}
+    $helperDir=Join-Path $temp 'tools';if(Test-Path -LiteralPath $helperDir){Remove-Item -LiteralPath $helperDir}
     Remove-Item -LiteralPath $temp
 }

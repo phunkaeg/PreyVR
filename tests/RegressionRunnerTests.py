@@ -1,5 +1,6 @@
 """Offline runner tests. Fake native/runtime boundaries; no Prey/XR launch."""
 import copy
+import hashlib
 import importlib.util
 import io
 import json
@@ -18,8 +19,9 @@ ROOT=Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('regression_runner',ROOT/'tools/regression/runner.py')
 r=importlib.util.module_from_spec(spec);spec.loader.exec_module(r)
 
+def chunk(kind,data):return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
+
 def png(path,w,h,color):
-    def chunk(kind,data):return struct.pack('>I',len(data))+kind+data+struct.pack('>I',zlib.crc32(kind+data)&0xffffffff)
     raw=b''.join(b'\0'+bytes(color)*w for _ in range(h))
     Path(path).write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chunk(b'IDAT',zlib.compress(raw))+chunk(b'IEND',b''))
 
@@ -121,8 +123,8 @@ class RunnerTests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory(prefix='preyvr-offline-regression-');self.root=Path(self.temp.name)
         self.f=r.fixture(ROOT/'tools/regression/default-fixture.json');self.clock=Clock();self.b=FakeBackend(self.f,self.clock)
     def tearDown(self):self.temp.cleanup()
-    def run_case(self,selected=r.SCENARIOS,name='run'):
-        runner=r.Runner(self.b,self.f,self.root/name,selected,expected_dll='a'*64,clock=self.clock.time,sleep=self.clock.sleep)
+    def run_case(self,selected=r.SCENARIOS,name='run',**options):
+        runner=r.Runner(self.b,self.f,self.root/name,selected,expected_dll='a'*64,clock=self.clock.time,sleep=self.clock.sleep,**options)
         with mock.patch('sys.stdout',new=io.StringIO()):report=runner.run()
         return report
     def test_plan_has_no_backend_or_live_command(self):
@@ -203,6 +205,137 @@ class RunnerTests(unittest.TestCase):
         for broken in (data[:-1],data[:40]+b'broken'+data[46:]):
             p.write_bytes(broken)
             with self.assertRaises(r.Failure):r.png_size(p)
+    def test_png_shell_bad_inflation_and_bad_filters_cannot_pass(self):
+        header=b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',4,4,8,6,0,0,0))
+        end=chunk(b'IEND',b'');p=self.root/'bad.png'
+        for payload in (None,b'not zlib',zlib.compress(bytes(4*17-1)),zlib.compress(bytes(4*17+1)),
+                        zlib.compress(b'\5'+bytes(16)+bytes(3*17)),zlib.compress(bytes(4*17))+b'trailer'):
+            with self.subTest(payload=repr(payload)[:60]):
+                p.write_bytes(header+(chunk(b'IDAT',payload) if payload is not None else b'')+end)
+                with self.assertRaises(r.Failure):r.png_info(p)
+        p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',200000,200000,8,6,0,0,0))+end)
+        with self.assertRaises(r.Failure):r.png_info(p)
+    def test_all_png_filters_reconstruct_known_rgb_and_rgba_pixels(self):
+        # Independent encoder: each row uses a different PNG predictor. Compare
+        # the full decoded byte hash, not just a nonempty flag or metadata.
+        for channels,color in ((3,2),(4,6)):
+            w=4;h=5;rows=[bytes((x*37+y*59+13)%256 for x in range(w*channels)) for y in range(h)]
+            filtered=bytearray()
+            for y,row in enumerate(rows):
+                filtered.append(y)
+                for x,value in enumerate(row):
+                    a=row[x-channels] if x>=channels else 0;b=rows[y-1][x] if y else 0
+                    c=rows[y-1][x-channels] if y and x>=channels else 0
+                    paeth=min(((abs(b-c),0,a),(abs(a-c),1,b),(abs(a+b-2*c),2,c)))[2]
+                    predictor=(0,a,b,(a+b)//2,paeth)[y];filtered.append((value-predictor)%256)
+            p=self.root/f'filters-{channels}.png'
+            p.write_bytes(b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,color,0,0,0))+
+                          chunk(b'IDAT',zlib.compress(filtered))+chunk(b'IEND',b''))
+            value=r.png_info(p);self.assertEqual(value['pixelSha256'],hashlib.sha256(b''.join(rows)).hexdigest());self.assertTrue(value['nonBlack'])
+    def test_decoded_black_eye_fails_even_when_metadata_claims_visible(self):
+        call=self.b.call
+        def black(action,**fields):
+            result=call(action,**fields)
+            if action=='capture':
+                base=Path(fields['outBase']);png(base.parent/(base.name+'_right.png'),4,4,[0,0,0,255])
+            return result
+        with mock.patch.object(self.b,'call',side_effect=black):report=self.run_case(['menu'])
+        self.assertEqual(report['verdict'],'FAILED');self.assertIn('Decoded eye PNG is black',report['error'])
+    def test_optional_sequences_are_fresh_timestamped_and_complete(self):
+        report=self.run_case(['menu'],capture_frames=3,frame_gap=100)
+        self.assertEqual(report['verdict'],'CHECKS_PASSED_REVIEW_PENDING',report.get('error'))
+        caps=report['scenarios'][0]['captures'];self.assertEqual(len(caps),12)
+        for i in range(0,len(caps),3):
+            self.assertEqual([cap['sequenceIndex'] for cap in caps[i:i+3]],[0,1,2])
+            self.assertEqual(len({cap['checkpoint'] for cap in caps[i:i+3]}),1)
+            self.assertGreaterEqual(caps[i+1]['frame']-caps[i]['frame'],100)
+            self.assertGreater(caps[i+2]['displayTimeNs'],caps[i+1]['displayTimeNs'])
+        r.complete_coverage(report)
+    def test_sequence_cannot_cross_modal_owner_between_samples(self):
+        call=self.b.call;changed=False
+        def transition(action,**fields):
+            nonlocal changed
+            if action=='status' and self.b.state['captureSeq']==1 and not changed:
+                # Wait until the first sample is fully bracketed, then the
+                # next shot's frame-gap query sees a different native owner.
+                prior=self.b.calls[-1][0]
+                if prior=='sample':self.b.mask=16;changed=True
+            return call(action,**fields)
+        with mock.patch.object(self.b,'call',side_effect=transition):report=self.run_case(['menu'],capture_frames=3)
+        self.assertTrue(changed);self.assertEqual(report['verdict'],'FAILED');self.assertIn('sequence crossed',report['error'])
+    def test_total_budget_stops_execution_but_cleanup_still_runs(self):
+        call=self.b.call;expired=False;saved=self.b.settings.copy()
+        def delayed(action,**fields):
+            nonlocal expired
+            result=call(action,**fields)
+            if action=='pulse' and not expired:self.clock.now+=31;expired=True
+            return result
+        with mock.patch.object(self.b,'call',side_effect=delayed):report=self.run_case(['menu'],budget=30)
+        self.assertEqual(report['verdict'],'FAILED');self.assertIn('budget exhausted',report['error'])
+        self.assertEqual(self.b.settings,saved);self.assertEqual(self.b.mask,0);self.assertFalse(report['cleanup'])
+        self.assertEqual(sum(action=='pulse' for action,_ in self.b.calls),1)
+    def test_bridge_subprocess_is_bounded_by_remaining_budget(self):
+        backend=r.WindowsBackend.__new__(r.WindowsBackend);backend.out=self.root;backend.powershell='unused';backend.base={};backend.index=0
+        with mock.patch.object(r.subprocess,'run',return_value=mock.Mock(stdout='{"ok":true,"data":{}}',stderr='',returncode=0)) as process:
+            backend.call('status',_timeout=.25)
+        self.assertEqual(process.call_args.kwargs['timeout'],.25)
+        self.assertEqual(json.loads((self.root/'transport/0001.json').read_text())['timeout'],.25)
+    def test_cleanup_budget_failure_is_recorded_without_more_transport_calls(self):
+        call=self.b.call;expired=False
+        def delayed(action,**fields):
+            nonlocal expired
+            result=call(action,**fields)
+            if action=='mod' and fields['command']=='body.yaw 1':self.clock.now+=46;expired=True
+            elif expired:self.fail('Cleanup used transport after its separate deadline expired')
+            return result
+        with mock.patch.object(self.b,'call',side_effect=delayed):report=self.run_case(['menu'])
+        self.assertTrue(expired);self.assertEqual(report['verdict'],'FAILED_CLEANUP')
+        self.assertGreaterEqual(report['cleanupSeconds'],45);self.assertTrue(report['cleanup'])
+    def test_atomic_report_write_preserves_previous_complete_report_on_failure(self):
+        path=self.root/'atomic.json';r.dump(path,dict(verdict='old'));before=path.read_bytes()
+        with mock.patch.object(Path,'replace',side_effect=PermissionError('reader denied rename')):
+            with self.assertRaises(PermissionError):r.dump(path,dict(verdict='new'))
+        self.assertEqual(path.read_bytes(),before);self.assertFalse(list(self.root.glob('*.tmp')))
+    def test_immutable_visual_review_binds_all_pixels_sidecars_and_report(self):
+        report=self.run_case(['menu']);path=self.root/'run';before=r.digest(path/'report.json')
+        names=[cap['name'] for cap in report['scenarios'][0]['captures']]
+        receipt=r.record_review(path,'offline tester','PASS','Synthetic fixture reviewed, not headset evidence.',names)
+        self.assertEqual(r.verify_review(path),receipt);self.assertEqual(r.digest(path/'report.json'),before)
+        self.assertEqual(receipt['environment'],'harness');self.assertEqual(receipt['headset'],'NOT_MEASURED')
+        self.assertEqual(len(receipt['artifacts']),16)
+        with self.assertRaises(FileExistsError):r.record_review(path,'another reviewer','FAIL','Cannot overwrite an existing review.',names)
+        report['label']='changed';r.dump(path/'report.json',report)
+        with self.assertRaises(r.Failure):r.verify_review(path)
+    def test_visual_review_rejects_missing_coverage_and_failed_mechanics(self):
+        report=self.run_case(['menu']);path=self.root/'run';names=[cap['name'] for cap in report['scenarios'][0]['captures']]
+        with self.assertRaises(r.Failure):r.record_review(path,'tester','PASS','Incomplete selection.',names[:-1])
+        report['scenarios'][0]['captures'].pop();r.dump(path/'report.json',report)
+        with self.assertRaises(r.Failure):r.record_review(path,'tester','PASS','Truncated mechanical evidence.',names[:-1])
+        report['verdict']='FAILED';r.dump(path/'report.json',report)
+        with self.assertRaises(r.Failure):r.record_review(path,'tester','PASS','Mechanics failed.',names[:-1])
+        receipt=r.record_review(path,'tester','FAIL','Partial captured failure reviewed.',names[:1]);self.assertEqual(receipt['verdict'],'FAIL')
+    def test_review_detects_altered_image_and_sidecar(self):
+        for asset in ('left','json'):
+            with self.subTest(asset=asset):
+                self.b=FakeBackend(self.f,self.clock);report=self.run_case(['menu'],asset);folder=self.root/asset
+                caps=report['scenarios'][0]['captures'];r.record_review(folder,'tester','PASS','Harness sample review only.',[cap['name'] for cap in caps])
+                file=caps[0]['json'] if asset=='json' else caps[0]['files']['left']['path']
+                (folder/file).write_bytes(b'altered')
+                with self.assertRaises(r.Failure):r.verify_review(folder)
+    def test_incomplete_baseline_and_altered_candidate_cannot_compare(self):
+        self.run_case(['menu'],'before');self.b=FakeBackend(self.f,self.clock);after=self.run_case(['menu'],'after')
+        baseline=self.root/'before/report.json';base=json.loads(baseline.read_text());base['scenarios'][0]['captures'].pop();r.dump(baseline,base)
+        with self.assertRaises(r.Failure):r.compare(after,baseline,self.root/'after')
+        # Regenerate a complete baseline in a fresh directory.
+        self.b=FakeBackend(self.f,self.clock);self.run_case(['menu'],'complete')
+        cap=after['scenarios'][0]['captures'][0];(self.root/'after'/cap['files']['left']['path']).write_bytes(b'changed')
+        with self.assertRaises(r.Failure):r.compare(after,self.root/'complete/report.json',self.root/'after')
+    def test_offline_review_cli_never_constructs_runtime_backend(self):
+        report=self.run_case(['menu']);path=self.root/'run'
+        with mock.patch.object(r,'WindowsBackend',side_effect=AssertionError('offline review touched backend')),mock.patch('sys.stdout',new=io.StringIO()):
+            self.assertEqual(r.main(['--review-run',str(path),'--reviewer','tester','--review-verdict','PASS',
+                                     '--review-notes','All synthetic menu samples reviewed.','--review-captures','all']),0)
+            self.assertEqual(r.main(['--verify-review',str(path)]),0)
     def test_fixture_rejects_nonfinite_huge_motion_and_duplicate_scenarios(self):
         angles=copy.deepcopy(self.f);angles['headYpr']=[30,-15,10];valid=self.root/'angles.json';r.dump(valid,angles)
         self.assertEqual(r.fixture(valid)['headYpr'],[30,-15,10])
@@ -219,8 +352,10 @@ class RunnerTests(unittest.TestCase):
             script=self.root/'parse.ps1';script.write_text('param($Path)\n'+code.replace('$args[0]','$Path'),encoding='utf-8')
             result=subprocess.run([shell,'-NoProfile','-NonInteractive','-File',str(script),str(path)],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stdout+result.stderr)
-        result=subprocess.run([shell,'-NoProfile','-NonInteractive','-File',str(ROOT/'tools/Invoke-PreyVRRegression.ps1'),'-Python',sys.executable],capture_output=True,text=True)
-        self.assertEqual(result.returncode,0,result.stdout+result.stderr);self.assertEqual(json.loads(result.stdout)['mode'],'PLAN_ONLY')
+        result=subprocess.run([shell,'-NoProfile','-NonInteractive','-File',str(ROOT/'tools/Invoke-PreyVRRegression.ps1'),'-Python',sys.executable,
+                               '-CaptureFrames','3','-FrameGap','7','-BudgetSeconds','120'],capture_output=True,text=True)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr);plan=json.loads(result.stdout);self.assertEqual(plan['mode'],'PLAN_ONLY')
+        self.assertEqual(plan['limits'],dict(captureFrames=3,minimumFrameGap=7,runSeconds=120,cleanupSeconds=45))
         result=subprocess.run([shell,'-NoProfile','-NonInteractive','-File',str(ROOT/'tests/RegressionBridge.Tests.ps1')],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
 
