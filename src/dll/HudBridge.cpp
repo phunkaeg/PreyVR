@@ -1,4 +1,5 @@
 #include "HudBridge.h"
+#include "RegressionOutcomes.h"
 #include "VrOptionsRuntime.h"
 #include "CameraEditHook.h"
 #include "XrSessionHost.h"
@@ -600,6 +601,7 @@ void* ResolveNamedElement(std::uintptr_t base, const char* name)
 
 DWORD HudRefreshMenuOpenState()
 {
+    PrepareRegressionObservation();
     const HMODULE preyDll = GetModuleHandleW(L"PreyDll.dll");
     if (preyDll == nullptr) { return 4; }
     const auto base = reinterpret_cast<std::uintptr_t>(preyDll);

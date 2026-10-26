@@ -1,4 +1,5 @@
 #include "RenderFrame.h"
+#include "RegressionOutcomes.h"
 #include "MinHookInit.h"
 
 #include "Logger.h"
@@ -146,7 +147,10 @@ void* __fastcall RenderCharacterObserved(void* character, void* params,
         }
     }
     const RenderCharacterFn original = gOriginal.load(std::memory_order_acquire);
+    WeaponDrawOutcome observation{};
+    const bool observed=original&&PrepareWeaponDrawOutcome(character,params,matrix,observation);
     void* const result = original != nullptr ? original(character, params, matrix, pass) : nullptr;
+    if(observed)CompleteWeaponDrawOutcome(observation);
     // Restored *after* the original, which has already copied the edited floats
     // into the render object. The draw keeps the override; the caller's buffer
     // does not, so the attachment pass that follows sees the untouched matrix.
@@ -208,6 +212,8 @@ DWORD SetRenderFrameCapture(unsigned int enabled)
     Log(std::string("result=0 detail=enabled value=") + (on ? "1" : "0"));
     return 0;
 }
+
+bool EnsureWeaponDrawObservation(){return Install();}
 
 bool TryGetRenderMatrix(unsigned long long character, float out[12])
 {

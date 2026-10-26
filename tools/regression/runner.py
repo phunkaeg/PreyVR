@@ -61,6 +61,9 @@ def fixture(path):
     require(.01<=distance(z['stroke'],[0,0,0])<=.18,'Physical stroke must be 1..18 cm')
     require(type(z['durationMs']) is int and 100<=z['durationMs']<=750,'Physical stroke duration must be 100..750 ms')
     require(.001<=z['minCameraMotion']<=.1,'Camera motion threshold must be 1..100 mm')
+    f.setdefault('maxWeaponAngleDegrees',3)
+    require(type(f['maxWeaponAngleDegrees']) in (int,float) and math.isfinite(f['maxWeaponAngleDegrees']) and
+            .1<=f['maxWeaponAngleDegrees']<=15,'Weapon alignment tolerance must be .1..15 degrees')
     return f
 
 def plan(f,selected,capture_frames=1,frame_gap=3,budget=300):
@@ -178,8 +181,13 @@ def validate_capture(base,before,after):
                 json=base.with_suffix('.json').name,jsonSha256=digest(base.with_suffix('.json')),visualReview='PENDING')
 
 def capture_context(p):
+    selection=()
+    if p['menu']['mask']==1:
+        row=p['outcomes']['pause'];selection=(row['valid'],row['index'],row['content'])
+    elif p['menu']['inventory']:
+        row=p['outcomes']['pda'];selection=(row['valid'],row['index'],row['content'])
     return (p['reference'],p['tracking']['epoch'],p['menu']['epoch'],p['menu']['mask'],
-            p['pose']['valid'],p['pose']['player'],p['pose']['weapon'],p['twoHand']['held'],p['grab']['owns'])
+            p['pose']['valid'],p['pose']['player'],p['pose']['weapon'],p['twoHand']['held'],p['grab']['owns'],selection)
 
 @contextmanager
 def lease(directory):
@@ -233,7 +241,7 @@ class Runner:
     def gameplay(p): return p['menu']['known'] and p['menu']['gameplay'] and p['menu']['mask']==0 and not p['menu']['options'] and p['tracking']['valid'] and p['pose']['valid']
     def sim(self,*lines): self.drove_inputs=True;self.event('sim',lines=lines);return self.call('sim',lines=list(lines))
     def mod(self,command):
-        require(re.fullmatch(r'(?:aim.twohand|flight.controls|flight.grab|flight.grab.reach|flight.push.strength|flight.push.limit|ui.inventory|body.yaw|body.room) \d+',command),'Unsupported regression setting command')
+        require(re.fullmatch(r'(?:regression.observe|aim.twohand|flight.controls|flight.grab|flight.grab.reach|flight.push.strength|flight.push.limit|ui.inventory|body.yaw|body.room) \d+',command),'Unsupported regression setting command')
         reply=self.call('mod',command=command)
         result_lines='\n'.join(line for line in reply['reply'].splitlines() if not line.lstrip().startswith('{'))
         require(re.search(r'\bresult=0\b',result_lines) and not re.search(r'\bresult=(?!0\b)\S+',result_lines),'Native setter refused or omitted result: '+reply['reply'])
@@ -271,6 +279,15 @@ class Runner:
         require(p['twoHand']['held']==q['twoHand']['held'] and p['grab']['owns']==q['grab']['owns'],'Interaction ownership changed during capture')
         if p['pose']['valid'] and q['pose']['valid']:
             require(p['pose']['player']==q['pose']['player'] and p['pose']['weapon']==q['pose']['weapon'],'Player/weapon changed during capture')
+        if p['menu']['mask']==1:
+            a=p['outcomes']['pause'];b=q['outcomes']['pause']
+            require(a['valid'] and b['valid'] and (a['index'],a['content'])==(b['index'],b['content']),'Pause selection changed or was unobserved during capture')
+        if p['menu']['inventory']:
+            a=p['outcomes']['pda'];b=q['outcomes']['pda']
+            require(a['valid'] and b['valid'] and (a['index'],a['content'])==(b['index'],b['content']),'PDA content changed or was unobserved during capture')
+        if self.active['name']=='two_hand':
+            self.check_alignment(p);self.check_alignment(q)
+            require(q['outcomes']['weapon']['serial']>p['outcomes']['weapon']['serial'],'No fresh weapon render callback bracketed capture')
         cap.update(name=name,checkpoint=checkpoint,sequenceIndex=index,probeBefore=p,probeAfter=q)
         self.active['captures'].append(cap);self.event('capture',name=name,frame=cap['frame']);self.save()
         return p
@@ -287,25 +304,40 @@ class Runner:
     def menu(self):
         require(self.sample()['menu']['navigationEnabled'],'Menu navigation is disabled; enable VR with normal startup first')
         self.sim('btn menu press 150');self.wait('native pause menu',lambda p:p['menu']['known'] and p['menu']['mask']==1)
-        p=self.shot('menu-before');actions=p['menu']['actions']
+        self.need('actual native pause selection with at least two buttons',lambda p:p['outcomes']['pause']['valid'] and p['outcomes']['pause']['count']>=2)
+        p=self.shot('menu-before');actions=p['menu']['actions'];selected=p['outcomes']['pause']
         self.call('pulse',lines=['stick r 0 -1'],releaseLines=['stick r center'],durationMs=150)
         self.wait('menu navigation dispatch',lambda p:p['menu']['actions']>actions)
-        self.wait('pause menu remains owner',lambda p:p['menu']['mask']==1);self.shot('menu-after-down')
+        self.wait('pause highlighted content changes',lambda p:p['menu']['mask']==1 and p['outcomes']['pause']['valid'] and
+                  p['outcomes']['pause']['serial']>selected['serial'] and p['outcomes']['pause']['content']!=selected['content']);self.shot('menu-after-down')
         self.call('pulse',lines=['stick r 0 1'],releaseLines=['stick r center'],durationMs=150)
-        self.wait('reverse menu navigation dispatch',lambda p:p['menu']['actions']>actions+1);self.shot('menu-after-up')
+        self.wait('reverse menu navigation restores original content',lambda p:p['menu']['actions']>actions+1 and p['outcomes']['pause']['valid'] and
+                  (p['outcomes']['pause']['index'],p['outcomes']['pause']['content'])==(selected['index'],selected['content']));self.shot('menu-after-up')
         self.sim('btn b press 150');self.wait('gameplay after pause',self.gameplay);self.shot('menu-closed')
-        self.active['limits']='Dispatch and native modal ownership checked; selected row requires image review.'
+        self.active['limits']='Native highlighted row/ID changes and reverses. Pixel appearance and activating a destructive menu choice are separate checks.'
     def inventory(self):
         self.setting('inventory','ui.inventory',1);before=self.shot('inventory-before')
         self.sim('btn x press 150');p=self.wait('native PDA visible and redirected frames advancing',lambda p:p['menu']['inventory'] and p['inventoryFrames']>before['inventoryFrames'])
-        self.shot('inventory-open');actions=p['menu']['actions']
+        p=self.need('actual opened PDA content',lambda p:p['menu']['inventory'] and p['outcomes']['pda']['valid'])
+        self.shot('inventory-open');actions=p['menu']['actions'];page=p['outcomes']['pda']
         self.sim('grip r 1');self.wait('right grip observed',lambda p:p['tracking']['rightGrip']);self.sim('grip r 0')
-        self.wait('inventory tab navigation dispatch',lambda p:p['menu']['inventory'] and p['menu']['actions']>actions);self.shot('inventory-after-tab')
+        self.wait('PDA tab changes actual opened page',lambda p:p['menu']['inventory'] and p['menu']['actions']>actions and p['outcomes']['pda']['valid'] and
+                  p['outcomes']['pda']['serial']>page['serial'] and p['outcomes']['pda']['content']!=page['content']);self.shot('inventory-after-tab')
         self.sim('btn b press 150');self.wait('gameplay after PDA',self.gameplay);self.shot('inventory-closed')
-        self.active['limits']='Native PDA visibility, separate-layer frame delivery and tab dispatch checked; tab contents require image review.'
+        self.active['limits']='Opened native PDA page name agrees with the selected tab page and changes after navigation. Pixel appearance still requires review.'
+    def check_alignment(self,p):
+        d=p['outcomes']['weapon']
+        require(d['valid'] and d['owner']==p['pose']['weapon'] and d['reference']==p['reference'] and d['epoch']==p['tracking']['epoch'],
+                'No current owned native weapon render observation')
+        a=vector(d['direction']);b=vector(d['aimDirection']);la=distance(a,[0,0,0]);lb=distance(b,[0,0,0])
+        require(.99<la<1.01 and .99<lb<1.01,'Nonunit rendered/aim axes')
+        angle=math.degrees(math.acos(max(-1,min(1,sum(x*y for x,y in zip(a,b))/(la*lb)))))
+        require(type(d['angleDegrees']) in (int,float) and math.isfinite(d['angleDegrees']) and abs(angle-d['angleDegrees'])<.05,'Reported alignment disagrees with independent axis calculation')
+        require(angle<=self.f['maxWeaponAngleDegrees'],f'Native weapon draw axis is {angle:.3f} degrees from gameplay aim')
     def two_hand(self):
         self.setting('twoHand','aim.twohand',1)
         p=self.need('current native long-weapon foregrip hint',lambda p:self.gameplay(p) and p['twoHand']['target'] is not None)
+        self.need('owned weapon child draw and live barrel helper',lambda p:p['outcomes']['weapon']['valid'])
         target=vector(p['twoHand']['target']);self.sim(f'hand l grip pos {text(target)}',f'hand l aim pos {text(target)}')
         self.wait('left hand inside native foregrip',lambda p:p['twoHand']['near'] and not p['twoHand']['held']);self.shot('two-hand-before')
         self.sim('grip l 1');self.wait('two-hand solver attached with independent hands',lambda p:p['twoHand']['held'] and p['twoHand']['blend']>=.95 and p['tracking']['leftGrip'] and not p['tracking']['rightGrip']);self.shot('two-hand-attached')
@@ -314,7 +346,7 @@ class Runner:
             self.wait('release before toggle detach',lambda p:not p['tracking']['leftGrip']);self.sim('grip l 1')
             self.wait('toggle detaches',lambda p:not p['twoHand']['held']);self.sim('grip l 0')
         self.wait('two-hand solver detached',lambda p:not p['twoHand']['held'] and p['twoHand']['blend']<.05);self.shot('two-hand-detached')
-        self.active['limits']='Solver ownership and measured region checked; visual hand/weapon alignment requires image review.'
+        self.active['limits']='Owned near weapon render matrix and live barrel helper checked against gameplay aim before/attached/detached. These are CPU render arguments; skinning, per-eye pixels and final hand placement still need image review.'
     def anchored(self):
         self.sim('grip l 1')
         return self.wait('fixed surface acquired and native submission observed',lambda p:self.gameplay(p) and p['grab']['owns'] and p['grab']['submitted']>self.anchor_base and p['tracking']['leftGrip'] and not p['tracking']['rightGrip'])
@@ -386,7 +418,9 @@ class Runner:
             before=self.call('status')['state'];self.sleep(.1);after=self.call('status')['state']
             require(after['pid']==self.pid and after['frame']>before['frame'],'xr-sim session is stale or frames stalled')
             self.saved=self.sample()['settings'].copy()
+            require('observation' in self.saved,'Updated regression outcome DLL required')
             self.need('fresh gameplay at prepared fixture',self.gameplay)
+            self.setting('observation','regression.observe',1)
             # Freeze body-follow policy during motion checks; restore it later.
             self.setting('bodyYaw','body.yaw',0);self.setting('bodyRoom','body.room',0)
             for name in self.selected:

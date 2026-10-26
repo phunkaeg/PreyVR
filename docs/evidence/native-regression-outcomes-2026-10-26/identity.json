@@ -1,0 +1,79 @@
+{
+  "environment": "static_and_offline_harness",
+  "recordedUtc": "2026-10-26T03:54:17.627106+00:00",
+  "sourceBaseCommit": "860f6b769f583e53a4ae9d17bc62bc4e4588ff81",
+  "targetSha256": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7",
+  "dll": {
+    "path": "D:\\Dev Debug\\PreyVR\\build\\regression-runner-20261026\\Release\\PreyVR.dll",
+    "bytes": 2337792,
+    "sha256": "2882deef64e709c8c651a1d97b2365fba79f364adae7ecfd87da5d1b39da73fa"
+  },
+  "sources": [
+    {
+      "path": "include/preyvr/WeaponRigAlignment.h",
+      "sha256": "5b959e950f1e294776523a3420d16a8f61ceaa722baed6585940cc3427fc57f9"
+    },
+    {
+      "path": "src/common/WeaponRigAlignment.cpp",
+      "sha256": "9a9dd31da4f262081859fa5378c033acb69882bcebe7ae51dc11134019809347"
+    },
+    {
+      "path": "src/dll/RegressionOutcomes.cpp",
+      "sha256": "cbb51f1adf6819cd9e87b742046d1a46f6f687b5dd9ff3d0ab6af9e493ce7c20"
+    },
+    {
+      "path": "src/dll/RegressionOutcomes.h",
+      "sha256": "59073c834e85028ee83537f03fe1318df9dbfc9308320804fe55845f9218463b"
+    },
+    {
+      "path": "src/dll/RegressionProbe.cpp",
+      "sha256": "357d10fd98e4dd1e3e271c18f0323442ce5fdf8925ee1dca497a74a7bc00c607"
+    },
+    {
+      "path": "src/dll/HudLayer.cpp",
+      "sha256": "dead969e4db8cc8888a03c559758f3d8358f6811a606d6bcd496c13ef4c96321"
+    },
+    {
+      "path": "src/dll/HudBridge.cpp",
+      "sha256": "71bd9b510f964bc51bed2f7a3ec86ca82be83a077ae1dfcb5cd453ae2823a746"
+    },
+    {
+      "path": "src/dll/RenderFrame.cpp",
+      "sha256": "0e776afc45a23e3eb48ba9880f672dcff7dd022803c9e5651678c5b53d5deaba"
+    },
+    {
+      "path": "src/dll/NativeHudValue.h",
+      "sha256": "c9a20faa9614b585cf18727e19b1fd1ce092f834edccab06d545c0b2c7c03ced"
+    },
+    {
+      "path": "src/dll/CommandChannel.cpp",
+      "sha256": "4ba57ed3455d2a0edfa6cfb58933bf7dcf78834a2c1d9a41b1c57906c5b7a8f5"
+    },
+    {
+      "path": "tools/regression/runner.py",
+      "sha256": "ad260f633d249024237886fc912267bf096cb15c9a541fabccac0b0cc08dc639"
+    },
+    {
+      "path": "tools/re/verify_regression_outcomes.py",
+      "sha256": "410825da3202cad3b99adccd757b57ce81b2e86ac1b83b34651f58fa69793979"
+    },
+    {
+      "path": "tests/RegressionProbeTests.cpp",
+      "sha256": "5c04f910c6fd6db5dcb23bf7c71368b006a14ef5539797841ab56015c6aff8aa"
+    },
+    {
+      "path": "tests/WeaponRigAlignmentTests.cpp",
+      "sha256": "bb618e0f28a06a5cf435f8998b663b2a0f0eee11e1dc2f81bb444cf6e644a5ef"
+    },
+    {
+      "path": "tests/RegressionRunnerTests.py",
+      "sha256": "b6a72bc7976ae949d87cd005ec9d02b1a9be137d41e149eca766385fc56d4463"
+    }
+  ],
+  "gameRuns": 0,
+  "attachments": 0,
+  "injections": 0,
+  "xrSessions": 0,
+  "headset": "NOT_MEASURED",
+  "deployed": false
+}

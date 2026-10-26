@@ -13,6 +13,7 @@
 #include "preyvr/InventoryDepth.h"
 #include "preyvr/NativeHudIsolation.h"
 #include "NativeHudValue.h"
+#include "RegressionOutcomes.h"
 #include <MinHook.h>
 #include <wrl/client.h>
 #include <array>
@@ -59,6 +60,7 @@ constexpr const char* kMovieNames[kMovies]={"DanielleHUD","DaniellePDA"};
 struct Identity {std::uintptr_t proxy=0;std::uint64_t stamp=0;};
 struct Presentation {float width=0,height=0,distance=2;bool active=false;std::uint64_t stamp=0;};
 LatestSnapshot<Identity> seen[kMovies];
+LatestSnapshot<Identity> seenOutcome[2]; // pause/PDA identities cross the native render queue
 LatestSnapshot<Presentation> presentation;
 std::atomic<unsigned long long> captured[kMovies]{};
 std::atomic<unsigned long long> identified[kMovies]{};
@@ -180,6 +182,8 @@ std::vector<VarOp> varPending;
 std::string varLast="none";
 std::atomic<bool> varWanted{false};
 thread_local void* hudRoot=nullptr;
+thread_local void* outcomeRoot=nullptr;
+thread_local OutcomeMovie outcomeMovie=OutcomeMovie::none;
 using SetVar=bool(__fastcall*)(void*,const char*,const NativeHudValue*,int);
 bool SetNumberGuarded(void* root,std::uintptr_t base,const char* path,double value){
     __try {
@@ -389,6 +393,7 @@ void RedrawDisplay(void* root) {
     redrawn=true;
 }
 void __fastcall StereoDisplay(void* root) {
+    if(root==outcomeRoot)ObserveUiOutcome(root,outcomeMovie);
     if(root==hudRoot && varWanted.load())RunVarOps(root);
     if(redrawRoot && root==redrawRoot){RedrawDisplay(root);return;}
     const bool face=root==hudRoot && activeContext && spriteInstalled && WristMovesStatusOffFace();
@@ -435,6 +440,7 @@ int Inspect(void* element,std::uintptr_t base,std::uintptr_t* proxy,char (&name)
         return 1;
     } __except(EXCEPTION_EXECUTE_HANDLER) {return 0;}
 }
+void* InventoryRoot(void* proxy,std::uintptr_t base);
 void __fastcall ObserveElement(void* element) {
     std::uintptr_t proxy=0;char name[40]{};
     const int found=Inspect(element,reinterpret_cast<std::uintptr_t>(GetModuleHandleW(L"PreyDll.dll")),&proxy,name);
@@ -454,6 +460,10 @@ void __fastcall ObserveElement(void* element) {
             }
             Remember(proxy,name);
         }
+    }
+    if(found==1&&RegressionObservationEnabled()){
+        if(std::strcmp(name,"DaniellePauseMenu")==0)seenOutcome[0].Publish({proxy,MonotonicNanoseconds()});
+        if(std::strcmp(name,"DaniellePDA")==0)seenOutcome[1].Publish({proxy,MonotonicNanoseconds()});
     }
     originalElement(element);
 }
@@ -607,6 +617,21 @@ bool RedrawIntoHeldEye(void* proxy,bool release,std::uintptr_t address) {
 void __fastcall CaptureFlash(void* proxy,bool release) {
     const auto address=reinterpret_cast<std::uintptr_t>(proxy);
     const auto now=MonotonicNanoseconds();
+    // ObserveElement can enqueue work onto another thread. Establish TLS
+    // identity here, around this proxy's real display, rather than carrying
+    // main-thread TLS across that asynchronous boundary.
+    struct Scope {
+        void* root=outcomeRoot;OutcomeMovie movie=outcomeMovie;
+        ~Scope(){outcomeRoot=root;outcomeMovie=movie;}
+    } scope;
+    outcomeRoot=nullptr;outcomeMovie=OutcomeMovie::none;
+    if(RegressionObservationEnabled())for(unsigned i=0;i<2;++i){
+        Identity id{};
+        if(seenOutcome[i].TryRead(id)&&id.proxy==address&&FreshSample(now,id.stamp,100000000ull)){
+            outcomeRoot=InventoryRoot(proxy,reinterpret_cast<std::uintptr_t>(GetModuleHandleW(L"PreyDll.dll")));
+            outcomeMovie=i?OutcomeMovie::pda:OutcomeMovie::pause;break;
+        }
+    }
     unsigned which=kMovies;
     if((enabled.load() || inventoryCapture.load() || WantWrist() || (spriteInstalled&&WristMovesStatusOffFace())) &&
        XrSessionStatusValue()==1 && !activeContext) {
@@ -747,6 +772,11 @@ ID3D11Texture2D* BorrowTexture(Movie movie) {
     return capture.thread==GetCurrentThreadId() && FreshSample(MonotonicNanoseconds(),capture.stamp)
         ? capture.texture.Get() : nullptr;
 }
+}
+bool EnsureUiOutcomeObservation(){
+    std::lock_guard lock(installMutex);
+    const auto base=reinterpret_cast<std::uintptr_t>(GetModuleHandleW(L"PreyDll.dll"));
+    return base&&VerifyNativeWrist(base)&&InstallDisplay();
 }
 DWORD SetHudLayerEnabled(unsigned value) {
     if(value>1)return 1;

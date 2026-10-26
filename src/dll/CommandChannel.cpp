@@ -1,5 +1,6 @@
 #include "CommandChannel.h"
 #include "RegressionProbe.h"
+#include "RegressionOutcomes.h"
 #include "VrMode.h"
 #include "VrOptionsRuntime.h"
 #include "Psychoscope.h"
@@ -636,6 +637,11 @@ void Execute(const std::vector<std::string>& args, std::ostringstream& out)
     if (ExecutePose(args, out) || ExecuteCarryCommand(args, out) || ExecuteGrenadeCommand(args, out) || ExecuteArmsCommand(args, out) ||
         ExecuteWristCommand(args, out) || ExecuteBodyCommand(args, out) || ExecuteDualCommand(args, out) ||
         ExecuteStereoCommand(args, out) || ExecuteUiInput(args,out)) {
+        return;
+    }
+    if (verb == "regression.observe") {
+        const auto result=args.size()==2?SetRegressionObservation(arg(1,0)):0;
+        out<<"regression.observe result="<<result<<" enabled="<<RegressionObservationEnabled();
         return;
     }
     if (verb == "regression.state") {

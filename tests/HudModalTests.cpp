@@ -13,6 +13,7 @@ void Check(bool value, const char* why)
 }
 namespace preyvr::lifecycle { void Log(std::string_view) {} }
 namespace preyvr::dll {
+void PrepareRegressionObservation(){} // diagnostics unarmed in this native-boundary fixture
 bool VrOptionsInputOwned() { return optionsOwn; }
 DWORD XrResolutionChain(unsigned field) { return field == 4 ? 2016u : 2160u; }
 DWORD EnsureRenderHookInstalled() { return 1; }

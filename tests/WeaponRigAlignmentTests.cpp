@@ -277,6 +277,33 @@ void LookupAndRefusals()
     Check(ReadBasis({}, Fixture::base, f.owner, f.pose, f.poseCount, 2, b) == Status::invalidOwner,
           "missing reader refuses safely");
 }
+void ObservedWeaponDraw()
+{
+    Fixture f;DrawBarrel draw{};
+    // A live helper facing model +X, unrelated to the authored default and
+    // extra rotations. A translated +90-degree world yaw maps it to world +Y.
+    f.Put(f.helper,0x130,Q(0,0,1,-1.57079632679f));f.Put(f.helper,0x140,Vec3{1,2,3});
+    const float matrix[12]={0,-2,0,12, 2,0,0,-2, 0,0,2,3};
+    const auto before=f.bytes;
+    auto read=[&](std::uintptr_t character,std::uintptr_t binding,const float* m){
+        return ReadDrawBarrel({&f,Fixture::Read},Fixture::base,f.owner,character,binding,m,draw);
+    };
+    Check(read(f.weaponChar,f.binding,matrix)==Status::ready,"owned child draw resolves live barrel");
+    Check(Distance(draw.direction,{0,1,0})<1e-5f,"rendered direction uses rotated live helper, not desired aim/default");
+    Check(Distance(draw.origin,{8,0,9})<1e-5f,"draw matrix translation and scale apply to muzzle point");
+    Check(f.bytes==before,"render observation does not edit native fixture");
+    Check(read(f.arms,f.binding,matrix)==Status::invalidOwner,"arms draw cannot stand in for weapon");
+    Check(read(f.weaponChar,f.binding+8,matrix)==Status::invalidOwner,"foreign binding cannot stand in for weapon");
+    f.Put(f.helper,0x130,Quaternion{});
+    Check(read(f.weaponChar,f.binding,matrix)==Status::ready&&Distance(draw.direction,{-1,0,0})<1e-5f,
+          "changed native helper is measured, even when authored/default fields stay fixed");
+    f.Put(f.helper,0x130,Quaternion{0,0,0,0});
+    Check(read(f.weaponChar,f.binding,matrix)==Status::invalidBasis,"missing live helper cannot pass via default");
+    f.Put(f.helper,0x130,Quaternion{});f.Put(f.helper,0x30,std::uint8_t(1));
+    Check(read(f.weaponChar,f.binding,matrix)==Status::unsupportedHelper,"simulated helper explicitly unsupported");
+    f.Put(f.helper,0x30,std::uint8_t(0));float bad[12]{};
+    Check(read(f.weaponChar,f.binding,bad)==Status::invalidBasis,"degenerate draw refuses");
+}
 } // namespace
 
 int main()
@@ -284,5 +311,6 @@ int main()
     GeometryAndSwitches();
     LookupAndRefusals();
     ContactBounds();
+    ObservedWeaponDraw();
     std::cout << "weapon rig alignment fixtures passed (static/offline; no game)\n";
 }

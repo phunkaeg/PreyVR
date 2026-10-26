@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261026-native-regression-outcomes",
+  "recorded_at": "2026-10-26T03:56:44.377289+00:00",
+  "target": {
+    "name": "Steam PreyDll.dll",
+    "identity_kind": "sha256",
+    "identity": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7"
+  },
+  "question": "Can regression assertions distinguish actual pause/PDA content and renderer-fed weapon orientation from input/solver counters alone?",
+  "claim": "The hash-pinned Steam byte contracts and installed patch movie state writers support read-only outcome observers. Offline tests reject unchanged content, stale/wrong owned draws and angular disagreement; Release builds and all 87 CTest checks pass. Native acceptance remains unmeasured.",
+  "evidence_grade": "STATIC",
+  "environment": "static",
+  "method": "Inspected installed Steam PE with local offline PE/capstone verifiers and existing wrist ABI receipts. Decompiled hash-identified effective patch GFX assets read-only with JPEXS 26.4.0 headless CLI (official release ZIP SHA256 56ce960aeafc7caf034e2052ba49f878a883f7c7ca690da6eeffca9587b5e4b9). Reproduce: Python 3.12.3 tools/re/verify_regression_outcomes.py --assets build/ui-outcomes-20261026; tests/RegressionRunnerTests.py; CTest Release in build/regression-runner-20261026. Static anchors establish string conversion, display lock scope, child binding and current bone helper. Fixture controls are offline, not game execution.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "identity": {
+      "status": "PASS",
+      "reason": "Full Steam PE SHA256 and effective patch GFX hashes verified; source/DLL hashes frozen in identity.json."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Offline PE address/byte anchors and movie script hashes recorded in static-contracts.json; independent pure geometry and copied native-value fixtures run."
+    },
+    "control": {
+      "status": "PASS",
+      "reason": "Offline controls reject unchanged IDs/pages, transitions during capture, wrong/stale ownership, 15-degree draw error and unsafe strings; no claim of native control execution."
+    },
+    "scene": {
+      "status": "NA",
+      "reason": "Static/source task; no live scene was exercised."
+    },
+    "restore": {
+      "status": "NA",
+      "reason": "Persistent source edits under version control. No native process or machine runtime state was mutated."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "PASS",
+    "reason": "Offline baseline only: native DLL builds, 87/87 CTest checks and 34/34 runner methods pass. See frozen build/CTest/runner logs. No runtime baseline measured."
+  },
+  "limits": "No game run, injection, attachment, XR session or deployment. UI GetVariable numeric array paths and real page observations have not executed in Prey. Weapon check is CPU RenderCHR arguments plus live child helper, not final GPU skinning, visibility success, near-pass projection, eye pixels, reticle fusion or final hand geometry. Unsupported/custom/simulated helpers refuse. Ghidra normal Prey open failed a language revision mismatch; read-only probe did not return promptly; no upgrade/analysis was used as evidence. Optional decompiled assets stay private in ignored build output.",
+  "artifacts": [
+    {
+      "path": "docs/REGRESSION-OUTCOMES-2026-10-26.md",
+      "sha256": "36ba37b015859094f5c7d71e2f6979cdd4a3f2ee8493243c2ea3b0ed8435df41",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/build.log",
+      "sha256": "68da30a4cac94a8d73dcae344f04b0ed973ee89c59d9a6d01f6d740b1bb97434",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/ctest.log",
+      "sha256": "257007c1b5cd9655a3bbbe92e944d1703f5064f0f3206d6317a76381c9581aca",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/graph-update.log",
+      "sha256": "2cd9383dd8249cbba349681e73de992730cdbd8a756f8074e0dfdaf470bb9892",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/identity.json",
+      "sha256": "d083e7f083485a6440f84605a1eb70518ad67cad4701fe753de44a1bacfafaac",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/README.md",
+      "sha256": "f38c435fde3e4aa118edecec1e2d2b84b51de73066b8bd54ba58930d7e9ff42c",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/runner-tests.log",
+      "sha256": "9fec50c809bb50fc3fcb8f95069be6e6522605bf386cd907b19bb6d5902fa8b2",
+      "role": "Static/offline outcome observer verification and limits"
+    },
+    {
+      "path": "docs/evidence/native-regression-outcomes-2026-10-26/static-contracts.json",
+      "sha256": "8a456feb3a2cd5227143d647afab6d06449f21ce1d797a1024bc7fa9e44d3dbd",
+      "role": "Static/offline outcome observer verification and limits"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [],
+  "next_action": "At the next authorized brief native test, establish UI getter acceptance and correlate fresh owned weapon draw axes with before/after eye captures. Keep final pixel/headset acceptance separate; candidate for regression instrumentation guidance, not a cleared game gate."
+}

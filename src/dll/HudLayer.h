@@ -3,6 +3,7 @@
 #include <d3d11.h>
 #include <string>
 namespace preyvr::dll {
+bool EnsureUiOutcomeObservation(); // main-thread diagnostic preparation, no UI writes
 DWORD SetHudLayerEnabled(unsigned enabled);
 bool HudLayerEnabled();
 // Off by default. Capture also needs a fresh consumer lease, so enabling it

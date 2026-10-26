@@ -45,6 +45,14 @@ Status ReadBasis(const Memory& memory, std::uintptr_t moduleBase,
 bool SolveWrist(const Quaternion& characterWorld, const Quaternion& aimWorld,
                 const Basis& basis, Quaternion& wristModel);
 
+struct DrawBarrel {Vec3 origin{},direction{};std::uintptr_t character=0,helper=0;};
+// Observe the *weapon child's draw*, not the arms or a desired wrist pose.
+// Uses the live bone helper's model-relative QuatT (+0x130), including the
+// native projection/animation result. Unsupported joint-only helpers refuse.
+Status ReadDrawBarrel(const Memory&,std::uintptr_t moduleBase,const RigIdentity&,
+                      std::uintptr_t drawnCharacter,std::uintptr_t renderBinding,
+                      const float modelToWorld[12],DrawBarrel&);
+
 struct ContactGeometry {Pose weaponInWrist{};Vec3 minimum{},maximum{};bool wrench=false;};
 // Full attachment translation as well as orientation; bounds belong to the
 // bound weapon character, never the arms character or a guessed barrel length.

@@ -1,4 +1,5 @@
 #include "RegressionProbe.h"
+#include "RegressionOutcomes.h"
 #include "AimTakeover.h"
 #include "BodyFollow.h"
 #include "FlightLane.h"
@@ -44,6 +45,10 @@ std::string RegressionStateJson(std::string_view request){
         std::isfinite(p.cameraCentre.x)&&std::isfinite(p.cameraCentre.y)&&std::isfinite(p.cameraCentre.z);
     const bool hint=pose&&TryGetSupportGripTargetXr(support);
     const auto g=ReadSurfaceGrabCounters();
+    UiOutcome pause{},pda{};WeaponDrawOutcome draw{};
+    const bool pauseValid=ReadUiOutcome(OutcomeMovie::pause,pause),pdaValid=ReadUiOutcome(OutcomeMovie::pda,pda);
+    const bool drawValid=pose&&ReadWeaponDrawOutcome(draw)&&draw.owner==p.weaponGeneration&&
+        draw.reference==ref&&draw.trackingEpoch==t.epoch;
     std::ostringstream s;s.imbue(std::locale::classic());s<<std::setprecision(9)<<std::boolalpha;
     s<<"{\"schema\":1,\"result\":0,\"request\":"<<Quoted(request)<<",\"pid\":"<<GetCurrentProcessId()
      <<",\"module\":"<<Quoted(ModulePath())<<",\"sample\":"<<++samples<<",\"nowNs\":"<<now<<",\"reference\":"<<ref
@@ -62,10 +67,20 @@ std::string RegressionStateJson(std::string_view request){
      <<",\"flight\":{\"active\":"<<NativeFlightSessionActive()<<",\"state\":"<<NativeFlightObservedState()<<",\"ownerError\":"<<NativeFlightObservedOwnerError()<<'}'
      <<",\"grab\":{\"owns\":"<<g.owns<<",\"fault\":"<<g.fault<<",\"ownerError\":"<<g.ownerError
      <<",\"captures\":"<<g.captures<<",\"pushes\":"<<g.pushes<<",\"submitted\":"<<g.submitted<<",\"releaseSerial\":"<<g.releaseSerial<<",\"cancelled\":"<<g.cancelled<<",\"refused\":"<<g.refused<<'}'
+     <<",\"outcomes\":{\"scope\":\"native_movie_and_render_chr_arguments\",\"pause\":{\"valid\":"<<pauseValid
+     <<",\"serial\":"<<pause.serial<<",\"stampNs\":"<<pause.stampNs<<",\"index\":"<<pause.index<<",\"count\":"<<pause.count
+     <<",\"content\":"<<Quoted(pause.content)<<"},\"pda\":{\"valid\":"<<pdaValid<<",\"serial\":"<<pda.serial
+     <<",\"stampNs\":"<<pda.stampNs<<",\"index\":"<<pda.index<<",\"content\":"<<Quoted(pda.content)
+     <<"},\"weapon\":{\"valid\":"<<drawValid<<",\"serial\":"<<draw.serial<<",\"stampNs\":"<<draw.stampNs
+     <<",\"owner\":"<<draw.owner<<",\"reference\":"<<draw.reference<<",\"epoch\":"<<draw.trackingEpoch
+     <<",\"aimSequence\":"<<draw.aimSequence<<",\"character\":"<<draw.character<<",\"binding\":"<<draw.binding<<",\"helper\":"<<draw.helper
+     <<",\"angleDegrees\":";Number(s,draw.angleDegrees);s<<",\"direction\":";Vector(s,draw.direction);
+    s<<",\"aimDirection\":";Vector(s,draw.aimDirection);s<<",\"muzzle\":";Vector(s,draw.muzzle);s<<"}}"
      <<",\"inventoryFrames\":"<<InventoryLayerFrameCount()
      <<",\"settings\":{\"twoHand\":"<<TwoHandedAimEnabled()<<",\"toggle\":"<<TwoHandGripToggle()<<",\"flight\":"<<NativeFlightControlsEnabled()
      <<",\"grab\":"<<SurfaceGrabEnabled()<<",\"reach\":"<<SurfaceGrabReach()<<",\"strength\":"<<SurfacePushStrength()<<",\"limit\":"<<SurfacePushLimit()
-     <<",\"inventory\":"<<InventoryCaptureEnabled()<<",\"bodyYaw\":"<<BodyYawFollowEnabled()<<",\"bodyRoom\":"<<BodyRoomScaleEnabled()<<"}}";
+     <<",\"inventory\":"<<InventoryCaptureEnabled()<<",\"observation\":"<<RegressionObservationEnabled()
+     <<",\"bodyYaw\":"<<BodyYawFollowEnabled()<<",\"bodyRoom\":"<<BodyRoomScaleEnabled()<<"}}";
     return s.str();
 }
 }

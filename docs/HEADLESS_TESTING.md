@@ -1,5 +1,9 @@
 # Headless testing
 
+The [native outcome extension](REGRESSION-OUTCOMES-2026-10-26.md) adds actual pause
+selection/PDA page readback and renderer-fed weapon-axis checks to the runner.
+These new observations remain offline-verified until a native session is authorized.
+
 For scripted **in-game** xr-sim visual regressions, see
 [the attach-only regression runner](REGRESSION-RUNNER.md). Its default mode is
 plan-only; offline fixtures cover its orchestration and captures without

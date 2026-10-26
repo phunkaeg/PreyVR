@@ -36,6 +36,7 @@
 // such a pair, so this is keyed by character and must never be shared between them
 // on the strength of a shared rig id.
 namespace preyvr::dll {
+bool EnsureWeaponDrawObservation(); // installs the existing RenderCHR hook; does not enable edits
 
 // Passive: installs the hook and records matrices. Writes nothing.
 DWORD SetRenderFrameCapture(unsigned int enabled);

@@ -184,6 +184,7 @@ if(PREYVR_BUILD_SMOKE_DLL AND WIN32)
         src/dll/SurfaceGrabLane.cpp
         src/dll/SurfaceGrabNative.cpp
         src/dll/RegressionProbe.cpp
+        src/dll/RegressionOutcomes.cpp
         src/dll/InventoryPointerCapture.cpp
         src/dll/CameraEditHook.cpp
         src/dll/ConsoleBridgeWin32.cpp

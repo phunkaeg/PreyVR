@@ -1,0 +1,39 @@
+test_all_png_filters_reconstruct_known_rgb_and_rgba_pixels (__main__.RunnerTests.test_all_png_filters_reconstruct_known_rgb_and_rgba_pixels) ... ok
+test_atomic_report_write_preserves_previous_complete_report_on_failure (__main__.RunnerTests.test_atomic_report_write_preserves_previous_complete_report_on_failure) ... ok
+test_baseline_preserves_artifact_hashes_and_checks_fixture (__main__.RunnerTests.test_baseline_preserves_artifact_hashes_and_checks_fixture) ... ok
+test_bridge_subprocess_is_bounded_by_remaining_budget (__main__.RunnerTests.test_bridge_subprocess_is_bounded_by_remaining_budget) ... ok
+test_capture_cannot_cross_native_page_content (__main__.RunnerTests.test_capture_cannot_cross_native_page_content) ... ok
+test_cleanup_budget_failure_is_recorded_without_more_transport_calls (__main__.RunnerTests.test_cleanup_budget_failure_is_recorded_without_more_transport_calls) ... ok
+test_cleanup_disarms_push_authority_before_releasing_input (__main__.RunnerTests.test_cleanup_disarms_push_authority_before_releasing_input) ... ok
+test_cleanup_failure_overrides_green_scenarios (__main__.RunnerTests.test_cleanup_failure_overrides_green_scenarios) ... ok
+test_counts_alone_cannot_pass_zero_g_motion (__main__.RunnerTests.test_counts_alone_cannot_pass_zero_g_motion) ... ok
+test_dead_session_or_wrong_identity_never_drives_input (__main__.RunnerTests.test_dead_session_or_wrong_identity_never_drives_input) ... ok
+test_decoded_black_eye_fails_even_when_metadata_claims_visible (__main__.RunnerTests.test_decoded_black_eye_fails_even_when_metadata_claims_visible) ... ok
+test_empty_stale_or_black_capture_is_failure (__main__.RunnerTests.test_empty_stale_or_black_capture_is_failure) ... ok
+test_failed_candidate_still_gets_partial_before_after_review (__main__.RunnerTests.test_failed_candidate_still_gets_partial_before_after_review) ... ok
+test_fixture_rejects_nonfinite_huge_motion_and_duplicate_scenarios (__main__.RunnerTests.test_fixture_rejects_nonfinite_huge_motion_and_duplicate_scenarios) ... ok
+test_held_submissions_cannot_stand_in_for_delivered_push (__main__.RunnerTests.test_held_submissions_cannot_stand_in_for_delivered_push) ... ok
+test_immutable_visual_review_binds_all_pixels_sidecars_and_report (__main__.RunnerTests.test_immutable_visual_review_binds_all_pixels_sidecars_and_report) ... ok
+test_incomplete_baseline_and_altered_candidate_cannot_compare (__main__.RunnerTests.test_incomplete_baseline_and_altered_candidate_cannot_compare) ... ok
+test_lease_does_not_overwrite_another_owner (__main__.RunnerTests.test_lease_does_not_overwrite_another_owner) ... ok
+test_navigation_dispatch_cannot_replace_changed_native_content (__main__.RunnerTests.test_navigation_dispatch_cannot_replace_changed_native_content) ... ok
+test_no_region_wall_or_native_flight_cannot_pass (__main__.RunnerTests.test_no_region_wall_or_native_flight_cannot_pass) ... ok
+test_offline_review_cli_never_constructs_runtime_backend (__main__.RunnerTests.test_offline_review_cli_never_constructs_runtime_backend) ... ok
+test_optional_sequences_are_fresh_timestamped_and_complete (__main__.RunnerTests.test_optional_sequences_are_fresh_timestamped_and_complete) ... ok
+test_plan_has_no_backend_or_live_command (__main__.RunnerTests.test_plan_has_no_backend_or_live_command) ... ok
+test_png_shell_bad_inflation_and_bad_filters_cannot_pass (__main__.RunnerTests.test_png_shell_bad_inflation_and_bad_filters_cannot_pass) ... ok
+test_png_validator_rejects_truncation_and_bad_crc (__main__.RunnerTests.test_png_validator_rejects_truncation_and_bad_crc) ... ok
+test_powershell_entry_and_bridge_parse_offline (__main__.RunnerTests.test_powershell_entry_and_bridge_parse_offline) ... ok
+test_review_detects_altered_image_and_sidecar (__main__.RunnerTests.test_review_detects_altered_image_and_sidecar) ... ok
+test_sequence_cannot_cross_modal_owner_between_samples (__main__.RunnerTests.test_sequence_cannot_cross_modal_owner_between_samples) ... ok
+test_solver_grip_cannot_replace_rendered_weapon_alignment (__main__.RunnerTests.test_solver_grip_cannot_replace_rendered_weapon_alignment) ... ok
+test_toggle_grip_detaches_with_second_squeeze (__main__.RunnerTests.test_toggle_grip_detaches_with_second_squeeze) ... ok
+test_total_budget_stops_execution_but_cleanup_still_runs (__main__.RunnerTests.test_total_budget_stops_execution_but_cleanup_still_runs) ... ok
+test_unprepared_initial_menu_is_blocked_without_closing_it (__main__.RunnerTests.test_unprepared_initial_menu_is_blocked_without_closing_it) ... ok
+test_visual_review_rejects_missing_coverage_and_failed_mechanics (__main__.RunnerTests.test_visual_review_rejects_missing_coverage_and_failed_mechanics) ... ok
+test_whole_flow_captures_both_eyes_and_restores_settings (__main__.RunnerTests.test_whole_flow_captures_both_eyes_and_restores_settings) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 5.292s
+
+OK

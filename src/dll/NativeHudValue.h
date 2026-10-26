@@ -23,6 +23,23 @@ struct NativeHudValue {
 };
 static_assert(sizeof(NativeHudValue)==24 && offsetof(NativeHudValue,type)==8 &&
               offsetof(NativeHudValue,payload)==16);
+// Native GFx -> SFlashVarValue converter 0xE889D0, string arm 0xE88A2F:
+// bit 0x40 selects payload->pData; otherwise payload is the character pointer.
+// Copy before releasing the value. Restrict diagnostic IDs to bounded ASCII.
+inline bool CopyNativeHudString(const NativeHudValue& v,char* out,std::size_t capacity){
+    __try {
+        if((v.type!=4&&v.type!=0x44)||!v.payload||!out||!capacity)return false;
+        const char* p=reinterpret_cast<const char*>(v.payload);
+        if(v.type&0x40)p=*reinterpret_cast<const char*const*>(p);
+        if(!p)return false;
+        for(std::size_t i=0;i<capacity;++i){
+            const auto c=static_cast<unsigned char>(p[i]);
+            if(!c){out[i]=0;return i!=0;}
+            if(c<32||c>126||i+1==capacity)return false;out[i]=static_cast<char>(c);
+        }
+        return false;
+    } __except(EXCEPTION_EXECUTE_HANDLER){return false;}
+}
 struct NativeHudApi {
     using Value=NativeHudValue;
     void* root;

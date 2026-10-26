@@ -111,6 +111,53 @@ bool NoSimulation(const Reader& r, std::uintptr_t attachment)
 }
 } // namespace
 
+Status ReadDrawBarrel(const Memory& memory,std::uintptr_t base,const RigIdentity& owner,
+                     std::uintptr_t drawnCharacter,std::uintptr_t renderBinding,
+                     const float m[12],DrawBarrel& out)
+{
+    out={};const Reader r{memory};
+    if(!base||base>std::numeric_limits<std::uintptr_t>::max()-0x2000000||!m||!owner.generation||!owner.itemId||!owner.weapon||!owner.character||
+       !owner.attachment||!owner.binding||renderBinding!=owner.binding)return Status::invalidOwner;
+    std::uintptr_t mount=0,binding=0,manager=0,parent=0,child=0;
+    if(!r.Get(owner.weapon,0x2B0,mount)||mount!=owner.attachment||!r.Is(mount,base+kBoneVtable)||
+       !r.Get(mount,0x20,binding)||binding!=owner.binding||!r.Is(binding,base+kCharacterBindingVtable)||
+       !r.Get(mount,0x28,manager)||!r.Is(manager,base+kManagerVtable)||!r.Get(manager,0x18,parent)||parent!=owner.character||
+       !r.Get(binding,8,child)||child>std::numeric_limits<std::uintptr_t>::max()-0x40||
+       child!=drawnCharacter||child==parent||!r.Is(child,base+kCharacterVtable))return Status::invalidOwner;
+    if(!NoSimulation(r,mount))return Status::simulatedMount;
+    std::uintptr_t helpers=0,namePointer=0;unsigned count=0;char wanted[128]{};
+    const auto wm=child+0x18;
+    if(!r.Is(wm,base+kManagerVtable)||!r.Get(wm,0x18,parent)||parent!=child||
+       !r.Get(wm,0x20,helpers)||!r.Count(helpers,kMaxAttachments,count)||
+       !r.Get(owner.weapon,0x2F0,namePointer)||!r.String(namePointer,wanted))return Status::missingHelper;
+    if(r.Is(owner.weapon,base+kDisruptorVtable))std::memcpy(wanted,"fx_muzzle",sizeof("fx_muzzle"));
+    for(unsigned n=0;n<count;++n){
+        std::uintptr_t helper=0,p=0;char name[128]{};
+        if(!r.Get(helpers,n*8ull,helper))return Status::unsupportedHelper;
+        const bool bone=r.Is(helper,base+kBoneVtable),skin=r.Is(helper,base+kSkinVtable);
+        if((!bone&&!skin)||!r.Get(helper,skin?0x18:0x10,p)||!r.String(p,name))return Status::unsupportedHelper;
+        if(!EqualName(wanted,name))continue;
+        if(!bone||!NoSimulation(r,helper)||!r.Get(helper,0x28,p)||p!=wm)return Status::unsupportedHelper;
+        Quaternion q{};Vec3 t{};
+        // Steam concrete +0x68 -> 0x822C80 returns this+0x130. The
+        // ProjectAttachment writer 0x7A2C20 bakes the extra transform here.
+        // Applying +0x14C again would double the adjustment.
+        if(!r.Rotation(helper,0x130,q)||!r.Get(helper,0x140,t))return Status::invalidBasis;
+        for(int k=0;k<12;++k)if(!std::isfinite(m[k]))return Status::invalidBasis;
+        const float determinant=m[0]*(m[5]*m[10]-m[6]*m[9])-m[1]*(m[4]*m[10]-m[6]*m[8])+m[2]*(m[4]*m[9]-m[5]*m[8]);
+        if(!std::isfinite(determinant)||std::fabs(determinant)<1e-6f)return Status::invalidBasis;
+        if(!std::isfinite(t.x)||!std::isfinite(t.y)||!std::isfinite(t.z))return Status::invalidBasis;
+        const auto transform=[&](Vec3 v){return Vec3{m[0]*v.x+m[1]*v.y+m[2]*v.z,
+            m[4]*v.x+m[5]*v.y+m[6]*v.z,m[8]*v.x+m[9]*v.y+m[10]*v.z};};
+        Vec3 axis=transform(Rotate(q,{0,1,0}));const float length=std::sqrt(axis.x*axis.x+axis.y*axis.y+axis.z*axis.z);
+        if(!std::isfinite(length)||length<.001f||length>1000.f)return Status::invalidBasis;
+        Vec3 position=transform(t);position.x+=m[3];position.y+=m[7];position.z+=m[11];
+        if(!std::isfinite(position.x)||!std::isfinite(position.y)||!std::isfinite(position.z))return Status::invalidBasis;
+        out={position,{axis.x/length,axis.y/length,axis.z/length},child,helper};return Status::ready;
+    }
+    return Status::missingHelper;
+}
+
 Status ReadBasis(const Memory& memory, std::uintptr_t moduleBase,
                  const RigIdentity& owner, std::uintptr_t absolutePose,
                  unsigned absoluteCount, int wristJoint, Basis& out)

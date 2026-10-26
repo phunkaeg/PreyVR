@@ -36,7 +36,8 @@ class FakeBackend:
         self.f=f;self.clock=clock;self.calls=[];self.frame=1;self.seq=0;self.actions=0;self.mask=0;self.inventory=0
         self.head=f['head'][:];self.left=f['left'][:];self.right=f['right'][:];self.left_grip=self.right_grip=False
         self.near=False;self.held=False;self.target=[.1,1.35,-.55];self.camera=[0,0,0]
-        self.settings=dict(twoHand=1,toggle=False,flight=0,grab=0,reach=10,strength=100,limit=150,inventory=False,bodyYaw=1,bodyRoom=1)
+        self.settings=dict(twoHand=1,toggle=False,flight=0,grab=0,reach=10,strength=100,limit=150,inventory=False,observation=False,bodyYaw=1,bodyRoom=1)
+        self.menu_index=0;self.page='INVENTORY'
         self.grab=dict(owns=False,fault=False,ownerError=0,captures=0,pushes=0,submitted=0,releaseSerial=0,cancelled=0,refused=0)
         self.state=dict(pid=123,runtime='xr-sim',graphics='D3D11',sessionRunning=True,sessionState='FOCUSED',frame=1,captureSeq=0,
                         ipdMm=63,fovDeg=dict(l=-54,r=44,u=55,d=-55),recommendedViews=[dict(width=4,height=4)])
@@ -55,7 +56,12 @@ class FakeBackend:
             tracking=dict(valid=True,sequence=self.seq,epoch=1,displayTimeNs=self.frame*1000000,head=self.head[:],rotation=[0,0,0,1],left=self.left[:],right=self.right[:],leftGrip=self.left_grip,rightGrip=self.right_grip),
             pose=dict(valid=True,player=10,weapon=20,camera=self.camera[:],yaw=0),
             twoHand=dict(held=self.held,near=self.near,blend=1 if self.held else 0,target=None if self.fault=='no-region' else self.target[:]),
-            flight=dict(active=True,state=0 if self.fault=='ground' else 9,ownerError=0),grab=copy.deepcopy(self.grab),inventoryFrames=self.inventory,settings=copy.deepcopy(self.settings))
+            flight=dict(active=True,state=0 if self.fault=='ground' else 9,ownerError=0),grab=copy.deepcopy(self.grab),inventoryFrames=self.inventory,settings=copy.deepcopy(self.settings),
+            outcomes=dict(pause=dict(valid=self.mask==1,serial=self.seq,index=self.menu_index,count=3,content=('resume','save','settings')[self.menu_index]),
+                          pda=dict(valid=self.mask==16,serial=self.seq,index=0,content=self.page),
+                          weapon=dict(valid=True,serial=1 if self.fault=='stale-draw' else self.seq,owner=999 if self.fault=='wrong-draw-owner' else 20,
+                              reference=2,epoch=1,angleDegrees=15 if self.fault=='bad-draw' else 0,
+                              direction=[.258819045,.965925826,0] if self.fault=='bad-draw' else [0,1,0],aimDirection=[0,1,0])))
     def line(self,line):
         p=line.split()
         if line.startswith('head pos '):self.head=list(map(float,p[2:]))
@@ -64,7 +70,9 @@ class FakeBackend:
         if line=='input clear':self.left_grip=self.right_grip=False;self.grab['owns']=False;self.held=False
         if p[:2]==['grip','r']:
             old=self.right_grip;self.right_grip=float(p[2])>0
-            if old and not self.right_grip and self.mask==16:self.actions+=1
+            if old and not self.right_grip and self.mask==16:
+                self.actions+=1
+                if self.fault!='no-tab-content':self.page='MAP'
         if p[:2]==['grip','l']:
             was=self.left_grip;self.left_grip=float(p[2])>0
             if self.fault=='aliased':self.right_grip=self.left_grip
@@ -80,7 +88,9 @@ class FakeBackend:
             self.grab['owns']=False
         if p[:2]==['btn','b']:self.mask=0;self.actions+=1
         if p[:2]==['btn','x']:self.mask=16;self.actions+=1
-        if p[:2]==['stick','r'] and p[2]!='center':self.actions+=1
+        if p[:2]==['stick','r'] and p[2]!='center':
+            self.actions+=1
+            if self.fault!='no-menu-content':self.menu_index=(self.menu_index+(1 if float(p[3])<0 else -1))%3
     def call(self,action,**fields):
         self.tick();self.calls.append((action,fields))
         if action=='preflight':return dict(self.identity,state=copy.deepcopy(self.state))
@@ -90,7 +100,7 @@ class FakeBackend:
             if action=='mod':
                 line=fields['command'];self.last_command=line;command,value=line.split();value=int(value)
                 key={'aim.twohand':'twoHand','flight.controls':'flight','flight.grab':'grab','flight.grab.reach':'reach',
-                     'flight.push.strength':'strength','flight.push.limit':'limit','ui.inventory':'inventory','body.yaw':'bodyYaw','body.room':'bodyRoom'}[command]
+                     'flight.push.strength':'strength','flight.push.limit':'limit','ui.inventory':'inventory','regression.observe':'observation','body.yaw':'bodyYaw','body.room':'bodyRoom'}[command]
                 if self.restore_fail and key=='bodyYaw' and value==1:reply='result=5'
                 else:self.settings[key]=value
             probe=self.probe()
@@ -162,6 +172,26 @@ class RunnerTests(unittest.TestCase):
         self.b.fault='no-motion';report=self.run_case(['zero_g'])
         self.assertNotEqual(report['verdict'],'CHECKS_PASSED_REVIEW_PENDING');self.assertIn('camera movement',report['error'])
         self.assertEqual(self.b.settings['grab'],0)
+    def test_navigation_dispatch_cannot_replace_changed_native_content(self):
+        for fault,scenario in (('no-menu-content','menu'),('no-tab-content','inventory')):
+            self.b=FakeBackend(self.f,self.clock);self.b.fault=fault
+            report=self.run_case([scenario],fault)
+            self.assertEqual(report['verdict'],'FAILED');self.assertGreater(self.b.actions,1)
+            self.assertFalse(self.b.settings['observation'])
+    def test_solver_grip_cannot_replace_rendered_weapon_alignment(self):
+        for fault in ('bad-draw','wrong-draw-owner','stale-draw'):
+            self.b=FakeBackend(self.f,self.clock);self.b.fault=fault
+            report=self.run_case(['two_hand'],fault)
+            self.assertEqual(report['verdict'],'FAILED',report.get('error'))
+            self.assertFalse(self.b.settings['observation'])
+    def test_capture_cannot_cross_native_page_content(self):
+        call=self.b.call
+        def transition(action,**fields):
+            result=call(action,**fields)
+            if action=='capture' and self.b.mask==16:self.b.page='MAP' if self.b.page=='INVENTORY' else 'INVENTORY'
+            return result
+        with mock.patch.object(self.b,'call',side_effect=transition):report=self.run_case(['inventory'])
+        self.assertEqual(report['verdict'],'FAILED');self.assertIn('PDA content changed',report['error'])
     def test_held_submissions_cannot_stand_in_for_delivered_push(self):
         self.b.fault='no-release-delivery';report=self.run_case(['zero_g'])
         self.assertNotEqual(report['verdict'],'CHECKS_PASSED_REVIEW_PENDING')
