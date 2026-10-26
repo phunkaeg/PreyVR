@@ -1,0 +1,39 @@
+mod: D:\Dev Debug\PreyVR\build\regression-runner-20261026\Release\PreyVR.dll
+     2337792 bytes, SHA-256 2882DEEF64E709C8C651A1D97B2365FBA79F364ADAE7ECFD87DA5D1B39DA73FA
+
+run: run-20261026-175428
+  state:  D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\xrsim
+  tape:   D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\tape
+  log:    D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\log\PreyVR.log
+
+child environment:
+  SteamAppId = 480490
+  XRSIM_DIR = D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\xrsim
+  PREYVR_LOG_PATH = D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\log\PreyVR.log
+  XR_RUNTIME_JSON = C:\Users\meise\AppData\Local\xr-sim\runtime\xrsim-x64.json
+  XR_API_LAYER_PATH = C:\Users\meise\AppData\Local\xr-tape\layer-x64
+  XR_ENABLE_API_LAYERS = XR_APILAYER_XRTAPE_recorder
+  XRTAPE_DIR = D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\tape
+  XRTAPE_MAX_FRAMES = 5000
+
+arguments: +r_Width 1280 +r_Height 1440
+
+launched PID 108444
+waiting for renderer initialisation...
+renderer up.
+
+injecting:
+Loaded D:\Dev Debug\PreyVR\build\regression-runner-20261026\Release\PreyVR.dll into Prey PID 108444
+  ok   PreyVR.dll loaded
+
+PID:      108444
+manifest: D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\run.json
+
+the mod is loaded. Bring VR up with either:
+  F11 in the game window (F12 recenters, as do both grips + left Y), or
+  echo vr.enable > 'D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\log\commands.txt'
+
+F11 needs the Prey DESKTOP window focused, which is awkward in a
+headset -- the command channel is the reliable route while worn.
+observe with
+  ./tools/Invoke-PreyVRControllerSweep.ps1 -StateDir 'D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\xrsim'

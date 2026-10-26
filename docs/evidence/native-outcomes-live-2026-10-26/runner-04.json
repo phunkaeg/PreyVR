@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "environment": "in_game",
+  "label": "candidate",
+  "fixture": {
+    "schema": 1,
+    "name": "prepared-long-weapon-zero-g-wall",
+    "description": "Load an ordinary zero-g save with a supported long weapon and the free left hand near a fixed wall. Coordinates are a starting template, not a verified save fixture.",
+    "head": [
+      0,
+      1.65,
+      0
+    ],
+    "left": [
+      -0.2,
+      1.35,
+      -0.35
+    ],
+    "right": [
+      0.2,
+      1.35,
+      -0.35
+    ],
+    "headYpr": [
+      0,
+      0,
+      0
+    ],
+    "rightYpr": [
+      0,
+      0,
+      0
+    ],
+    "zeroG": {
+      "leftAtWall": [
+        -0.2,
+        1.35,
+        -0.35
+      ],
+      "stroke": [
+        0,
+        0,
+        -0.08
+      ],
+      "durationMs": 200,
+      "minCameraMotion": 0.005,
+      "note": "Set leftAtWall within 10 cm of known fixed geometry. Stroke must point into that wall in raw XR coordinates; the expected body motion is opposite it. Actual capture and native submission are required."
+    },
+    "maxWeaponAngleDegrees": 3
+  },
+  "fixtureHash": "3c97f9469795ecec3993c0020e056fb054defe5b595cbb55a8e2e9a077913960",
+  "driver": {
+    "runnerSha256": "ad260f633d249024237886fc912267bf096cb15c9a541fabccac0b0cc08dc639",
+    "bridgeSha256": "2ab57037e02706c3d996b212e50c87a17bd43e86c541ee8b16918c7edf1a95a0"
+  },
+  "limits": {
+    "runSeconds": 60.0,
+    "cleanupSeconds": 45,
+    "captureFrames": 1,
+    "minimumFrameGap": 3
+  },
+  "verdict": "FAILED",
+  "visualReview": "PENDING",
+  "scenarios": [],
+  "cleanup": [],
+  "events": [],
+  "runId": "3b21db2c3868",
+  "error": "Cannot find a process with the process identifier 108444.",
+  "executionSeconds": 0.40600000000267755,
+  "cleanupSeconds": 0.0
+}

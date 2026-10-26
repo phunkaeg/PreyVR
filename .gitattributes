@@ -118,3 +118,7 @@ tools/re/verify_regression_outcomes.py text eol=lf
 docs/REGRESSION-OUTCOMES-2026-10-26.md text eol=lf
 docs/evidence/native-regression-outcomes-2026-10-26/** -text whitespace=cr-at-eol
 receipts/20261026-native-regression-outcomes.json -text whitespace=cr-at-eol
+docs/HEADLESS-OUTCOMES-2026-10-26.md text eol=lf
+docs/evidence/native-outcomes-live-2026-10-26/** -text whitespace=cr-at-eol
+docs/evidence/native-outcomes-live-2026-10-26/Game.log -whitespace
+receipts/20261026-native-outcomes-live.json -text whitespace=cr-at-eol

@@ -1,0 +1,262 @@
+[
+  {
+    "command": "",
+    "sample": 4,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 5,
+      "samples": 27055,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 0
+    },
+    "pause": {
+      "valid": false,
+      "serial": 1089,
+      "stampNs": 93592524503100,
+      "index": -1,
+      "count": 0,
+      "content": ""
+    },
+    "weapon": {
+      "valid": true,
+      "serial": 1287,
+      "stampNs": 93596086537100,
+      "owner": 4,
+      "reference": 2,
+      "epoch": 4,
+      "aimSequence": 26866,
+      "character": 1823977563424,
+      "binding": 1823976515808,
+      "helper": 1823940077616,
+      "angleDegrees": 0,
+      "direction": [
+        -0.0985179469,
+        0.759683013,
+        -0.642787635
+      ],
+      "aimDirection": [
+        -0.0985182375,
+        0.759682953,
+        -0.642787635
+      ],
+      "muzzle": [
+        0.0350623056,
+        0.865271211,
+        -0.554009378
+      ]
+    },
+    "headset": "NOT_MEASURED"
+  },
+  {
+    "command": "",
+    "sample": 10,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 7,
+      "samples": 33920,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 0
+    },
+    "pause": {
+      "valid": false,
+      "serial": 3252,
+      "stampNs": 93697324329500,
+      "index": 0,
+      "count": 8,
+      "content": "Resume"
+    },
+    "weapon": {
+      "valid": true,
+      "serial": 8150,
+      "stampNs": 93698257534200,
+      "owner": 4,
+      "reference": 2,
+      "epoch": 4,
+      "aimSequence": 33730,
+      "character": 1823977563424,
+      "binding": 1823976515808,
+      "helper": 1823940077616,
+      "angleDegrees": 0,
+      "direction": [
+        -0.756371737,
+        0.121349379,
+        -0.642787814
+      ],
+      "aimDirection": [
+        -0.756371677,
+        0.121350467,
+        -0.642787695
+      ],
+      "muzzle": [
+        -0.819648147,
+        0.279388398,
+        -0.554009378
+      ]
+    },
+    "headset": "NOT_MEASURED"
+  },
+  {
+    "command": "",
+    "sample": 29,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 13,
+      "samples": 39327,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 1
+    },
+    "pause": {
+      "valid": false,
+      "serial": 0,
+      "stampNs": 0,
+      "index": -1,
+      "count": 0,
+      "content": ""
+    },
+    "weapon": {
+      "valid": true,
+      "serial": 13553,
+      "stampNs": 93774324701000,
+      "owner": 4,
+      "reference": 2,
+      "epoch": 4,
+      "aimSequence": 39133,
+      "character": 1823977563424,
+      "binding": 1823976515808,
+      "helper": 1823940077616,
+      "angleDegrees": 0,
+      "direction": [
+        0.451399654,
+        0.618920088,
+        -0.642787933
+      ],
+      "aimDirection": [
+        0.451400936,
+        0.618919432,
+        -0.642787635
+      ],
+      "muzzle": [
+        0.62097466,
+        0.603543401,
+        -0.554009199
+      ]
+    },
+    "headset": "NOT_MEASURED"
+  },
+  {
+    "command": "menu 6",
+    "sample": 30,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 13,
+      "samples": 40939,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 1
+    },
+    "pause": {
+      "valid": false,
+      "serial": 0,
+      "stampNs": 0,
+      "index": -1,
+      "count": 0,
+      "content": ""
+    },
+    "weapon": {
+      "valid": true,
+      "serial": 15165,
+      "stampNs": 93796715529400,
+      "owner": 4,
+      "reference": 2,
+      "epoch": 4,
+      "aimSequence": 40745,
+      "character": 1823977563424,
+      "binding": 1823976515808,
+      "helper": 1823940077616,
+      "angleDegrees": 0.592152596,
+      "direction": [
+        -0.241373852,
+        -0.727023244,
+        -0.642787695
+      ],
+      "aimDirection": [
+        -0.251167238,
+        -0.723698258,
+        -0.642787635
+      ],
+      "muzzle": [
+        -0.407665431,
+        -0.764001727,
+        -0.554009438
+      ]
+    },
+    "headset": "NOT_MEASURED"
+  },
+  {
+    "command": "",
+    "sample": 31,
+    "menu": {
+      "known": true,
+      "mask": 1,
+      "epoch": 14,
+      "samples": 40957,
+      "inventory": false,
+      "gameplay": false,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 1
+    },
+    "pause": {
+      "valid": true,
+      "serial": 6154,
+      "stampNs": 93796937100200,
+      "index": 1,
+      "count": 8,
+      "content": "QuickSave"
+    },
+    "weapon": {
+      "valid": true,
+      "serial": 15181,
+      "stampNs": 93796934770100,
+      "owner": 4,
+      "reference": 2,
+      "epoch": 4,
+      "aimSequence": 40761,
+      "character": 1823977563424,
+      "binding": 1823976515808,
+      "helper": 1823940077616,
+      "angleDegrees": 0.92153585,
+      "direction": [
+        -0.251166224,
+        -0.723698437,
+        -0.642787755
+      ],
+      "aimDirection": [
+        -0.266308159,
+        -0.71826458,
+        -0.642787635
+      ],
+      "muzzle": [
+        -0.417969882,
+        -0.758328259,
+        -0.554009676
+      ]
+    },
+    "headset": "NOT_MEASURED"
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "TimeCreated": "2026-10-26T18:07:13.3164255+11:00",
+    "Id": 1001,
+    "Message": "Fault bucket 2181685337480319339, type 5\r\nEvent Name: BEX64\r\nResponse: Not available\r\nCab Id: 0\r\n\r\nProblem signature:\r\nP1: Prey.exe\r\nP2: 1.0.1.0\r\nP3: 5d1cb24c\r\nP4: ucrtbase.dll\r\nP5: 10.0.26100.9711\r\nP6: 3f426c5b\r\nP7: 00000000000a527e\r\nP8: c0000409\r\nP9: 0000000000000007\r\nP10: \r\n\r\nAttached files:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.d054dc22-485b-432d-b6c5-241b44c83595.tmp.mdmp\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.6fad3a08-25d5-4eea-b0e0-67750f5b4163.tmp.WERInternalMetadata.xml\r\nWPR_initiated_DiagTrackMiniLogger_OneTrace_User_Logger_20261016_1_EC_0_inject.etl\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.bfb8c923-7242-4a13-a962-12bd4ecc4851.tmp.etl\r\nWPR_initiated_DiagTrackMiniLogger_WPR System Collector_inject.etl\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.f7b7cfe9-bec5-44fe-bd2f-f1b6b2058c10.tmp.etl\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.e5bbd1ee-bd71-4da4-9159-8d96fd8f668d.tmp.csv\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.c20487c3-dc87-46e2-8f21-105a76e73441.tmp.txt\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\WER.fdfba823-754e-4f39-80e0-440ea6a0cd05.tmp.xml\r\n\r\nThese files may be available here:\r\n\\\\?\\C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_Prey.exe_24b6ced732620955a332bedd34e78b1caf7f65_307cfcf1_24490c3b-40d2-47dd-bd56-5b98d325255a\r\n\r\nAnalysis symbol: \r\nRechecking for solution: 0\r\nReport Id: e8e49450-8295-42ea-9aa7-74466c95117b\r\nReport Status: 268566528\r\nHashed bucket: a3d66f4a20a70a19ae46e7416031516b\r\nCab Guid: 0"
+  },
+  {
+    "TimeCreated": "2026-10-26T18:07:08.1860927+11:00",
+    "Id": 1000,
+    "Message": "Faulting application name: Prey.exe, version: 1.0.1.0, time stamp: 0x5d1cb24c\r\nFaulting module name: ucrtbase.dll, version: 10.0.26100.9711, time stamp: 0x3f426c5b\r\nException code: 0xc0000409\r\nFault offset: 0x00000000000a527e\r\nFaulting process id: 0x1A79C\r\nFaulting application start time: 0x1DD6516D83A3AFD\r\nFaulting application path: D:\\SteamLibrary\\steamapps\\common\\Prey\\Binaries\\Danielle\\x64\\Release\\Prey.exe\r\nFaulting module path: C:\\WINDOWS\\System32\\ucrtbase.dll\r\nReport Id: e8e49450-8295-42ea-9aa7-74466c95117b\r\nFaulting package full name: \r\nFaulting package-relative application ID: "
+  }
+]

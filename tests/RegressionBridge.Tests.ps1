@@ -78,6 +78,14 @@ try{
     }
     $reply=Send-Mod ''
     if($reply.probe.request -ne $reply.request -or !(Test-Path -LiteralPath $nativeCmd)){throw 'First native query creation/correlation failed'}
+    # A real native poller keeps an empty destination after draining a batch.
+    # Require successful replacement, independently of the stale-response test:
+    # a publishing exception must not count as a rejected nonce.
+    [IO.File]::WriteAllText($nativeCmd,'')
+    $reply=Send-Mod 'regression.observe 0'
+    if($reply.probe.request -ne $reply.request -or [IO.File]::ReadAllText($nativeCmd) -notmatch '^regression.observe 0'){
+        throw 'Replacing a drained native command file failed'
+    }
     [IO.File]::WriteAllText($nativeCmd,'');$script:wrongNonce=$true;$refused=$false
     try{Send-Mod ''|Out-Null}catch{$refused=$true}
     if(!$refused){throw 'Stale native response was accepted'}

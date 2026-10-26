@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261026-native-outcomes-live",
+  "recorded_at": "2026-10-26T07:13:09.816580+00:00",
+  "target": {
+    "name": "Steam PreyDll.dll in Prey PID 108444; PreyVR 29ae4c7 build",
+    "identity_kind": "sha256",
+    "identity": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7"
+  },
+  "question": "Do the static native UI/weapon observer contracts execute and do the three brief menu, tab and grip scenarios pass?",
+  "claim": "The installed native pause movie returned valid QuickSave at index 1/8 and five owned renderer-fed barrel observations reported 0..0.922 degrees against gameplay aim. The overall scenarios did not pass: command publication failed in two attempts, a later menu capture crossed modal ownership, and Prey exited before the isolated retry. Inventory transitions and two-hand attach/release remain unmeasured.",
+  "evidence_grade": "LIVE",
+  "environment": "in_game",
+  "method": "Existing process-scoped launch/injection and xr-sim/xr-tape, Prey PID 108444, exact DLL SHA256 2882deef64e709c8c651a1d97b2365fba79f364adae7ecfd87da5d1b39da73fa. FarCry2 PID 55556 was observed and left untouched; rechecked fleet clear before launch. PREYVR_FAKE_FOCUS=1 was explicit for this child. Runtime data from native regression.state replies and actual bridge/runner reports; xr-sim both-eye captures inspected. Windows Application events 1000/1001 retained for the exited PID. Fixed host File.Replace publication to File.Move(overwrite), verified the actual adapter reached the menu capture and all 34 offline runner methods passed, with a new positive drained-file test. Extends static receipt 20261026-native-regression-outcomes; no previous evidence mutated.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "identity": {
+      "status": "PASS",
+      "reason": "Launch manifest and native runner preflight identify supported Steam hash, exact DLL, PID/start and process-scoped runtime."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Recorded native getters return typed nonempty IDs and current owned draw axes; fresh both-eye image capture succeeded. Failed command attempts and dead-PID retry are retained as failures, not accepted native observations."
+    },
+    "control": {
+      "status": "PASS",
+      "reason": "Native pause result becomes unavailable outside pause; draw ownership/context checked by reader; menu checkpoint that changed modal owner was rejected rather than passed. New command writer positive drained-file test and all 34 offline methods pass."
+    },
+    "scene": {
+      "status": "PASS",
+      "reason": "Identified Lobby gameplay with supported GLOO child/helper and visible both-eye capture. No claim of a completed tab/grip scene."
+    },
+    "restore": {
+      "status": "PASS",
+      "reason": "Final process inventory confirmed Prey exited. Process-scoped runtime/fake-focus/injected hooks end with that process; runner preferences were runtime-only. No global runtime selection was changed. Persistent adapter/test edits remain version controlled."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "FAIL",
+    "reason": "No full scenario pass. Menu capture crossed native ownership, no tab/grip completion, later dead PID. Native process exited with ucrtbase c0000409 during shutdown; cause not attributed. Offline adapter suite passes 34/34."
+  },
+  "limits": "The confirmation is limited to actual getter acceptance and recorded CPU draw observations plus observed runner failures. No deliberate native highlighted-row reversal, inventory transition, held two-hand alignment, GPU reticle/barrel correspondence or headset acceptance. Background physical input interference is a hypothesis supported by uncommanded view/modal changes, not isolated. WinEvent and System Shutdown do not identify which code caused exit. File.Move(overwrite) adapter uses the verified PowerShell 7/.NET host. No new DLL was built or deployed to a player package.",
+  "artifacts": [
+    {
+      "path": "docs/HEADLESS-OUTCOMES-2026-10-26.md",
+      "sha256": "a0b79564b62beae43da46a65346c1015b43241b3cc172d8ec1fe37b33d8f8bf8",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/commands.jsonl",
+      "sha256": "b11d33b68a35a248d873688d9716dcd7865ec232e8c6ca9a71172a562dc9974d",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/failed-r9402e3763b9b-01-menu-before.json",
+      "sha256": "c704abc6f06c9137e6eea73d7c266c3e9f320679b49b8ba54039fb2ecc0dbe39",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/failed-r9402e3763b9b-01-menu-before_left.png",
+      "sha256": "069bc1b555c965912bfc6730537447158779b37c718b8d243a2c104aaa8b1eb9",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/failed-r9402e3763b9b-01-menu-before_right.png",
+      "sha256": "20205dbf4bd0740f4c15d829a743dddb2735bc6e42d868d4faa0f2eb62187b41",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/failed-r9402e3763b9b-01-menu-before_sbs.png",
+      "sha256": "e638350166fa561767d68d4f7af17cdccc531daefcfff4d7412a2038ab0e5ce5",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/final-state.json",
+      "sha256": "25595a5aee206c385eb20093f3193745b33cee78f874344d9e9431dd3d577f2c",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/Game.log",
+      "sha256": "12bdb71c4a3737a76811e86f568c0f5126a0b5c121a390a1deb5fd2569e71030",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/gameplay.json",
+      "sha256": "c276e3b9a20dd44f85789899ddb41bfaab1cde6b51eed75cc8762d525f1419ea",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/gameplay_left.png",
+      "sha256": "ddbe816bb210ea2fef9323707e21fa3694b155cd26c0337a5396bc982ea9bdaf",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/gameplay_right.png",
+      "sha256": "002619dd3911d10d870f402973981a3cc7d84d43f804c5f261d156e0398ef12b",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/gameplay_sbs.png",
+      "sha256": "40fa5d66ba0b1f0c38ca4a299b097b76ba82ae16ccf192458b34e40aaba13b87",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/launch.log",
+      "sha256": "504a34f883d0ca16846116458a76518bd15f579b2d32a46d08526cb6768e462a",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/observed-outcomes.json",
+      "sha256": "c25401cfc48ce5c682a5e1691d075cbdd373950bebf1ca4b8d47279d8a5de519",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/offline-after-fix.log",
+      "sha256": "dd9164cce3158f8b337a6ccdc744b5f69301ed344dcb44ec8be2d26c60fd6ecc",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/PreyVR.log",
+      "sha256": "c6dd877275581efd9ca45065d6912f71cad49e3f9a85ac34d50aa96041cf9276",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/run.json",
+      "sha256": "6f0f5c32b213cb48b660a7e0ee346e66989c2b667bb8c63609f6487e7cada28e",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/runner-01.json",
+      "sha256": "c1ae8f1e80ba645b8e6f6e87144aa0b90277265fd48640384f779c309055c819",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/runner-02.json",
+      "sha256": "bfc410ba357e9082a8b077741e17d7e5a3536971d8f600ccbbe52491a599f71e",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/runner-03.json",
+      "sha256": "4f3f36569dc40d7a2f3ccd574aee6821cfc4cd6be797a0c24d5e74d145f1fba9",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/runner-04.json",
+      "sha256": "5104ced28c536889f8d97766a1ca3245dd1481accd680e0afe6ffb87eff3ff83",
+      "role": "Partial native outcome run, failures and fix verification"
+    },
+    {
+      "path": "docs/evidence/native-outcomes-live-2026-10-26/windows-exit-events.json",
+      "sha256": "130fdb92aab8a628143b6fa73b20a3a2bd4710c0658f9cdb927fcbc2d3133986",
+      "role": "Partial native outcome run, failures and fix verification"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [
+    {
+      "approach": "Treat fake-focus headless play as isolated from concurrent physical mouse/keyboard input",
+      "reason": "Observed view/modal changes without matching simulator commands and a gameplay image at the menu checkpoint; no isolation was established.",
+      "reopen_when": "Reserve an idle desktop for measured phases or prove a process-local physical-input isolation path."
+    }
+  ],
+  "next_action": "Keep fail-closed capture/ownership assertions. At the next authorized run isolate desktop input and test menu, inventory and grip as separate scenarios; obtain shutdown stack evidence before assigning c0000409 to a subsystem."
+}

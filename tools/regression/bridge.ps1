@@ -34,7 +34,14 @@ function Send-Mod([string]$line){
     $tmp=Join-Path $q.runDir ("regression-$nonce.tmp")
     try{
         [IO.File]::WriteAllText($tmp,$batch,[Text.UTF8Encoding]::new($false))
-        if(Test-Path -LiteralPath $cmd){[IO.File]::Replace($tmp,$cmd,$null)}else{[IO.File]::Move($tmp,$cmd)}
+        # Rename the complete batch atomically. ReplaceFile can reject a live
+        # native-created destination on Windows; Move(overwrite) uses rename.
+        $publish=[Diagnostics.Stopwatch]::StartNew()
+        while($true){
+            if((Test-Path -LiteralPath $cmd) -and (Get-Item -LiteralPath $cmd).Length -gt 0){throw 'Native channel became busy; refusing to overwrite pending commands'}
+            try{[IO.File]::Move($tmp,$cmd,$true);break}
+            catch [IO.IOException]{if($publish.Elapsed.TotalSeconds -ge 2){throw};Start-Sleep -Milliseconds 20}
+        }
     }finally{if(Test-Path -LiteralPath $tmp){Remove-Item -LiteralPath $tmp}}
     $timer=[Diagnostics.Stopwatch]::StartNew()
     while($timer.Elapsed.TotalSeconds -lt $q.timeout){

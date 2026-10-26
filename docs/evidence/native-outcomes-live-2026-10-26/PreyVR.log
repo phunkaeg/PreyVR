@@ -1,0 +1,393 @@
+2026-10-26T06:54:49.994Z preyvr_crash_report result=0 minidump=1
+2026-10-26T06:54:49.996Z preyvr_smoke_start version=0.3.1-static-ik-integration dll="D:\Dev Debug\PreyVR\build\regression-runner-20261026\Release\PreyVR.dll" dllSha256=2882DEEF64E709C8C651A1D97B2365FBA79F364ADAE7ECFD87DA5D1B39DA73FA host="D:\SteamLibrary\steamapps\common\Prey\Binaries\Danielle\x64\Release\Prey.exe" expectedLandmarks=40 hooks=compiled_default_off openxr=preflight_only
+2026-10-26T06:54:50.441Z preyvr_landmark id=renderer.begin rva=0xF7D710 status=match
+2026-10-26T06:54:50.441Z preyvr_landmark id=renderer.end rva=0xF7E210 status=match
+2026-10-26T06:54:50.441Z preyvr_landmark id=renderer.present rva=0xF7E48A status=match
+2026-10-26T06:54:50.441Z preyvr_landmark id=renderer.device_removed rva=0xF7E4DA status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=renderer.dispatch rva=0xFE9D14 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=renderer.device_init rva=0xF50000 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=camera.update_view rva=0x148B820 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=camera.set_custom_view rva=0x1456460 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=camera.custom_view rva=0x15CA580 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=player.get_instance rva=0x157C990 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=aim.update_cached_ray rva=0x1585320 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=aim.get_cached_ray rva=0x157CBB0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=aim.weapon_firing_query rva=0x1694890 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=aim.weapon_reticle_position rva=0x1694A20 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=anim.process_adik rva=0x877B50 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=movement.get_state rva=0x159AF10 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=wrench.attack_primary rva=0x16B1FD0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=wrench.weapon_hit rva=0x16B2BC0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=wrench.component_hit rva=0x13BF730 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=wrench.get_hits rva=0x13BD620 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=interaction.player_dispatch rva=0x15850DC status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=interaction.select_candidates rva=0x159A660 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=interaction.interact rva=0x1593690 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.set_camera rva=0xEE7E80 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.ctor rva=0xEDF390 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.get_for_thread rva=0xFE5620 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.collect_looking_glass rva=0xEE44D0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.enable_looking_glass rva=0xEE4B00 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.job_post_write rva=0xEE63C0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=pass.create_general rva=0x1E5B30 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=world.render_world rva=0x21F520 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=system.render_begin rva=0xE0BD80 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=system.get_view_camera rva=0xDF2BB0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=system.set_view_camera rva=0xDF4560 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=renderer.render_scene rva=0xF41CA0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.switch_usage_mode rva=0xEE82F0 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=renderer.set_camera rva=0xF7FE70 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=camera.update_frustum rva=0x121D70 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=view.clear rva=0xEE4030 status=match
+2026-10-26T06:54:50.442Z preyvr_landmark id=renderer.draw2d_images rva=0xF34C70 status=match
+2026-10-26T06:54:50.442Z preyvr_frame_observer_plan status=ready targetRva=0xF7E210 target=0x7FFC5F4FE210 enabled=0
+2026-10-26T06:54:50.442Z preyvr_snapshot module_base=0x7FFC5E580000 gEnv=0x7FFC607CD980
+2026-10-26T06:54:50.442Z preyvr_snapshot ptr=gEnv.pSystem value=0x1A8B99BDE90 read=yes plausible=yes
+2026-10-26T06:54:50.442Z preyvr_snapshot ptr=gEnv.pRenderer value=0x7FFC610A4E80 read=yes plausible=yes
+2026-10-26T06:54:50.442Z preyvr_snapshot ptr=gEnv.p3DEngine value=0x0 read=yes plausible=no
+2026-10-26T06:54:50.442Z preyvr_snapshot ptr=renderer.singleton value=0x7FFC610A4E80 read=yes plausible=yes
+2026-10-26T06:54:50.442Z preyvr_snapshot identity system_vtable=yes engine_vtable=no render_world_slot=no renderer_agrees=yes
+2026-10-26T06:54:50.442Z preyvr_snapshot view_camera pos=0.0000,0.0000,0.0000 fov=0.959931 res=640x480 ratio=1.333333 near=0.1000 far=8000.00
+2026-10-26T06:54:50.442Z preyvr_snapshot view_camera_asym l=0.000000 r=0.000000 b=0.000000 t=0.000000 plausible=yes
+2026-10-26T06:54:50.442Z preyvr_snapshot result=partial
+2026-10-26T06:54:51.303Z preyvr_openxr_preflight status=ready runtimeSource=environment runtimeManifest="C:\Users\meise\AppData\Local\xr-sim\runtime\xrsim-x64.json" loader="D:\Dev Debug\PreyVR\build\regression-runner-20261026\Release\openxr_loader.dll" action=none
+2026-10-26T06:54:51.304Z preyvr_channel result=0 detail=armed
+2026-10-26T06:54:51.304Z preyvr_lifecycle module=pinned unload=process_exit_only
+2026-10-26T06:54:51.304Z preyvr_smoke_result status=verified landmarks=40 hooks=compiled_default_off observer=ready module=pinned openxr=preflight_only openxrStatus=ready next=supported_host_smoke
+2026-10-26T06:54:51.304Z preyvr_channel result=0 detail=started commands="D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\log\commands.txt" results="D:\Dev Debug\PreyVR\build\live-native-outcomes-20261026\run-20261026-175428\log\results.txt"
+2026-10-26T06:55:33.337Z preyvr_minhook result=0 detail=initialised
+2026-10-26T06:55:33.590Z preyvr_frame_observer_result status=enabled mutation=none telemetry=bounded
+2026-10-26T06:55:33.839Z preyvr_camera_edit result=ready targetRva=0xE0BA30 target=0x7FFC5F38BA30
+2026-10-26T06:55:33.839Z preyvr_camera_edit result=0 detail=native_projection enabled=1
+2026-10-26T06:55:34.052Z preyvr_head_tracking result=0 detail=view_hook_installed target=ArkPlayerCamera::UpdateView
+2026-10-26T06:55:34.053Z preyvr_head_tracking result=0 detail=view_observing value=1
+2026-10-26T06:55:34.653Z preyvr_vr fake_focus=on
+2026-10-26T06:55:34.654Z preyvr_xr_session result=0 detail=ui_scale percent=100
+2026-10-26T06:55:34.654Z preyvr_xr_session result=0 detail=ui_margin percent=72
+2026-10-26T06:55:34.654Z preyvr_xr_session result=0 detail=ui_guide enabled=0
+2026-10-26T06:55:34.654Z preyvr_reticle result=0 detail=convergence mm=10000
+2026-10-26T06:55:34.654Z preyvr_debug_overlay result=0 mask=0
+2026-10-26T06:55:36.012Z preyvr_shot result=0 query=1 helper=1 firing=1 projectileSpawn=1 pellets=1 beam=1
+2026-10-26T06:55:36.012Z preyvr_shot result=0 detail=enabled value=0
+2026-10-26T06:55:36.227Z preyvr_body result=0 detail=hook_installed target=ArkPlayerCamera::PrePhysicsUpdate
+2026-10-26T06:55:36.227Z preyvr_body result=0 detail=yaw value=1
+2026-10-26T06:55:36.227Z preyvr_body result=0 detail=room value=1
+2026-10-26T06:55:36.227Z preyvr_use result=0 detail=hand value=right
+2026-10-26T06:55:36.227Z preyvr_carry result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_grenade result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_use result=0 detail=hand value=right
+2026-10-26T06:55:36.227Z preyvr_carry result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_grenade result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_use result=0 detail=hand value=right
+2026-10-26T06:55:36.227Z preyvr_carry result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_grenade result=0 detail=hand value=0
+2026-10-26T06:55:36.227Z preyvr_body result=0 detail=crouch value=1
+2026-10-26T06:55:36.227Z preyvr_body result=0 detail=fade value=1
+2026-10-26T06:55:36.227Z preyvr_anim_ik result=0 detail=body_pose value=1
+2026-10-26T06:55:36.227Z preyvr_vr state=waiting_for_renderer controls=F11_enable,F12_recenter
+2026-10-26T06:55:43.333Z preyvr_input_path result=0 detail=resolved gEnv=0x7ffc607cd980 pInput=0x1a92bd566d0 vtable=0x7ffc602dc4f0 alignment_pair_slot=10 confirmed=1 post_input_event_slot=12 post_input_event_rva=0x9d6d30
+2026-10-26T06:55:43.333Z preyvr_input_path result=0 detail=vtable_slots 0=0x9d1860 1=0x9d5d20 2=0x9d7160 3=0x9d5c40 4=0x9826f0 5=0x9d5e60 6=0x9d71b0 7=0x9843b0 8=0x16fe0d0 9=0x9d5e00 10=0x9d6310 11=0x9d6a60 12=0x9d6d30 13=0x9d6fd0 14=0x1706520 15=0x9d6350 16=0x9d6480 17=0x9d1940 18=0x9d6ce0 19=0x9d1b70
+2026-10-26T06:55:43.333Z preyvr_input_path result=0 detail=resolved gEnv=0x7ffc607cd980 pInput=0x1a92bd566d0 vtable=0x7ffc602dc4f0 alignment_pair_slot=10 confirmed=1 post_input_event_slot=12 post_input_event_rva=0x9d6d30
+2026-10-26T06:55:43.333Z preyvr_input_path result=0 detail=vtable_slots 0=0x9d1860 1=0x9d5d20 2=0x9d7160 3=0x9d5c40 4=0x9826f0 5=0x9d5e60 6=0x9d71b0 7=0x9843b0 8=0x16fe0d0 9=0x9d5e00 10=0x9d6310 11=0x9d6a60 12=0x9d6d30 13=0x9d6fd0 14=0x1706520 15=0x9d6350 16=0x9d6480 17=0x9d1940 18=0x9d6ce0 19=0x9d1b70
+2026-10-26T06:55:43.333Z preyvr_input_post result=0 detail=resolved slot=10
+2026-10-26T06:55:43.333Z preyvr_input_post result=0 detail=enabled value=1
+2026-10-26T06:55:43.333Z preyvr_xr_session result=0 detail=prefer_srgb enabled=1
+2026-10-26T06:55:43.337Z preyvr_input_post result=0 detail=drain_thread id=15516
+2026-10-26T06:55:43.374Z preyvr_xr_session xr_depth extension_supported=0
+2026-10-26T06:55:43.374Z preyvr_xr_session ui_cylinder supported=0 flat_fallback=1
+2026-10-26T06:55:43.400Z preyvr_xr_session instance created api_version=1.1.60
+2026-10-26T06:55:43.444Z preyvr_xr_session runtime name="xr-sim"
+2026-10-26T06:55:43.501Z preyvr_xr_session adapter prey_luid=0x0:153e4 required_luid=0x0:153e4 prey_index=0 required_index=0
+2026-10-26T06:55:43.501Z preyvr_xr_session adapter result=agree
+2026-10-26T06:55:43.503Z preyvr_xr_session d3d11_multithread protected=1 was=0
+2026-10-26T06:55:43.669Z preyvr_xr_session tracking_space selected=STAGE
+2026-10-26T06:55:43.670Z preyvr_xr_input result=0 detail=input_created profile=oculus/touch_controller
+2026-10-26T06:55:43.670Z preyvr_xr_session result=0 detail=view_configuration views=2 fovMutable=0 recommended=2064x2208 max=16384x16384 recommendedSamples=1 maxSamples=1 viewsDiffer=0 submitting=1280x1440 note=submitted_size_is_preys_backbuffer_not_the_recommendation
+2026-10-26T06:55:43.670Z preyvr_xr_session swapchain created 1280x1440 format=29 arraySize=2 images=3 colour_conversion=yes
+2026-10-26T06:55:43.670Z preyvr_xr_session result=0 detail=started
+2026-10-26T06:55:43.670Z preyvr_xr_input result=0 detail=menu_nav_gate value=1
+2026-10-26T06:55:43.670Z preyvr_xr_input result=0 detail=menu_navigation value=1
+2026-10-26T06:55:43.670Z preyvr_vr state=starting renderer=settled
+2026-10-26T06:55:43.677Z preyvr_console result=0 detail=queued_to_engine command="r_MotionBlur 0"
+2026-10-26T06:55:43.677Z preyvr_xr_session session state=IDLE
+2026-10-26T06:55:43.683Z preyvr_console result=0 detail=verified_readback command="r_MotionBlur 0"
+2026-10-26T06:55:43.697Z preyvr_console result=0 detail=queued_to_engine command="r_AntialiasingMode 1"
+2026-10-26T06:55:43.712Z preyvr_console result=0 detail=verified_readback command="r_AntialiasingMode 1"
+2026-10-26T06:55:43.739Z preyvr_console result=0 detail=queued_to_engine command="r_VSync 0"
+2026-10-26T06:55:43.772Z preyvr_console result=0 detail=verified_readback command="r_VSync 0"
+2026-10-26T06:55:43.772Z preyvr_xr_session session state=READY
+2026-10-26T06:55:43.772Z preyvr_xr_session session begun
+2026-10-26T06:55:43.772Z preyvr_xr_session session state=SYNCHRONIZED
+2026-10-26T06:55:43.773Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T06:55:43.773Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T06:55:43.774Z preyvr_vr state=waiting_for_headset put_on_headset=1
+2026-10-26T06:55:43.776Z preyvr_xr_session ui_pointer texture_ready=1
+2026-10-26T06:55:43.776Z preyvr_xr_session result=0 detail=first_frame_submitted
+2026-10-26T06:55:43.777Z preyvr_xr_session session state=VISIBLE
+2026-10-26T06:55:43.796Z preyvr_xr_session session state=FOCUSED
+2026-10-26T06:55:43.816Z preyvr_head_tracking result=0 detail=recentered yawRadians=-0 origin=0,1.6,0 heightCalibrated=0
+2026-10-26T06:55:43.816Z preyvr_head_tracking result=0 detail=view_applying value=1
+2026-10-26T06:55:43.816Z preyvr_view_hook result=0 detail=position_applying value=1
+2026-10-26T06:55:43.816Z preyvr_camera_edit result=0 detail=stereo_armed ipd=0.063 halfFovDegrees=50 projectionPolicy=prey_native
+2026-10-26T06:55:43.816Z preyvr_xr_session result=0 detail=stereo_submission enabled=1
+2026-10-26T06:55:43.817Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T06:55:44.073Z preyvr_near_stereo result=0 detail=hook_installed target=PackViewInfo rva=0xFB57A0
+2026-10-26T06:55:44.074Z preyvr_near_stereo result=0 detail=enabled value=1
+2026-10-26T06:55:44.325Z preyvr_near_fov result=0 detail=hook_installed seam=RT_BeginFrame_return
+2026-10-26T06:55:44.325Z preyvr_near_fov result=0 detail=setting_accepted
+2026-10-26T06:55:44.325Z preyvr_dual result=0 detail=mode mode=0 budget=600
+2026-10-26T06:55:44.325Z preyvr_dual_overlay result=0 detail=enabled value=0
+2026-10-26T06:55:44.325Z preyvr_xr_session result=0 detail=mono_view enabled=0
+2026-10-26T06:55:44.325Z preyvr_vr dual_stereo=off reason=3D_VIEW_or_PREYVR_DUAL_STEREO
+2026-10-26T06:55:44.325Z preyvr_vr stereo_mode=alternate chosen=alternate
+2026-10-26T06:55:44.583Z preyvr_pointer inventory_capture_hook=installed
+2026-10-26T06:55:44.583Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:55:44.583Z preyvr_camera_edit result=0 detail=first_application mode=stereo ipd=0.063 eye=0 originalPos=0,0,0 applied=1
+2026-10-26T06:55:45.067Z preyvr_near_fx result=0 sprites=1 geometry=1
+2026-10-26T06:55:45.529Z preyvr_move result=0 detail=hooks_installed x=0x158FD20 y=0x158FD80
+2026-10-26T06:55:45.529Z preyvr_input_post result=0 detail=enabled value=1
+2026-10-26T06:55:45.529Z preyvr_move result=0 detail=mode value=2
+2026-10-26T06:55:45.529Z preyvr_input_post result=0 detail=enabled value=1
+2026-10-26T06:55:45.529Z preyvr_move result=0 detail=turn value=1
+2026-10-26T06:55:45.529Z preyvr_input_post result=0 detail=enabled value=1
+2026-10-26T06:55:45.529Z preyvr_move result=0 detail=fire value=1
+2026-10-26T06:55:45.757Z preyvr_aim_takeover result=0 detail=hook_installed target=ArkPlayer::UpdateCachedReticleViewPosAndDir
+2026-10-26T06:55:45.757Z preyvr_aim_takeover result=0 detail=enabled value=1
+2026-10-26T06:55:45.757Z preyvr_reticle result=0 detail=enabled value=1
+2026-10-26T06:55:45.757Z preyvr_reticle result=0 detail=dispatch value=1
+2026-10-26T06:55:46.006Z preyvr_weapon_attach result=0 detail=hook_installed target=CArkWeapon::AttachToHand
+2026-10-26T06:55:46.006Z preyvr_weapon_attach result=0 detail=observing value=1 note=re-equip a weapon to capture
+2026-10-26T06:55:46.232Z preyvr_anim_ik result=0 detail=hook_installed target=ProcessAnimationDrivenIK rva=0x877B50
+2026-10-26T06:55:46.232Z preyvr_anim_ik result=0 detail=mode value=2
+2026-10-26T06:55:46.232Z preyvr_anim_ik result=0 detail=controller_drive value=1
+2026-10-26T06:55:46.232Z preyvr_anim_ik result=0 detail=hands mask=3
+2026-10-26T06:55:46.232Z preyvr_anim_ik result=0 detail=reach_percent value=65
+2026-10-26T06:55:46.930Z preyvr_use result=0 selector=1 observers=1
+2026-10-26T06:55:46.930Z preyvr_use result=0 detail=hand value=left
+2026-10-26T06:55:46.930Z preyvr_carry result=0 detail=hand value=0
+2026-10-26T06:55:46.930Z preyvr_grenade result=0 detail=hand value=0
+2026-10-26T06:55:46.930Z preyvr_anim_ik result=0 detail=free_arms value=1
+2026-10-26T06:55:47.167Z preyvr_vr state=active panel=automatic recenter=F12_or_grips_and_left_Y
+2026-10-26T06:55:47.167Z preyvr_near_fov result=0 detail=setting_accepted
+2026-10-26T06:55:47.167Z preyvr_vr near_fov=follow deci_degrees=550
+2026-10-26T06:55:48.077Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:55:51.409Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:55:54.743Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:55:58.077Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:01.412Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:04.746Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:08.078Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:11.566Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:14.899Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:17.157Z preyvr_vr status fps=0 move={posted=0 dropped=0 held=0 menuSamples=3095} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=3094 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=2686 DanielleTutorialCard=0} }
+2026-10-26T06:56:18.232Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:21.566Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:24.900Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:28.233Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:31.565Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:34.898Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:38.232Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:41.565Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:44.898Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:47.166Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=5795} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=5794 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=5386 DanielleTutorialCard=0} }
+2026-10-26T06:56:48.234Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:51.566Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:54.899Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:56:58.232Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:01.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:05.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:08.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:11.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:15.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:17.171Z preyvr_vr status fps=89 move={posted=0 dropped=0 held=0 menuSamples=8483} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=8482 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=8074 DanielleTutorialCard=0} }
+2026-10-26T06:57:18.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:21.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:25.042Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:28.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:31.709Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:35.040Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:38.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:41.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:45.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:47.175Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=11184} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=11183 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=10774 DanielleTutorialCard=0} }
+2026-10-26T06:57:48.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:51.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:55.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:57:58.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:01.709Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:05.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:08.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:11.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:15.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:17.192Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=13885} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=13884 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=13476 DanielleTutorialCard=0} }
+2026-10-26T06:58:18.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:21.709Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:25.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:28.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:31.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:35.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:38.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:41.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:45.042Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:47.192Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=16585} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=16584 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=16176 DanielleTutorialCard=0} }
+2026-10-26T06:58:48.376Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:51.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:55.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:58:58.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:01.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:05.042Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:08.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:11.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:15.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:17.208Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=19286} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=19285 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=18877 DanielleTutorialCard=0} }
+2026-10-26T06:59:18.376Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:21.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:25.042Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:28.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:31.709Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:35.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:38.373Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:41.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:45.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:47.213Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=21987} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=21986 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=21578 DanielleTutorialCard=0} }
+2026-10-26T06:59:48.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:51.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:55.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T06:59:58.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:01.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:05.040Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:08.375Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:11.708Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:15.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:17.220Z preyvr_vr status fps=90 move={posted=0 dropped=0 held=0 menuSamples=24688} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=24687 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=24279 DanielleTutorialCard=0} }
+2026-10-26T07:00:18.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:21.707Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:25.041Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:28.374Z preyvr_render_contract head_missing valid=0 thread=15516
+2026-10-26T07:00:47.228Z preyvr_vr status fps=35 move={posted=0 dropped=0 held=0 menuSamples=25766} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=25765 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=25356 DanielleTutorialCard=0} }
+2026-10-26T07:01:17.229Z preyvr_vr status fps=0 move={posted=0 dropped=0 held=0 menuSamples=25766} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=25765 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=25356 DanielleTutorialCard=0} }
+2026-10-26T07:01:47.224Z preyvr_vr status fps=0 move={posted=0 dropped=0 held=0 menuSamples=25766} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=25765 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=25356 DanielleTutorialCard=0} }
+2026-10-26T07:02:17.222Z preyvr_vr status fps=0 move={posted=0 dropped=0 held=0 menuSamples=25766} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=25765 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=0 faceRefused=0} DanielleHUD={identified=0 captured=0} DaniellePDA={identified=0 captured=0} text={captured=0 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=25356 DanielleTutorialCard=0} }
+2026-10-26T07:02:26.653Z preyvr_use menu open epoch=2
+2026-10-26T07:02:27.200Z preyvr_render_frame result=0 detail=hook_installed target=RenderCHR rva=0x81D0D0
+2026-10-26T07:02:27.221Z preyvr_near_fov result=0 detail=setting_accepted
+2026-10-26T07:02:27.221Z preyvr_vr near_fov=follow deci_degrees=1257
+2026-10-26T07:02:42.843Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:02:42.843Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93592519715356 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:02:43.019Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93592533604244 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:02:43.019Z preyvr_xr_session result=0 detail=native_fov_placement eye=0 rect=865x1055 src=131,192 dst=0,0 copy=865x1055 complete=1 fovMutable=0
+2026-10-26T07:02:43.020Z preyvr_xr_session result=0 detail=text_swapchain format=29 captureFormat=28 size=1280x1440
+2026-10-26T07:02:43.178Z preyvr_use menu closed epoch=5
+2026-10-26T07:02:43.208Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93592722800988 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:02:43.208Z preyvr_xr_session result=0 detail=hud_swapchain format=29 captureFormat=28 size=1280x1440
+2026-10-26T07:02:43.218Z preyvr_anim_ik result=0 detail=rig_identified skeleton=0x1a92a73b160 joints=101 adik=2 rTarget=38 rWeight=4 rHand=45 rLimb=40/41/45 lTarget=39 lWeight=5 lHand=72 lLimb=67/68/72
+2026-10-26T07:02:43.218Z preyvr_anim_ik result=0 detail=hand_rig right=1 left=1 knuckleR=0.0881 knuckleL=0.0881 lenL=0.993,0.009,-0.121 palmL=0.017,-0.998,0.066
+2026-10-26T07:02:43.218Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:02:43.219Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=-0.00,-0.97,-0.26 palmInGripL=1.00,0.00,0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.1 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:02:43.224Z preyvr_anim_ik result=0 detail=calibration_requested
+2026-10-26T07:02:43.228Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93592912342188 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:02:44.734Z preyvr_use menu open epoch=5
+2026-10-26T07:02:44.808Z preyvr_use menu closed epoch=5
+2026-10-26T07:02:46.379Z preyvr_shot n=1 route=gloo steered=0 spawnKind=native projectile=seen spawn=330.231,746.181,479.996 dir=-0.099,0.760,-0.643 target=330.035,746.556,479.500 hit=0 dist=0.65 angleDeg=17.138 spawnOffAimMm=139.9 queryOrigin=330.183,745.414,480.466 spawnFromQueryMm=900.3 projDir=-0.302,0.576,-0.760 upDeg=-10.972 sideDeg=-13.001
+2026-10-26T07:02:47.233Z preyvr_vr status fps=45 move={posted=4 dropped=0 held=0 menuSamples=27119} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=27118 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=260 faceRefused=0} DanielleHUD={identified=262 captured=260} DaniellePDA={identified=0 captured=0} text={captured=260 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=26710 DanielleTutorialCard=0} }
+2026-10-26T07:02:55.768Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:02:55.769Z preyvr_use menu open epoch=5
+2026-10-26T07:02:55.779Z preyvr_use menu closed epoch=5
+2026-10-26T07:02:58.305Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93607980345816 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:03:03.836Z preyvr_xr_session result=refused detail=render_contract eye=0 valid=0 time=0 lag=1 dropped=0
+2026-10-26T07:03:03.842Z preyvr_use menu open epoch=5
+2026-10-26T07:03:03.864Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:03.865Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:10.113Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:10.114Z preyvr_use menu open epoch=5
+2026-10-26T07:03:10.123Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:12.816Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93622492128972 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:03:13.221Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=-0.00,-0.97,-0.26 palmInGripL=1.00,0.00,0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.1 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:03:14.073Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:15.689Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:15.690Z preyvr_use menu open epoch=5
+2026-10-26T07:03:15.700Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:16.819Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:16.821Z preyvr_use menu open epoch=5
+2026-10-26T07:03:16.831Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:17.224Z preyvr_vr status fps=66 move={posted=14 dropped=0 held=0 menuSamples=29112} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=29111 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=2243 faceRefused=0} DanielleHUD={identified=2254 captured=2243} DaniellePDA={identified=0 captured=0} text={captured=2243 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=28702 DanielleTutorialCard=0} }
+2026-10-26T07:03:26.293Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:26.295Z preyvr_use menu open epoch=5
+2026-10-26T07:03:26.303Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:27.800Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93637476852704 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:03:32.251Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:32.252Z preyvr_use menu open epoch=5
+2026-10-26T07:03:32.261Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:34.892Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:42.807Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:42.809Z preyvr_use menu open epoch=5
+2026-10-26T07:03:42.821Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:43.075Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93652751202672 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:03:43.436Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:43.436Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=0.00,-0.97,-0.26 palmInGripL=1.00,0.00,0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.2 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:03:43.439Z preyvr_use menu open epoch=5
+2026-10-26T07:03:43.450Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:44.087Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:03:44.091Z preyvr_use menu open epoch=5
+2026-10-26T07:03:44.101Z preyvr_use menu closed epoch=5
+2026-10-26T07:03:47.221Z preyvr_vr status fps=66 move={posted=26 dropped=0 held=0 menuSamples=31113} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=31112 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=4232 faceRefused=0} DanielleHUD={identified=4255 captured=4232} DaniellePDA={identified=0 captured=0} text={captured=4232 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=30703 DanielleTutorialCard=0} }
+2026-10-26T07:03:55.427Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:03:55.427Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:03:55.434Z preyvr_use menu open epoch=6
+2026-10-26T07:04:17.221Z preyvr_vr status fps=69 move={posted=26 dropped=0 held=0 menuSamples=33185} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=33184 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=4796 faceRefused=0} DanielleHUD={identified=4819 captured=4796} DaniellePDA={identified=0 captured=0} text={captured=4796 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=32776 DanielleTutorialCard=0} }
+2026-10-26T07:04:27.630Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=0.00,-0.97,-0.26 palmInGripL=1.00,0.00,0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.2 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:04:27.642Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:04:27.646Z preyvr_use menu closed epoch=7
+2026-10-26T07:04:30.155Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93699832462308 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:04:33.527Z preyvr_use menu open epoch=8
+2026-10-26T07:04:33.531Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:04:33.531Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:04:47.238Z preyvr_vr status fps=68 move={posted=28 dropped=0 held=0 menuSamples=35236} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=35235 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=5219 faceRefused=0} DanielleHUD={identified=5242 captured=5219} DaniellePDA={identified=0 captured=0} text={captured=5219 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=34827 DanielleTutorialCard=0} }
+2026-10-26T07:05:04.640Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=-0.00,-0.97,-0.26 palmInGripL=1.00,0.00,-0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.1 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:05:04.649Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:05:04.659Z preyvr_use menu closed epoch=9
+2026-10-26T07:05:15.217Z preyvr_xr_session render_contract accepted eye=0 sourceTime=93744839282728 pose=-0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:05:15.952Z preyvr_anim_ik result=0 detail=body_rig valid=1 joints=101 grouped=93
+2026-10-26T07:05:15.953Z preyvr_use menu open epoch=9
+2026-10-26T07:05:15.965Z preyvr_use menu closed epoch=9
+2026-10-26T07:05:17.236Z preyvr_vr status fps=70 move={posted=32 dropped=0 held=0 menuSamples=37350} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=37349 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=6089 faceRefused=0} DanielleHUD={identified=6115 captured=6089} DaniellePDA={identified=0 captured=0} text={captured=6089 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=36941 DanielleTutorialCard=0} }
+2026-10-26T07:05:19.347Z preyvr_body result=0 detail=yaw value=0
+2026-10-26T07:05:19.968Z preyvr_body result=0 detail=room value=0
+2026-10-26T07:05:23.185Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:05:23.185Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:05:23.187Z preyvr_use menu open epoch=10
+2026-10-26T07:05:25.366Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:05:25.368Z preyvr_use menu closed epoch=11
+2026-10-26T07:05:26.593Z preyvr_use menu open epoch=12
+2026-10-26T07:05:26.595Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:05:26.595Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:05:33.950Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:05:33.952Z preyvr_use menu closed epoch=13
+2026-10-26T07:05:34.588Z preyvr_shot n=2 route=gloo steered=0 spawnKind=native projectile=seen spawn=329.434,746.211,479.996 dir=-0.479,0.598,-0.643 target=329.072,746.431,479.500 hit=0 dist=0.65 angleDeg=17.046 spawnOffAimMm=139.9 queryOrigin=329.792,745.532,480.466 spawnFromQueryMm=900.0 projDir=-0.555,0.337,-0.761 upDeg=-10.987 sideDeg=-12.869
+2026-10-26T07:05:34.643Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.7,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=0.00,-0.97,-0.26 palmInGripL=1.00,0.00,-0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.2 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:05:35.033Z preyvr_shot n=3 route=gloo steered=0 spawnKind=native projectile=seen spawn=329.436,746.211,479.996 dir=-0.478,0.599,-0.643 target=329.256,746.204,479.745 hit=1 dist=0.31 angleDeg=38.213 spawnOffAimMm=139.9 queryOrigin=329.792,745.532,480.466 spawnFromQueryMm=899.9 projDir=-0.582,-0.025,-0.813 upDeg=-23.701 sideDeg=-28.047
+2026-10-26T07:05:35.298Z preyvr_body result=0 detail=room value=1
+2026-10-26T07:05:35.917Z preyvr_body result=0 detail=yaw value=1
+2026-10-26T07:05:39.062Z preyvr_shot n=4 route=gloo steered=0 spawnKind=native projectile=seen spawn=329.540,746.257,479.996 dir=-0.396,0.656,-0.643 target=329.350,746.290,479.728 hit=1 dist=0.33 angleDeg=35.416 spawnOffAimMm=139.9 queryOrigin=329.806,745.537,480.466 spawnFromQueryMm=899.9 projDir=-0.574,0.099,-0.813 upDeg=-22.136 sideDeg=-26.121
+2026-10-26T07:05:39.073Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93768750224932 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:05:43.633Z preyvr_shot n=5 route=gloo steered=0 spawnKind=native projectile=seen spawn=330.468,746.032,479.996 dir=0.451,0.619,-0.643 target=330.583,746.440,479.500 hit=0 dist=0.65 angleDeg=17.141 spawnOffAimMm=139.9 queryOrigin=329.905,745.509,480.466 spawnFromQueryMm=900.3 projDir=0.177,0.625,-0.760 upDeg=-10.973 sideDeg=-13.004
+2026-10-26T07:05:47.254Z preyvr_vr status fps=71 move={posted=36 dropped=0 held=0 menuSamples=39515} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=39510 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=7561 faceRefused=0} DanielleHUD={identified=7587 captured=7561} DaniellePDA={identified=0 captured=0} text={captured=7561 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=39102 DanielleTutorialCard=0} }
+2026-10-26T07:05:52.963Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93782639112932 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:06:04.644Z preyvr_anim_ik pose_report poseMode=1 curl=100.0 along=550.0 outOfPalmMm=35.0 thumbMm=0.0 leanDeg=15.0 reachMode=1 knee=85.0 weaponRoll=1 stretch=120.0 rollDeg=0.1 rigR=1 rigL=1 marks=fresh support=0.0 palmErrCmR=0.0 lenErrDegR=40.1 palmNormErrDegR=6.4 wristToGripCmR=6.0 lenInGripR=-0.11,-0.57,-0.81 palmInGripR=-0.99,0.07,0.09 gripInAimR=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmR=-0.6,-0.4,-1.4 propXInGripR=1.00,-0.05,-0.06 propYInGripR=-0.08,-0.64,-0.76 propZInGripR=0.00,0.77,-0.64 palmErrCmL=0.0 lenErrDegL=0.0 palmNormErrDegL=0.0 wristToGripCmL=6.0 lenInGripL=-0.00,-0.97,-0.26 palmInGripL=1.00,0.00,0.00 gripInAimL=q0.342,0.000,0.000,0.940|deg40.0|cm0.0,0.0,0.0 propInGripCmL=1.7,-3.2,-1.2 propXInGripL=1.00,-0.01,0.07 propYInGripL=0.02,-0.93,-0.37 propZInGripL=0.07,0.37,-0.93
+2026-10-26T07:06:06.851Z preyvr_xr_session render_contract accepted eye=1 sourceTime=93796528000932 pose=0.0315,1.65,0 q=0,0,0,1
+2026-10-26T07:06:07.065Z preyvr_use menu open epoch=14
+2026-10-26T07:06:07.074Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:06:07.074Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:06:09.201Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:06:09.205Z preyvr_use menu closed epoch=15
+2026-10-26T07:06:17.251Z preyvr_vr status fps=71 move={posted=38 dropped=0 held=0 menuSamples=41677} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=41670 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=9567 faceRefused=0} DanielleHUD={identified=9593 captured=9567} DaniellePDA={identified=0 captured=0} text={captured=9567 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=41262 DanielleTutorialCard=0} }
+2026-10-26T07:06:18.312Z preyvr_shot n=6 route=gloo steered=0 spawnKind=native projectile=seen spawn=330.396,744.726,479.996 dir=0.635,-0.429,-0.643 target=330.807,744.624,479.500 hit=0 dist=0.65 angleDeg=17.036 spawnOffAimMm=139.9 queryOrigin=329.853,745.268,480.466 spawnFromQueryMm=899.8 projDir=0.630,-0.157,-0.761 upDeg=-10.987 sideDeg=-12.857
+2026-10-26T07:06:20.794Z preyvr_use menu open epoch=16
+2026-10-26T07:06:20.796Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:06:20.796Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:06:23.616Z preyvr_xr_session result=0 detail=ui_panel active=0
+2026-10-26T07:06:23.619Z preyvr_use menu closed epoch=17
+2026-10-26T07:06:25.357Z preyvr_use menu open epoch=18
+2026-10-26T07:06:25.359Z preyvr_xr_session result=0 detail=ui_panel active=1
+2026-10-26T07:06:25.359Z preyvr_xr_session ui_surface angle_degrees=0.000000 width_m=2.309401 height_m=1.299038
+2026-10-26T07:06:47.264Z preyvr_vr status fps=68 move={posted=40 dropped=0 held=0 menuSamples=43720} dual={ installed=0 observe=0 mode=0 budget=600 ipdMm=64 step=idle frames=43713 calls=0 recursive=0 nested=0 maxDepth=0 callsPerFrameSinceObserve=0 doubled=0 refused=0 lastRefusal=none deferredMain=0 deferredShadow=0 deferredClear=0 lastFlags=0x0 captures=0 singleUs=0 firstUs=0 secondUs=0 dualContract=0 stereoIpd=0.063 headsetBuildMisses=0 pairHolds=0 pairHoldRefused=0 pairsSubmitted=0 pairsRefused=0 overlay={enabled=0 hook=0 window=0 imageDraws=0 imagesRedrawn=0 imagesRefused=0 lastImageRefusal=none movies=none} } hud={hudLayer=1 inventoryCapture=0 inventoryConsumer=0 inventoryLayerFrames=0 refused=0 nativeWrist={captured=0 refused=0 fault=0 layout=0/0 faceFrames=9945 faceRefused=0} DanielleHUD={identified=9970 captured=9945} DaniellePDA={identified=0 captured=0} text={captured=9945 refused=0 fault=0 DanielleTranscribeNote=0 DanielleSubtitles=43305 DanielleTutorialCard=0} }
