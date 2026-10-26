@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261026-playtest-comparison",
+  "recorded_at": "2026-10-26T02:42:47.442276+00:00",
+  "target": {
+    "name": "PreyVR regression tooling and current fleet worktree comparison",
+    "identity_kind": "git_commit",
+    "identity": "c930c99f2540e33399a349ccb1e7a4efe11011dd"
+  },
+  "question": "Can the inspected sibling playtest implementations improve Prey's evidence acceptance and bounded execution without adding native game seams or launching a game?",
+  "claim": "Current local source inspection identifies complementary prepared-bundle, semantic observer, downstream-pose and sampled-review practices. The former Prey PNG validator accepts a header-only image; the new decoder rejects it and independently reconstructs saved WIC pixels. The refined runner requires complete comparison coverage, exact simulator acknowledgements, bounded execution and separate cleanup, optional timestamped checkpoint sequences and immutable hash-bound visual review. Offline controls exercise these mechanisms; no native gameplay or HMD acceptance was measured.",
+  "evidence_grade": "LIVE",
+  "environment": "harness",
+  "method": "Verified Python 3.12 runs tests/RegressionRunnerTests.py (31 methods), including actual extracted PowerShell branches against temporary fake channels. CTest Release on build/regression-runner-20261026 passes 87/87 offline targets. check_sources.py records six checkout identities/file hashes, executes only the old pure validator from a4363a4 against a CRC-valid image shell, checks the new rejection and compares three retained Prey WIC decoded byte hashes with Pillow. Saved SSR packaged-mock receipts and all 52 referenced PNG hashes were re-read (13 checkpoints) without replay. Sibling files remain untouched. Raw logs, snapshots and reproduction commands are retained under docs/evidence/regression-refinements-2026-10-26/.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "identity": {
+      "status": "PASS",
+      "reason": "Full implementation commit plus source/worktree snapshots identify the actual inspected sources, including uncommitted sibling changes. Existing native DLL code was unchanged."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Nonempty CTest/Python outputs, exact temporary file/nonce protocols, saved image hashes and independent Pillow decoding verify the bounded offline instruments."
+    },
+    "control": {
+      "status": "PASS",
+      "reason": "Header-only image passes the old pure function and fails the new decoder. Missing/black/inflated pixels, crossed ownership, foreign command acknowledgements, incomplete/changed artifacts and stale or incomplete PASS reviews refuse. Execution expiry still permits cleanup; cleanup expiry is recorded as failure."
+    },
+    "scene": {
+      "status": "NA",
+      "reason": "Offline harness/source and retained-file review; no game/XR scene was opened. Retained mock execution and historical Prey images remain separately identified."
+    },
+    "restore": {
+      "status": "PASS",
+      "reason": "Temporary harness inputs/settings are restored with readback or explicitly fail cleanup in controls. No native processes, saved game settings or shared runtime were changed. Persistent source edits are committed separately."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "PASS",
+    "reason": "87/87 existing offline CTest targets pass; final 31-method runner suite passes after additional test-only controls. This is an offline baseline, not native navigation, capture or headset acceptance."
+  },
+  "limits": "New runner execution in Prey remains unmeasured; the wall/save fixture is still a template. Sequences sample settled checkpoints with IPC gaps, not continuous transitions or timing/performance proof. Menu dispatch does not prove selected contents, CPU solver state does not prove final GPU skinning, and no headset was used. Full prepared runtime/helper/profile pinning and richer gameplay outcome observers remain future work. Other projects' in-flight source can change; snapshots scope this comparison. SSR evidence is a source-owned pre-source mock, not retail System Shock. No sibling sources or remote Git refs were changed by this review.",
+  "artifacts": [
+    {
+      "path": "docs/PLAYTEST-FLEET-COMPARISON-2026-10-26.md",
+      "sha256": "88d9c5b080c460bcc20fb39f444f777f48ba7bbc1d52d32ed11d9fb66ebd4c32",
+      "role": "Inspected comparison, adopted refinements and prioritized remaining gaps"
+    },
+    {
+      "path": "docs/REGRESSION-RUNNER.md",
+      "sha256": "a12385033082dac3db8ab44e30b3dace5a967bc64e9e71b78c685da4d960f87a",
+      "role": "Execution/review usage and evidence boundaries"
+    },
+    {
+      "path": "docs/evidence/regression-refinements-2026-10-26/source-snapshot-final.json",
+      "sha256": "1b746e4ad9c80316a01f47aed3b116179bc5c3b83bab149b83ec35965e0fd549",
+      "role": "Actual source identities, PNG discriminator, independent decoding and retained mock image hashes"
+    },
+    {
+      "path": "docs/evidence/regression-refinements-2026-10-26/check_sources.py",
+      "sha256": "10b66bb121b8904ea036a91de9c411572c3563dee868b5f721897fbc4b1ef2d0",
+      "role": "Reproducible read-only source/saved-file controls"
+    },
+    {
+      "path": "docs/evidence/regression-refinements-2026-10-26/runner-final-tests.log",
+      "sha256": "97dec297fa8097ce649a8f735b8dda6065ff63fba2944dea3117f8c165455adb",
+      "role": "31 executed offline Python controls including actual PowerShell branches"
+    },
+    {
+      "path": "docs/evidence/regression-refinements-2026-10-26/ctest.log",
+      "sha256": "e93319ea8349089bb3e0a39c4da453d00646970b1817402e61c704fda1eb3542",
+      "role": "87-target offline Release baseline output"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [],
+  "next_action": "Review as a candidate addition to fleet evidence-acceptance guidance. When runtime work is authorized, measure a native Prey fixture and execute the existing scenarios before extending outcome observers and tracking/focus/rearm controls. Do not clear native or headset gates from these offline results."
+}
