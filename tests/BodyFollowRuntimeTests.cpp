@@ -49,6 +49,7 @@ bool QueryBodySegment(std::uintptr_t, Vec3, Vec3, scene::Hit&) { return false; }
 bool NewestWristArm(WristArmFrame&) { return false; }
 float ViewHookLastNearPlane() { return .1f; }
 DWORD SetBodyPose(unsigned) { return 0; }
+DWORD SetBodyCollarClearance(unsigned) { return 0; }
 DWORD SetBodyFeet(unsigned) { return 0; }
 std::string BodyPoseReport() { return {}; }
 }

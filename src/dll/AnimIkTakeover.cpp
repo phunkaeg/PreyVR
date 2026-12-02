@@ -671,7 +671,8 @@ struct ArmPlan {
     bool valid = false;
     armpose::TorsoFrame torso{};
     Vec3 clavicleXr{}, targetXr{}, shoulderXr{};
-    Vec3 shoulderModel{};
+    Vec3 clavicleModel{}, shoulderModel{};
+    float clavicleLimitModel = 0.0f;
     float reachModel = 0.0f;    // the stretched arm's reach, model units
     bool goalSet = false;       // DriveHand wrote this wrist goal (model)
     Vec3 goal{};
@@ -766,13 +767,14 @@ enum BodyGroup : std::uint8_t {
 struct BodyRig {
     std::uintptr_t skeleton = 0;
     bool valid = false;
-    int hip = -1, spine[4]{-1, -1, -1, -1}, neck = -1, head = -1;
+    int hip = -1, spine[4]{-1, -1, -1, -1}, neck = -1, head = -1, throat = -1;
     int thigh[2]{-1, -1}, knee[2]{-1, -1}, foot[2]{-1, -1};
     unsigned count = 0;
     std::array<std::uint8_t, kMaxJoints> group{};
 };
 BodyRig gBodyRig;                       // under gIkMutex
 std::atomic<bool> gBodyPoseOn{true};
+std::atomic<bool> gBodyCollarClearance{true};
 float gBodyWeight = 0.0f;               // under gIkMutex: eases in and out
 std::uint64_t gBodyNs = 0;
 bodypose::Limits gBodyLimits;           // under gIkMutex
@@ -812,7 +814,7 @@ constexpr Vec3 kEyeFromPivot{0.0f, 0.0512f, -0.0732f};
 struct BodyStats {
     unsigned long long planned = 0, refused = 0, steps = 0;
     float weight = 0.0f, yawDeg = 0.0f, bendDeg = 0.0f, missCm = 0.0f;
-    Vec3 hipShift{}, goal{}, animated{};
+    Vec3 hipShift{}, goal{}, animated{}, collarShiftCm{};
 };
 std::mutex gBodyStatsMutex;
 BodyStats gBodyStats;
@@ -831,6 +833,7 @@ void BuildBodyRig(const std::uint8_t* skeleton, unsigned jointCount, unsigned po
     for (int k = 0; k < 4; ++k) { rig.spine[k] = find(spines[k]); }
     rig.neck = find("neck_jnt");
     rig.head = find("head_jnt");
+    rig.throat = find("throat_jnt");
     const char* legs[2][3] = {{"r_upperLeg_jnt", "r_lowerLeg_jnt", "r_foot_jnt"},
                               {"l_upperLeg_jnt", "l_lowerLeg_jnt", "l_foot_jnt"}};
     for (int s = 0; s < 2; ++s) {
@@ -927,6 +930,7 @@ bodypose::Plan PlanBody(const GameplayPoseFrame& frame, const animik::Location& 
     bool ok = at(rig.hip, s.hip) && at(rig.neck, s.neck) && at(rig.head, s.head);
     for (int k = 0; k < 4 && ok; ++k) { ok = at(rig.spine[k], s.spine[k]); }
     if (!ok) { return {}; }
+    s.hasThroat = rig.throat >= 0 && rig.group[rig.throat] == kNeckGroup && at(rig.throat, s.throat);
     s.legs = true;
     for (int k = 0; k < 2; ++k) {
         s.legs = s.legs && at(rig.thigh[k], s.thigh[k]) && at(rig.knee[k], s.knee[k]) && at(rig.foot[k], s.foot[k]);
@@ -953,6 +957,11 @@ bodypose::Plan PlanBody(const GameplayPoseFrame& frame, const animik::Location& 
     const Vec3 d = Sub3(map.ToModel(Add3(head.position, torso.forward)), map.ToModel(head.position));
     goal.yaw = std::atan2(-d.x, d.y);
     goal.weight = gBodyWeight;
+    if (s.hasThroat && frame.cameraCentreValid && gBodyCollarClearance.load(std::memory_order_relaxed)) {
+        goal.keepCollarClear = true;
+        goal.eye = animik::WorldToModel(location, frame.cameraCentre);
+        goal.modelUnitsPerMetre = 1.0f / location.s;
+    }
     if (s.legs) {
         const bodypose::Rigid turn = bodypose::TorsoTurn(s, goal);
         Vec3 natural[2], thigh[2], placed[2];
@@ -987,6 +996,7 @@ bodypose::Plan PlanBody(const GameplayPoseFrame& frame, const animik::Location& 
     st.yawDeg = goal.yaw * 57.29578f;
     st.bendDeg = plan.bend * 57.29578f;
     st.missCm = plan.miss * 100.0f;
+    st.collarShiftCm = Scale3(plan.collarShift, location.s * 100.0f);
     st.hipShift = plan.hipShift;
     st.goal = goal.head;
     st.animated = s.head;
@@ -1057,9 +1067,14 @@ void PrepareArms(const GameplayPoseFrame& frame, const animik::Location& locatio
         p.clavicleXr = map.ToXr(BodyMoved(bodyPlan, gHandRig.clavicle[s], Vec3{clavicle.t[0], clavicle.t[1], clavicle.t[2]}));
         const Vec3 animated = map.ToXr(BodyMoved(bodyPlan, gHandRig.upperArm[s], Vec3{upper.t[0], upper.t[1], upper.t[2]}));
         p.targetXr = armpose::ShoulderTarget(head.position, torso, s == 0 ? 1 : -1, body);
-        p.shoulderXr = armpose::PlaceShoulder(p.clavicleXr, Dist3(animated, p.clavicleXr), p.targetXr,
-                                              body.clavicleStretch);
+        const float clavicleLength = Dist3(animated, p.clavicleXr);
+        p.shoulderXr = armpose::PlaceShoulder(p.clavicleXr, clavicleLength, p.targetXr, body.clavicleStretch);
+        p.clavicleModel = map.ToModel(p.clavicleXr);
         p.shoulderModel = map.ToModel(p.shoulderXr);
+        // Allow additional shoulder protraction for a held weapon. Arm segment
+        // stretch still obeys arm.stretch and the wrist is capped beyond both limits.
+        constexpr float weaponClavicleReserve = 0.10f;
+        p.clavicleLimitModel = (clavicleLength * (1.0f + body.clavicleStretch) + weaponClavicleReserve) / location.s;
         p.reachModel = 0.995f * (body.upper + body.fore) * body.armStretch / location.s;
         p.valid = std::isfinite(p.shoulderModel.x) && std::isfinite(p.shoulderModel.y) &&
                   std::isfinite(p.shoulderModel.z);
@@ -1486,8 +1501,9 @@ void DriveHand(unsigned int hand, std::uint8_t* relative, std::uint8_t* absolute
             // measured from the player's shoulder: the arm is rewritten from
             // there after the pass, so the animated shoulder no longer limits it.
             const bool anatomical = posed && arm != nullptr && arm->valid;
-            const Vec3 reachFrom = anatomical ? arm->shoulderModel : shoulder;
+            Vec3 reachFrom = anatomical ? arm->shoulderModel : shoulder;
             const float limit = anatomical ? arm->reachModel : (posed ? reach * pose.stretch : reach);
+            const bool anchoredPrimary = anatomical && aligned && pose.reachMode == 1;
             // Compress the player's reach into the character's BEFORE clamping,
             // so a longer-armed player keeps continuous motion instead of dead
             // travel at full extension.
@@ -1497,11 +1513,12 @@ void DriveHand(unsigned int hand, std::uint8_t* relative, std::uint8_t* absolute
             // still moves the goal by 35% of any shoulder movement. Zero clamping
             // does not mean zero shoulder contribution.
             const unsigned int reachPercent = gReachPercent.load(std::memory_order_relaxed);
-            if (posed && pose.reachMode == 1) {
-                // Exact to the knee, then a soft approach to the arm's reach.
-                goal = handpose::SoftReach(reachFrom, goal, limit, anatomical ? pose.armKnee : pose.knee);
-            } else {
-                goal = animik::ScaleReach(shoulder, goal, reachPercent / 100.0f);
+            if (!anchoredPrimary) {
+                if (posed && pose.reachMode == 1) {
+                    goal = handpose::SoftReach(reachFrom, goal, limit, anatomical ? pose.armKnee : pose.knee);
+                } else {
+                    goal = animik::ScaleReach(shoulder, goal, reachPercent / 100.0f);
+                }
             }
             if (posed && hand == 1) {
                 // Free hand -> the native two-handed hold, by the support blend.
@@ -1529,6 +1546,15 @@ void DriveHand(unsigned int hand, std::uint8_t* relative, std::uint8_t* absolute
                 goal={goal.x+(attached.x-goal.x)*blend,goal.y+(attached.y-goal.y)*blend,goal.z+(attached.z-goal.z)*blend};
             }
             const Vec3 goalScaled = goal;
+            if (anchoredPrimary || (anatomical && carry && pose.reachMode == 1)) {
+                Vec3 anchor{};
+                if (!ArmAnchor(frame, anchor)) { return; }
+                const XrMap map{&frame, anchor, location};
+                reachFrom = armpose::ReachShoulder(arm->clavicleModel, reachFrom, goal,
+                                                  arm->clavicleLimitModel, limit);
+                arm->shoulderModel = reachFrom;
+                arm->shoulderXr = map.ToXr(reachFrom);
+            }
             const Vec3 clamped = animik::ClampToReach(reachFrom, goal, limit);
             const bool didClamp =
                 clamped.x != goal.x || clamped.y != goal.y || clamped.z != goal.z;
@@ -2587,6 +2613,13 @@ DWORD SetBodyPose(unsigned enabled)
 }
 unsigned BodyPoseEnabled() { return gBodyPoseOn.load() ? 1u : 0u; }
 
+DWORD SetBodyCollarClearance(unsigned enabled)
+{
+    if (enabled > 1) { return 1; }
+    gBodyCollarClearance.store(enabled != 0, std::memory_order_relaxed);
+    return 0;
+}
+
 bool TorsoYawNow(float& yaw, std::uint64_t epoch, std::uint64_t reference)
 {
     TorsoSample sample{}; GameplayPoseFrame current{};
@@ -2615,6 +2648,8 @@ std::string BodyPoseReport()
     out << " weight=" << st.weight;
     out.precision(1);
     out << " yawDeg=" << st.yawDeg << " bendDeg=" << st.bendDeg << " missCm=" << st.missCm
+        << " collarClearance=" << gBodyCollarClearance.load(std::memory_order_relaxed)
+        << " collarShiftCm=" << st.collarShiftCm.x << ',' << st.collarShiftCm.y << ',' << st.collarShiftCm.z
         << " hipShiftCm=" << st.hipShift.x * 100 << ',' << st.hipShift.y * 100 << ',' << st.hipShift.z * 100;
     out.precision(3);
     out << " goal=" << st.goal.x << ',' << st.goal.y << ',' << st.goal.z

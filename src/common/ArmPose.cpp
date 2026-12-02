@@ -146,6 +146,38 @@ Vec3 PlaceShoulder(const Vec3& clavicleRoot, float clavicleLength, const Vec3& t
     return Add(clavicleRoot, Mul(d, length / l));
 }
 
+Vec3 ReachShoulder(const Vec3& clavicleRoot, const Vec3& shoulder, const Vec3& wrist,
+                  float clavicleLimit, float armReach)
+{
+    const Vec3 toWrist = Sub(wrist, shoulder);
+    const float distance = Length(toWrist);
+    if (!(distance > armReach) || !(armReach > 0.0f) || !(clavicleLimit > 0.0f) ||
+        !std::isfinite(distance)) { return shoulder; }
+
+    const Vec3 closest = Add(shoulder, Mul(toWrist, 1.0f - armReach / distance));
+    if (Length(Sub(closest, clavicleRoot)) <= clavicleLimit) { return closest; }
+
+    // Move towards the point within the clavicle radius with the best reach.
+    // Intersect that segment with the wrist's reach sphere to avoid moving the
+    // shoulder farther than necessary when both limits apply.
+    const Vec3 fromClavicle = Sub(wrist, clavicleRoot);
+    const float clavicleToWrist = Length(fromClavicle);
+    if (!std::isfinite(clavicleToWrist)) { return shoulder; }
+    const Vec3 best = clavicleToWrist > clavicleLimit
+        ? Add(clavicleRoot, Mul(fromClavicle, clavicleLimit / clavicleToWrist)) : wrist;
+    const Vec3 travel = Sub(best, shoulder);
+    const float travelLength = Length(travel);
+    if (!(travelLength > 1e-6f)) { return shoulder; }
+    if (clavicleToWrist - clavicleLimit >= armReach) { return best; }
+
+    const Vec3 direction = Mul(travel, 1.0f / travelLength);
+    const float along = Dot(toWrist, direction);
+    const Vec3 radial = Perp(toWrist, direction);
+    const float radialSquared = Dot(radial, radial);
+    const float entry = along - std::sqrt(std::max(0.0f, armReach * armReach - radialSquared));
+    return Add(shoulder, Mul(direction, std::clamp(entry, 0.0f, travelLength)));
+}
+
 Vec3 BodyPole(const TorsoFrame& torso, Side side)
 {
     return Unit(Add(Add(Mul(torso.forward, -0.2f), Mul(torso.right, 0.4f * static_cast<float>(side))),

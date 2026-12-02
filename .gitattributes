@@ -125,3 +125,11 @@ receipts/20261026-native-outcomes-live.json -text whitespace=cr-at-eol
 docs/HEADLESS-OUTCOMES-RETRY-2026-10-26.md text eol=lf
 docs/evidence/native-outcomes-retry-2026-10-26/** -text -whitespace
 receipts/20261026-native-outcomes-retry.json -text -whitespace
+
+# Preserve exact bytes for the November body and weapon baseline receipts.
+docs/BODY-COLLAR-CLEARANCE-2026-11-14.md -text whitespace=cr-at-eol
+docs/WEAPON-ANCHOR-2026-11-14.md -text whitespace=cr-at-eol
+docs/evidence/collar-clearance-2026-11-14/** -text whitespace=cr-at-eol
+docs/evidence/weapon-anchor-2026-11-14/** -text whitespace=cr-at-eol
+receipts/20261114-collar-clearance.json -text whitespace=cr-at-eol
+receipts/20261114-weapon-anchor.json -text whitespace=cr-at-eol

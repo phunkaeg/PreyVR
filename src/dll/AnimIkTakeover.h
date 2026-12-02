@@ -143,6 +143,7 @@ DWORD SetBodyFeet(unsigned enabled);
 // The player's torso yaw (OpenXR tracking yaw), if estimated in the last 0.2 s.
 bool TorsoYawNow(float& yaw, std::uint64_t epoch, std::uint64_t reference);
 unsigned BodyPoseEnabled();
+DWORD SetBodyCollarClearance(unsigned enabled);
 std::string BodyPoseReport();
 // Settings, the measured error of each hand against the controller (palm
 // position, hand axes) and the grip pose relative to the aim pose.

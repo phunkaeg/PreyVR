@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261114-weapon-anchor",
+  "recorded_at": "2026-11-14T17:25:58.354739+11:00",
+  "target": {
+    "identity_kind": "sha256",
+    "name": "Steam PreyDll.dll with PreyVR weapon anchor DLL, native Lobby PID 2708",
+    "identity": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7"
+  },
+  "question": "Does bounded shoulder reach keep the owned right wrist and render-fed muzzle stationary while shifting the full-body rig, and can the support grip still attach and release?",
+  "claim": "For a fixed simulated GLOO gun grip and camera, muzzle drift was below 0.001 mm in the extended and low crouched A/B pairs despite approximately 20 cm of torso retreat. Right palm error read 0.0 cm at displayed precision. Foregrip attached and released with zero reported barrel-to-aim angle. The chest still partially covers the low-held gun.",
+  "evidence_grade": "LIVE",
+  "environment": "in_game",
+  "method": "Process-scoped xr-sim/xr-tape via tools/Invoke-PreyVRLaunch.ps1 at 1280x1440 with a clear fleet process scan immediately before launch and PREYVR_FAKE_FOCUS=1. Exact loaded DLL SHA256 9952471a7f59f53d63da100dfeb083f9331864c93512d225f0747707998795e7. The evidence driver runs from the folder with the run manifest, selects the native current foregrip target and brackets stereo captures with fresh owned draw probes. Compare off/on suit clearance within poses with the same camera, tracked rig, frusta and ownership. Frida 17.12.0 test filter temporarily suppressed desktop mouse and keyboard, forwarded native controller events and verified byte restoration.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "control": {
+      "status": "PASS",
+      "reason": "A/B validates stationary head, hand, camera, optics and owned context, positive torso displacement and unchanged muzzle. The earlier implementation measured roughly 46 mm on a similar extended fixture."
+    },
+    "scene": {
+      "status": "PASS",
+      "reason": "Native Lobby gameplay with GLOO gun, stance 1 in crouch and visible stereo weapon and foregrip outcome."
+    },
+    "restore": {
+      "status": "PASS",
+      "reason": "Temporary filter reported original bytes restored, VR disabled and owned process exited after System Shutdown."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Fresh matching weapon draw serials bracket captures with two projection views, and hand pose diagnostics are fresh."
+    },
+    "identity": {
+      "status": "PASS",
+      "reason": "Steam DLL hash checked; launch manifest identifies the injected DLL hash and PID."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "PASS",
+    "reason": "87/87 Release checks and controlled muzzle/angle and support-grip assertions pass. Remaining visual occlusion in the low crouched pose is disclosed separately."
+  },
+  "limits": "GLOO gun only, one native save and static simulator checkpoints. Native muzzle and angle are CPU draw arguments. Per-eye final reticle location and headset feel were not verified. Extreme positions remain limited by arm reach. Long weapon hold-back was zero in this fixture. See local stereo PNGs for residual chest overlap.",
+  "artifacts": [
+    {
+      "path": "docs/WEAPON-ANCHOR-2026-11-14.md",
+      "sha256": "dc9d718e72ac43a4a9a8b39d01c75277fc3a913bc647b4d07bd5fa4580cd00d2",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/run.json",
+      "sha256": "5a14cf58f46ef8b816ca73eb009f78e02d6e7c64ce880820045f2d424816a18f",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/metrics.json",
+      "sha256": "cc3b30d3b7ff57ef24136ec65a6f06c558abdfa3c2ee8dac39012e57796b287f",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/neutral-before.json",
+      "sha256": "723c5e4ee312bb50c4eec9c22665417da60272da8be99ab4816fc8760b79335c",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/neutral-after.json",
+      "sha256": "8afbbe1d996f5d4880694189ace9d63edff5e15611552e61a2f45a40d980d753",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/hands-forward-before.json",
+      "sha256": "609b810fa65c1812a100927d9a1b24db9c5195124abe01c57b64de8d989b05b5",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/hands-forward-after.json",
+      "sha256": "5b4ae8a3b017e74e5cf8aff0ea54ba6a023e11d88864a771158607f3976fe209",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/two-hand-attached.json",
+      "sha256": "fc9359b3bf006daff77a55cf6f8203aa209bd353159dd85706e65a1fc3bf0aa4",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/two-hand-released.json",
+      "sha256": "f95dd78bbfe3d04e9d24e92969676eb958018bf013286b7b88b0e4807cbaff48",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/neutral-after_sbs.png",
+      "sha256": "ea0474303b640ffaa735a3b05557f3d9d4a09514e24fb346663df42e642efd89",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/hands-forward-after_sbs.png",
+      "sha256": "4bc3ae4178bb4dcbc60e66d3f219ff22b5b15f388ec6850adbad204e7116b99e",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/two-hand-attached_sbs.png",
+      "sha256": "f8a5e211206999fc64812fe57be91a25e111591a7588414bec2dbb2eea6caed0",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/filter-restoration.jsonl",
+      "sha256": "fab689d503f7d3b9392c63e5f2f1bb5273b702564b3f2b2ba426becae53379b0",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/ctest.log",
+      "sha256": "67b858ad5303e4f6bbd9750488d5ca40f23c719b0293770284ae45d4e858d686",
+      "role": "Weapon anchor experiment evidence"
+    },
+    {
+      "path": "docs/evidence/weapon-anchor-2026-11-14/shutdown.json",
+      "sha256": "a78262ffcbe265693cd64397a8085de8078092d2d7952e219474c2071e05ec36",
+      "role": "Weapon anchor experiment evidence"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [],
+  "next_action": "Check controller alignment at real arm extension and crouch across several weapons in headset."
+}

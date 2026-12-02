@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "project": "PreyVR",
+  "run_id": "20261114-collar-clearance",
+  "recorded_at": "2026-11-14T13:53:52.200243+11:00",
+  "target": {
+    "name": "Steam PreyDll.dll, Lobby, PreyVR candidate in PIDs 151296 and 129920",
+    "identity_kind": "sha256",
+    "identity": "7d6e322f61b28331095a400f0ba5f09bd9a39c57bf993602285dd6acb05311a7"
+  },
+  "question": "Does placing the first-person suit throat behind and below the VR eye uncover the GLOO gun while preserving native barrel-to-aim direction?",
+  "claim": "Matched xr-sim pairs expose both hands and the gun with the hands held forward while standing. In the low crouched pose the world opens up but the chest still hides most of the gun. Both comparisons keep camera and tracking coordinates fixed and report 0 degrees of native barrel-to-aim error. Foregrip attach and detach in a second launch retain 0 degrees.",
+  "evidence_grade": "LIVE",
+  "environment": "in_game",
+  "method": "Use tools/Invoke-PreyVRLaunch.ps1 with an explicit Release DLL and 1280x1440, child xr-sim/xr-tape and PREYVR_FAKE_FOCUS=1. Replay the saved control script from a directory containing the launch run-* folder. Frida 17.12.0 input filter checked the concrete input receiver and native prologue, forwarded gamepad input and restored original bytes on detach. Body Posing active and settled, body room and yaw follow disabled for matched captures, body.clearance toggled 0 then 1 with the same XR rig and native pose. Separate GLOO grip control drives the current native support target and checks attachment and release readback. Final PreyVR DLL SHA256 afdf95da9ee5aaf4a3b6ddaa0d1d1ebf655fb4c4568e0fe3d55cdc1ad3e22079.",
+  "validity": "VALID",
+  "mutation": "persistent",
+  "gates": {
+    "scene": {
+      "status": "PASS",
+      "reason": "Native Lobby with GLOO gun and known gameplay menu state, standing and crouched stances measured. Body pose reports the measured shift."
+    },
+    "control": {
+      "status": "PASS",
+      "reason": "Camera and measured XR head and hand poses match for both within-process A/B pairs. The second run verified grip ownership and release."
+    },
+    "instrument": {
+      "status": "PASS",
+      "reason": "Each sidecar reports a two-view projection layer. Fresh owned RenderCHR samples bracketed both-eye captures."
+    },
+    "restore": {
+      "status": "PASS",
+      "reason": "Runtime settings returned after test and temporary filter reported native bytes restored. VR disabled and owned process exited with System Shutdown."
+    },
+    "identity": {
+      "status": "PASS",
+      "reason": "Steam target binary hash measured. Exact DLL hash and PIDs recorded by both launch manifests."
+    }
+  },
+  "fact_verdict": "CONFIRM",
+  "baseline": {
+    "verdict": "FAIL",
+    "reason": "87/87 offline tests pass and hands-forward stereo shows both hands and gun. The low crouched fixture still has visual chest occlusion, so full visibility acceptance fails."
+  },
+  "limits": "One Steam Lobby save with one weapon, no HMD. A different native render-time barrel origin (4.6 cm in the forward arm reach sample) accompanies the new shoulder pose. Reported angles are CPU native RenderCHR arguments and do not establish exact final per-eye reticle placement. PNGs retained locally and ignored in Git.",
+  "artifacts": [
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "383a94c5e1131a2e1e315caa38c0cae02a0dd8ae7f48a3b710dd6432718bdc19",
+      "path": "docs/BODY-COLLAR-CLEARANCE-2026-11-14.md"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "8f6fb6d15188f5bb53186da836211a2e03835aad908052942516378f91e238f8",
+      "path": "docs/evidence/collar-clearance-2026-11-14/run.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "4d8497d8c62843d00a1dd668e80a5c01f19eb4d8e2c5c8d198f87c8a6c0e2938",
+      "path": "docs/evidence/collar-clearance-2026-11-14/two-hand-run.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "b29fa6b1fb04622ddbcca7a7bd3e6bebfe0ca33318243285a4fd4a84038ce68b",
+      "path": "docs/evidence/collar-clearance-2026-11-14/native-joints.txt"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "47cace9dfa0e3dbc41231f2ff53a3f99ffe2c1f52e4d24b84eb2d2ae6e7b51ef",
+      "path": "docs/evidence/collar-clearance-2026-11-14/neutral-before.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "a14b14f0721df0562af4f10b2ef27f3d2b160a62690d8edb5a24af0b43304b38",
+      "path": "docs/evidence/collar-clearance-2026-11-14/neutral-after.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "eecc4c091e46d7d3942d000b027f47d7c9f72988cdc175c8309bb5cfa53a9d5c",
+      "path": "docs/evidence/collar-clearance-2026-11-14/hands-forward-before.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "9f3306f9882791719e323c3617124dd95f47b0c7062595cd970f6d0f5ac15022",
+      "path": "docs/evidence/collar-clearance-2026-11-14/hands-forward-after.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "f9188112eb16a85dd50b201c48badb790b492ec61825e6da794567f857fa59d2",
+      "path": "docs/evidence/collar-clearance-2026-11-14/two-hand-attached.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "3a52efe125d58507fea7099688605ef1a4399a564a4eed1d1cf7f8a37e6af1e2",
+      "path": "docs/evidence/collar-clearance-2026-11-14/two-hand-released.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "4d324672756248f37d78e03e9eb8cd5fdf871d31964144a1318b33234312f732",
+      "path": "docs/evidence/collar-clearance-2026-11-14/neutral-before_sbs.png"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "3f4e6dea5eb313b815433efaf3bc9e298931d71b7303eefa4765b72c24aff445",
+      "path": "docs/evidence/collar-clearance-2026-11-14/neutral-after_sbs.png"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "2caed8843a50d6514387116a33b116549f62cc23e719031043201c078bfc4088",
+      "path": "docs/evidence/collar-clearance-2026-11-14/hands-forward-before_sbs.png"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "f099b6362de50053bfaeb3096e892339eb19dd50129b8d35c1d59522d36a582e",
+      "path": "docs/evidence/collar-clearance-2026-11-14/hands-forward-after_sbs.png"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "0339510841b6eeff1e144a692c1f2ba56f200e807d4562f69c3161a85a7d002d",
+      "path": "docs/evidence/collar-clearance-2026-11-14/two-hand-attached_sbs.png"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "bbdfd21866450890cc8a0fee4c147ac41baa7f8b61babac79dba468c0a45d91f",
+      "path": "docs/evidence/collar-clearance-2026-11-14/filter-restoration.json"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "41f7062cfcd05b615b928433f61dc42cb84c2105fe967481b9b5a858b11fbe88",
+      "path": "docs/evidence/collar-clearance-2026-11-14/ctest.log"
+    },
+    {
+      "role": "Measured native Lobby observation, exact build identity or validation output",
+      "sha256": "0bfdd9f3d06cc2c593db9bb52fbbc870ac9d0be0e49c96beec249b9425296e92",
+      "path": "docs/evidence/collar-clearance-2026-11-14/shutdown.json"
+    }
+  ],
+  "routes": [],
+  "do_not_repeat": [],
+  "next_action": "Verify suit framing, extended hand reach and low-crouched aim in headset. Evaluate separate body depth or torso visibility policy if needed."
+}

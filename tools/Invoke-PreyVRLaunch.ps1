@@ -154,7 +154,9 @@ Write-Host ("mod: {0}" -f $dllFull)
 Write-Host ("     {0} bytes, SHA-256 {1}" -f $dllSize, $dllHash)
 
 $runId = 'run-{0:yyyyMMdd-HHmmss}' -f (Get-Date)
-$runDir = Join-Path $RunRoot $runId
+# The child runs from the game directory, so relative environment paths would
+# send its log, simulator state and tape to a different run directory.
+$runDir = Join-Path $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RunRoot) $runId
 $xrsimDir = Join-Path $runDir 'xrsim'
 $tapeDir = Join-Path $runDir 'tape'
 $logDir = Join-Path $runDir 'log'

@@ -1033,6 +1033,16 @@ bool ExecuteBodyCommand(const std::vector<std::string>& args, std::ostringstream
     } else if (verb == "body.pose") {
         out << "body.pose result=" << (args.size() > 1 ? SetBodyPose(static_cast<unsigned>(arg(1, 1))) : 0)
             << BodyPoseReport();
+    } else if (verb == "body.clearance") {
+        DWORD result = 0;
+        if (args.size() > 1) {
+            if (args.size() == 2 && (args[1] == "0" || args[1] == "1")) {
+                result = SetBodyCollarClearance(args[1] == "1" ? 1u : 0u);
+            } else {
+                result = 1;
+            }
+        }
+        out << "body.clearance result=" << result << BodyPoseReport();
     } else if (verb == "body.feet") {
         out << "body.feet result=" << (args.size() > 1 ? SetBodyFeet(static_cast<unsigned>(arg(1, 1))) : 0)
             << BodyPoseReport();

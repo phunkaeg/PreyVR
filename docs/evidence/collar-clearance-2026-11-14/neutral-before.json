@@ -1,0 +1,496 @@
+{
+  "before": {
+    "schema": 1,
+    "result": 0,
+    "request": "8f572f2a5f3640d1a39f7f060ba83731",
+    "pid": 151296,
+    "module": "D:\\Dev Debug\\PreyVR\\build\\regression-runner-20261026\\Release\\PreyVR.dll",
+    "sample": 143,
+    "nowNs": 336654298569100,
+    "reference": 2,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 5,
+      "samples": 2233,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 27
+    },
+    "tracking": {
+      "valid": true,
+      "space": "STAGE",
+      "sequence": 1972,
+      "epoch": 4,
+      "stampNs": 336654293192000,
+      "displayTimeNs": 336654303658221,
+      "head": [
+        0,
+        1.64999998,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "left": [
+        -0.200000003,
+        1.35000002,
+        -0.349999994
+      ],
+      "right": [
+        0.200000003,
+        1.35000002,
+        -0.349999994
+      ],
+      "leftGrip": false,
+      "rightGrip": false
+    },
+    "pose": {
+      "valid": true,
+      "stampNs": 336654295777700,
+      "weapon": 4,
+      "player": 2244476165216,
+      "camera": [
+        330.038177,
+        743.693115,
+        480.55365
+      ],
+      "yaw": -1.59712481
+    },
+    "twoHand": {
+      "held": false,
+      "near": false,
+      "blend": 0,
+      "target": [
+        0.137165844,
+        1.11347067,
+        -0.647908747
+      ]
+    },
+    "flight": {
+      "active": true,
+      "state": 0,
+      "ownerError": 21
+    },
+    "grab": {
+      "owns": false,
+      "fault": false,
+      "ownerError": 21,
+      "captures": 0,
+      "pushes": 0,
+      "submitted": 0,
+      "releaseSerial": 0,
+      "cancelled": 0,
+      "refused": 0
+    },
+    "outcomes": {
+      "scope": "native_movie_and_render_chr_arguments",
+      "pause": {
+        "valid": false,
+        "serial": 1391,
+        "stampNs": 336651885708700,
+        "index": -1,
+        "count": 0,
+        "content": ""
+      },
+      "pda": {
+        "valid": false,
+        "serial": 0,
+        "stampNs": 0,
+        "index": -1,
+        "content": "",
+        "selection": "",
+        "selectionIsClip": false
+      },
+      "weapon": {
+        "valid": true,
+        "serial": 1610,
+        "stampNs": 336654297452500,
+        "owner": 4,
+        "reference": 2,
+        "epoch": 4,
+        "aimSequence": 1972,
+        "character": 2242543512880,
+        "binding": 2242541419488,
+        "helper": 2242336271648,
+        "angleDegrees": 0,
+        "direction": [
+          0.765779078,
+          -0.0201652851,
+          -0.642787576
+        ],
+        "aimDirection": [
+          0.765778959,
+          -0.020166399,
+          -0.642787635
+        ],
+        "muzzle": [
+          0.849385142,
+          -0.168485045,
+          -0.554009497
+        ]
+      }
+    },
+    "inventoryFrames": 0,
+    "settings": {
+      "twoHand": 1,
+      "toggle": false,
+      "flight": 0,
+      "grab": 0,
+      "reach": 10,
+      "strength": 100,
+      "limit": 150,
+      "inventory": false,
+      "observation": true,
+      "bodyYaw": 0,
+      "bodyRoom": 0
+    }
+  },
+  "after": {
+    "schema": 1,
+    "result": 0,
+    "request": "2c7897910d9448eda435b6d6c03724d3",
+    "pid": 151296,
+    "module": "D:\\Dev Debug\\PreyVR\\build\\regression-runner-20261026\\Release\\PreyVR.dll",
+    "sample": 144,
+    "nowNs": 336654715137300,
+    "reference": 2,
+    "menu": {
+      "known": true,
+      "mask": 0,
+      "epoch": 5,
+      "samples": 2269,
+      "inventory": false,
+      "gameplay": true,
+      "options": false,
+      "navigationEnabled": true,
+      "actions": 27
+    },
+    "tracking": {
+      "valid": true,
+      "space": "STAGE",
+      "sequence": 2009,
+      "epoch": 4,
+      "stampNs": 336654709196100,
+      "displayTimeNs": 336654714769328,
+      "head": [
+        0,
+        1.64999998,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "left": [
+        -0.200000003,
+        1.35000002,
+        -0.349999994
+      ],
+      "right": [
+        0.200000003,
+        1.35000002,
+        -0.349999994
+      ],
+      "leftGrip": false,
+      "rightGrip": false
+    },
+    "pose": {
+      "valid": true,
+      "stampNs": 336654714342200,
+      "weapon": 4,
+      "player": 2244476165216,
+      "camera": [
+        330.038177,
+        743.693115,
+        480.55365
+      ],
+      "yaw": -1.59712481
+    },
+    "twoHand": {
+      "held": false,
+      "near": false,
+      "blend": 0,
+      "target": [
+        0.137165844,
+        1.11347067,
+        -0.647908747
+      ]
+    },
+    "flight": {
+      "active": true,
+      "state": 0,
+      "ownerError": 21
+    },
+    "grab": {
+      "owns": false,
+      "fault": false,
+      "ownerError": 21,
+      "captures": 0,
+      "pushes": 0,
+      "submitted": 0,
+      "releaseSerial": 0,
+      "cancelled": 0,
+      "refused": 0
+    },
+    "outcomes": {
+      "scope": "native_movie_and_render_chr_arguments",
+      "pause": {
+        "valid": false,
+        "serial": 1391,
+        "stampNs": 336651885708700,
+        "index": -1,
+        "count": 0,
+        "content": ""
+      },
+      "pda": {
+        "valid": false,
+        "serial": 0,
+        "stampNs": 0,
+        "index": -1,
+        "content": "",
+        "selection": "",
+        "selectionIsClip": false
+      },
+      "weapon": {
+        "valid": true,
+        "serial": 1646,
+        "stampNs": 336654708524700,
+        "owner": 4,
+        "reference": 2,
+        "epoch": 4,
+        "aimSequence": 2008,
+        "character": 2242543512880,
+        "binding": 2242541419488,
+        "helper": 2242336271648,
+        "angleDegrees": 0,
+        "direction": [
+          0.76577884,
+          -0.0201653577,
+          -0.642787755
+        ],
+        "aimDirection": [
+          0.765778959,
+          -0.020166399,
+          -0.642787635
+        ],
+        "muzzle": [
+          0.849384904,
+          -0.168484569,
+          -0.554009438
+        ]
+      }
+    },
+    "inventoryFrames": 0,
+    "settings": {
+      "twoHand": 1,
+      "toggle": false,
+      "flight": 0,
+      "grab": 0,
+      "reach": 10,
+      "strength": 100,
+      "limit": 150,
+      "inventory": false,
+      "observation": true,
+      "bodyYaw": 0,
+      "bodyRoom": 0
+    }
+  },
+  "report": [
+    "body.report bodyHook=1 bodyCalls=219 yaw=0 room=0 deadzoneDeci=0 rateDeg=0 neckMm=75,80 radiusMm=250 stepMm=220 gates=63 state=1 yawErrMdeg=0 yawWrites=0 yawAbsorbed=0 yawRejected=0 yawTakeover=0 yawLimited=0 neckOffsetMm=39 moves=0 walks=0 blocked=0 slid=0 noGround=0 groundMm=0 absorbFailed=0 pushedBack=0 settled=0 fadeMilli=0 fade=1 leanMm=250 leanHolds=0 crouch=1 stance=1 dropMm=-49 crouchOwned=0 crouchTaps=0 eyeLiftMm=0 standingEyeMm=0 nearMm=0",
+    "body.pose result=0 pose=1 feet=1 steps=0 planned=218 refused=0 weight=1.000 yawDeg=0.0 bendDeg=14.9 missCm=0.0 collarClearance=0 collarShiftCm=0.0,0.0,0.0 hipShiftCm=-0.0,-1.2,9.9 goal=-0.000,-0.276,0.964 animatedHead=-0.000,-0.237,0.914",
+    "arm.report result=0 armMode=1 shoulderMm=-90.0,185.0,-230.0 lenMm=285.0,275.0 clavStretch=0.2 armStretch=1.1 knee=0.9 priorDeg=45.0,-8.0,12.0,25.0 romDeg=75.0,65.0,20.0,35.0 holdDeg=45.0 poleTauMs=60.0 torsoDeadzoneDeg=8.0 torsoRate=12.0 torsoMaxDeg=70.0 headYawDeg=-0.0 torsoYawDeg=-0.0 solvedR=1 shoulderToTargetCmR=13.8 handMoveCmR=10.4 scaleR=1.000 straightR=0 solvedL=1 shoulderToTargetCmL=13.8 handMoveCmL=11.1 scaleL=1.000 straightL=0",
+    "near.fov result=0 deciDegrees=1257 applied=1972 refused=0 observedDeciDegrees=550 observedValid=1 faulted=0 thread=29108"
+  ],
+  "capture": {
+    "name": "neutral-before",
+    "frameIndex": 1980,
+    "displayTimeNs": 336654359213776,
+    "sessionState": "FOCUSED",
+    "width": 1032,
+    "height": 1104,
+    "pacing": {
+      "mode": "free",
+      "hz": 90.0,
+      "creditsLeft": 0
+    },
+    "gate": {
+      "waited": 1980,
+      "begun": 1980,
+      "ended": 1980,
+      "discarded": 0,
+      "outOfOrder": 0
+    },
+    "head": {
+      "pos": [
+        0.0,
+        1.65,
+        0.0
+      ],
+      "quat": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "ypr": [
+        -0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "views": [
+      {
+        "eye": "left",
+        "pos": [
+          -0.0315,
+          1.65,
+          0.0
+        ],
+        "fovDeg": {
+          "l": -54.0,
+          "r": 44.0,
+          "u": 55.0,
+          "d": -55.0
+        }
+      },
+      {
+        "eye": "right",
+        "pos": [
+          0.0315,
+          1.65,
+          0.0
+        ],
+        "fovDeg": {
+          "l": -44.0,
+          "r": 54.0,
+          "u": 55.0,
+          "d": -55.0
+        }
+      }
+    ],
+    "handL": {
+      "grip": [
+        -0.2,
+        1.35,
+        -0.35
+      ],
+      "aimYpr": [
+        -0.0,
+        -40.0,
+        0.0
+      ],
+      "valid": true
+    },
+    "handR": {
+      "grip": [
+        0.2,
+        1.35,
+        -0.35
+      ],
+      "aimYpr": [
+        -0.0,
+        -40.0,
+        0.0
+      ],
+      "valid": true
+    },
+    "controls": {
+      "a": false,
+      "b": false,
+      "x": false,
+      "y": false,
+      "menu": false,
+      "trigL": 0.0,
+      "trigR": 0.0,
+      "gripL": 0.0,
+      "gripR": 0.0,
+      "stickL": [
+        0.0,
+        0.0
+      ],
+      "stickR": [
+        0.0,
+        0.0
+      ]
+    },
+    "layerCount": 3,
+    "layers": [
+      {
+        "i": 0,
+        "type": "projection",
+        "space": "stage",
+        "viewCount": 2,
+        "fovDeg": {
+          "l": -54.0,
+          "r": 44.0,
+          "u": 55.0,
+          "d": -55.0
+        },
+        "pixelsCoveredL": 1139328,
+        "pixelsCoveredR": 1139328
+      },
+      {
+        "i": 1,
+        "type": "quad",
+        "space": "stage",
+        "sizeM": [
+          1.2941,
+          1.4559
+        ],
+        "pose": [
+          0.0,
+          1.65,
+          -2.0
+        ],
+        "premultiplied": true,
+        "pixelsCoveredL": 1,
+        "pixelsCoveredR": 1
+      },
+      {
+        "i": 2,
+        "type": "quad",
+        "space": "stage",
+        "sizeM": [
+          1.2941,
+          1.4559
+        ],
+        "pose": [
+          0.0,
+          1.65,
+          -1.4
+        ],
+        "premultiplied": true,
+        "pixelsCoveredL": 1,
+        "pixelsCoveredR": 1
+      }
+    ],
+    "derived": {
+      "eyeSeparationM": 0.063,
+      "ipdM": 0.063,
+      "claimTanH": 1.17104,
+      "eyeTanH": 1.17104,
+      "claimRatioH": 1.0,
+      "aimRayDots": 2,
+      "aimRayMaxDevDeg": 56.5767,
+      "aimRayMeanDevDeg": 53.6077,
+      "aimRayDotsL": 2,
+      "aimRayMaxDevDegL": 56.5767,
+      "aimRayDotsR": 0,
+      "aimRayMaxDevDegR": 0.0
+    },
+    "stats": {
+      "meanLumaL": 34.75,
+      "meanLumaR": 39.92,
+      "nonBlackPctL": 68.27,
+      "nonBlackPctR": 57.11
+    }
+  }
+}

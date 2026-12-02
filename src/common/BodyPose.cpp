@@ -219,6 +219,29 @@ Plan Solve(const Skeleton& s, const Goal& goal, const Limits& limits)
     }
     shift.z = dz;
     reached = Chain(s, base, b, shift, limits, plan);
+    if (goal.keepCollarClear && s.hasThroat && Finite(goal.eye) && Finite(s.throat) &&
+        std::isfinite(goal.modelUnitsPerMetre) && goal.modelUnitsPerMetre > 0.0f) {
+        // The native throat can sit ahead of the VR eye, drawing the collar
+        // across the hands and gun. Move the drawn body under the player as
+        // needed. Solve the legs after this shift to keep the planted feet.
+        constexpr float clearanceMetres = 0.18f;
+        constexpr float behindEyeMetres = 0.09f;
+        constexpr float maximumBackMetres = 0.28f;
+        constexpr float maximumDropMetres = 0.15f;
+        const Vec3 gap = Sub(goal.eye, Apply(plan.neck, s.throat));
+        const float units = goal.modelUnitsPerMetre;
+        const float behind = Dot(gap, forward);
+        const float minimumBehind = std::clamp(1.0f - gap.z / (0.32f * units), 0.0f, 1.0f) * behindEyeMetres * units;
+        const float back = std::clamp(minimumBehind - behind, 0.0f, maximumBackMetres * units) * w;
+        const float close = 1.0f - std::clamp((behind - behindEyeMetres * units) / (0.10f * units), 0.0f, 1.0f);
+        const float lower = std::clamp(clearanceMetres * units * close - gap.z, 0.0f, maximumDropMetres * units) * w;
+        if (back > 0.0f || lower > 0.0f) {
+            plan.collarShift = Mul(forward, -back);
+            plan.collarShift.z = -lower;
+            shift = Add(shift, plan.collarShift);
+            reached = Chain(s, base, b, shift, limits, plan);
+        }
+    }
     if (s.legs) {
         for (int k = 0; k < 2; ++k) {
             if (!Leg(s, k, turn, plan.hip, forward, goal, plan)) { return {}; }

@@ -82,6 +82,14 @@ int main(){
  gFeet.Reset();const auto clean=PlanBody(f,location,reinterpret_cast<std::uint8_t*>(absolute),13,settings,0);
  Check(first.valid&&moved.valid&&clean.valid, "production PlanBody positive controls");
  Check(gap(moved)<1e-4f&&gap(clean)<1e-4f, "discontinuity keeps shin/foot closed");
+ // The eye maps through this rig's location. The throat must receive the same
+ // neck transform when the solver's result is written into the skinned pose.
+ gBodyRig.throat=6;gBodyRig.group[6]=kNeckGroup;
+ const auto collar=PlanBody(f,location,reinterpret_cast<std::uint8_t*>(absolute),13,settings,0);
+ Check(collar.valid&&collar.collarShift.z<-.10f&&collar.collarShift.y<-.05f,"owned near throat clears eye");
+ gBodyRig.group[6]=kKeep;
+ const auto unguided=PlanBody(f,location,reinterpret_cast<std::uint8_t*>(absolute),13,settings,0);
+ Check(unguided.valid&&Dist3(unguided.collarShift,{})==0,"unmodified throat cannot be a clearance reference");
  gBodyWeight=1;gBodyNs=preyvr::timing::MonotonicNanoseconds()-500000000ull;
  const auto afterGap=PlanBody(f,location,reinterpret_cast<std::uint8_t*>(absolute),13,settings,0);
  Check(afterGap.valid&&gBodyWeight<.6f&&!gFeet.Stepping(0)&&!gFeet.Stepping(1), "long callback gap resets feet and blend");

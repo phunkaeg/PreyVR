@@ -1,0 +1,24 @@
+{
+  "runId": "run-20261114-172339",
+  "startedUtc": "2026-11-14T06:23:49.1237948Z",
+  "gameExe": "D:\\SteamLibrary\\steamapps\\common\\Prey\\Binaries\\Danielle\\x64\\Release\\Prey.exe",
+  "gameRoot": "D:\\SteamLibrary\\steamapps\\common\\Prey",
+  "pid": 2708,
+  "rendererUp": true,
+  "dll": "D:\\Dev Debug\\PreyVR\\build\\regression-runner-20261026\\Release\\PreyVR.dll",
+  "dllSha256": "9952471A7F59F53D63DA100DFEB083F9331864C93512D225F0747707998795E7",
+  "dllBytes": 2341888,
+  "xrsimDir": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\xrsim",
+  "tapeDir": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\tape",
+  "logDir": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\log",
+  "environment": {
+    "SteamAppId": "480490",
+    "XRSIM_DIR": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\xrsim",
+    "PREYVR_LOG_PATH": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\log\\PreyVR.log",
+    "XR_RUNTIME_JSON": "C:\\Users\\meise\\AppData\\Local\\xr-sim\\runtime\\xrsim-x64.json",
+    "XR_API_LAYER_PATH": "C:\\Users\\meise\\AppData\\Local\\xr-tape\\layer-x64",
+    "XR_ENABLE_API_LAYERS": "XR_APILAYER_XRTAPE_recorder",
+    "XRTAPE_DIR": "D:\\Dev Debug\\PreyVR\\build\\weapon-anchor-20261114\\run-20261114-172339\\tape",
+    "XRTAPE_MAX_FRAMES": "12000"
+  }
+}

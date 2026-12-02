@@ -1,0 +1,2 @@
+{"begin": {"pid": 2708, "blocked": [0, 0], "gamepad": 0, "other": 0, "patched": true}, "frida": "17.12.0"}
+{"cleanup": {"restored": true, "blocked": [0, 8], "gamepad": 30}}

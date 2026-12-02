@@ -111,6 +111,10 @@ Vec3 ShoulderTarget(const Vec3& eye, const TorsoFrame& torso, Side side, const B
 // The clavicle's end: from its root towards `target`, at the clavicle's own
 // length stretched by at most `stretch` either way.
 Vec3 PlaceShoulder(const Vec3& clavicleRoot, float clavicleLength, const Vec3& target, float stretch);
+// Move the shoulder only as far as needed to reach the wrist, within the
+// clavicle radius. All distances and positions use the same coordinate space.
+Vec3 ReachShoulder(const Vec3& clavicleRoot, const Vec3& shoulder, const Vec3& wrist,
+                  float clavicleLimit, float armReach);
 
 // The anatomical elbow direction for this arm: down, out and a little back.
 Vec3 BodyPole(const TorsoFrame& torso, Side side);

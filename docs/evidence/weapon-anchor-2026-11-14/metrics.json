@@ -1,0 +1,48 @@
+{
+  "low crouched": {
+    "muzzleDriftMm": 0.0004304544110357509,
+    "maxAngleDeg": 0,
+    "collarShiftCm": [
+      0.3,
+      -20.4,
+      -10.6
+    ]
+  },
+  "extended": {
+    "muzzleDriftMm": 0.0002997765833835975,
+    "maxAngleDeg": 0,
+    "collarShiftCm": [
+      0.0,
+      -19.5,
+      -7.4
+    ]
+  },
+  "two-hand-attached": {
+    "held": [
+      true,
+      true
+    ],
+    "blend": [
+      0.99999994,
+      0.99999994
+    ],
+    "angle": [
+      0,
+      0
+    ]
+  },
+  "two-hand-released": {
+    "held": [
+      false,
+      false
+    ],
+    "blend": [
+      0,
+      0
+    ],
+    "angle": [
+      0,
+      0
+    ]
+  }
+}

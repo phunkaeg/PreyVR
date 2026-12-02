@@ -39,6 +39,8 @@ struct Skeleton {
     Vec3 head{};                    // the head's pivot (head_jnt)
     Vec3 thigh[2]{}, knee[2]{}, foot[2]{};   // upperLeg, lowerLeg, foot: 0 right, 1 left
     bool legs = false;
+    Vec3 throat{};
+    bool hasThroat = false;
 };
 
 struct Goal {
@@ -49,6 +51,10 @@ struct Goal {
     // animation puts it; the foot keeps the animation's rotation.
     bool footSet[2]{};
     Vec3 foot[2]{};
+    // The real camera centre in model space, only supplied for the owned VR view.
+    bool keepCollarClear = false;
+    Vec3 eye{};
+    float modelUnitsPerMetre = 1.0f;
 };
 
 struct Limits {
@@ -76,6 +82,7 @@ struct Plan {
     Vec3 hipShift{};
     Vec3 headReached{};
     float miss = 0.0f;
+    Vec3 collarShift{};
 };
 
 Plan Solve(const Skeleton& skeleton, const Goal& goal, const Limits& limits = Limits{});

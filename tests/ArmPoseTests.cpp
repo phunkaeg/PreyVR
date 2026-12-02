@@ -158,6 +158,25 @@ void TestShoulder()
     const Vec3 far{0.5f, 1.38f, 0.025f};
     const Vec3 limited = PlaceShoulder(root, 0.17f, far, 0.15f);
     Require(std::fabs(Dist(limited, root) - 0.17f * 1.15f) < 1e-4f, "beyond its stretch the clavicle stops");
+    // Recreate a fixed controller wrist while the torso shifts the clavicle
+    // back. Both poses should close at the same wrist inside the reach envelope.
+    {
+        const Vec3 wrist{0.18f, -0.22f, -0.60f};
+        constexpr float clavicleLimit = 0.30f, armReach = 0.61f;
+        for (const float retreat : {0.0f, 0.17f}) {
+            const Vec3 clavicle{0.0f, -0.19f, retreat};
+            const Vec3 shoulder{0.185f, -0.23f, retreat + 0.08f};
+            const Vec3 placed = ReachShoulder(clavicle, shoulder, wrist, clavicleLimit, armReach);
+            Require(Dist(placed, wrist) <= armReach + 1e-5f, "fixed wrist reachable after torso retreat");
+            Require(Dist(placed, clavicle) <= clavicleLimit + 1e-5f, "protraction honours clavicle bound");
+        }
+        const Vec3 shoulder{0.1f, 0, 0};
+        Require(NearVec(ReachShoulder({}, shoulder, {0.2f, 0, 0}, 0.25f, armReach), shoulder),
+                "reachable wrist leaves shoulder alone");
+        const Vec3 far{0, 0, -1.2f};
+        const Vec3 placed = ReachShoulder({}, shoulder, far, 0.25f, armReach);
+        Require(NearVec(placed, {0, 0, -0.25f}), "unreachable wrist uses only the bounded shoulder reserve");
+    }
     Require(std::fabs(limited.y - root.y) < 1e-4f && limited.x > root.x, "towards the target");
 }
 

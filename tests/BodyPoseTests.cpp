@@ -128,6 +128,35 @@ int main()
         Require(p.valid && Dist(Apply(p.foot[1], s.foot[1]), g.foot[1]) < 1e-4f, "the foot stands where it is planted");
         RequireLegs(s, p, "a planted foot's leg");
     }
+    // The collar is near the native eye even at level head pitch. Lower the
+    // visible rig while preserving the planting and connected joint chain.
+    {
+        Skeleton rig = s;
+        rig.throat = {0.0f, 0.02f, 1.64f};
+        rig.hasThroat = true;
+        Goal g{0.0f, rig.head, 1.0f};
+        g.keepCollarClear = true;
+        g.eye = {0.0f, 0.0f, 1.70f};
+        const Plan clear = Solve(rig, g);
+        Require(clear.valid && std::fabs(clear.collarShift.z + 0.12f) < 1e-4f, "collar gets 18 cm eye clearance");
+        const Vec3 throat = Apply(clear.neck, rig.throat);
+        Require(std::fabs(g.eye.z - throat.z - 0.18f) < 1e-4f, "throat uses final skinned transform");
+        Require(throat.y < g.eye.y - 0.07f, "throat is behind the viewer");
+        RequireLegs(rig, clear, "collar clearance keeps legs connected");
+        for (int k = 0; k < 2; ++k) {
+            Require(Dist(Apply(clear.foot[k], rig.foot[k]), rig.foot[k]) < 1e-4f, "collar clearance keeps both feet planted");
+        }
+        g.eye.y += 0.30f;
+        Require(Len(Solve(rig, g).collarShift) == 0.0f, "clear collar leaves the body pose alone");
+        g.eye = {0.0f, -0.5f, 1.5f};
+        const Vec3 limited = Solve(rig, g).collarShift;
+        Require(std::fabs(limited.y + 0.28f) < 1e-4f && std::fabs(limited.z + 0.15f) < 1e-4f, "close eye correction is bounded");
+        g.weight = 0.0f;
+        Require(Len(Solve(rig, g).collarShift) == 0.0f, "clearance respects the body-posing blend");
+        g.weight = 1.0f;
+        rig.hasThroat = false;
+        Require(Len(Solve(rig, g).collarShift) == 0.0f, "missing throat keeps native pose policy");
+    }
     // The planter: a sway does not move the feet; a drift past 20 cm steps them, one
     // at a time, in an arc, onto where the body would stand them; a walk frees them.
     {

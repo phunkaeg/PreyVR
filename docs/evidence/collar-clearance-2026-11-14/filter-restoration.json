@@ -1,0 +1,48 @@
+[
+  {
+    "begin": {
+      "pid": 151296,
+      "blocked": [
+        0,
+        0
+      ],
+      "gamepad": 0,
+      "other": 0,
+      "patched": true
+    },
+    "frida": "17.12.0"
+  },
+  {
+    "cleanup": {
+      "restored": true,
+      "blocked": [
+        0,
+        8
+      ],
+      "gamepad": 64
+    }
+  },
+  {
+    "begin": {
+      "pid": 129920,
+      "blocked": [
+        0,
+        0
+      ],
+      "gamepad": 0,
+      "other": 0,
+      "patched": true
+    },
+    "frida": "17.12.0"
+  },
+  {
+    "cleanup": {
+      "restored": true,
+      "blocked": [
+        0,
+        8
+      ],
+      "gamepad": 64
+    }
+  }
+]
